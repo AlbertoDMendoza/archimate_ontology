@@ -1510,7 +1510,7 @@ archimate-skos:OrJunction rdf:type skos:Concept ;
 archimate-skos:RelationshipProperties rdf:type skos:Concept ;
     rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
     skos:prefLabel "Relationship Properties"@en ;
-    skos:definition "Spec-defined properties that qualify specific ArchiMate relationship types, used as RDF-Star annotations on relationship instances."@en ;
+    skos:definition "Spec-defined properties that qualify specific ArchiMate relationship types, stated on the relationship's RDF 1.2 reifier."@en ;
     skos:scopeNote "These are constrained-vocabulary properties defined by the ArchiMate spec for specific relationship types. They are distinct from the open-ended Concept Properties (identifier, name, documentation, Property) which apply to all concepts."@en ;
     skos:broader archimate-skos:Relationship ;
     skos:inScheme <https://purl.org/archimate/skos> .
