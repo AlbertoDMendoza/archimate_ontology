@@ -107,11 +107,10 @@
 #     9.1 Junction type (and/or)
 #     9.2 Junction relationship homogeneity
 #
-# - Section 10: Relationship Attribute Constraints (RDF-Star metadata values)
-#     10.1 Access type validation (read/write/readwrite)
-#     10.2 Influence sign validation (positive/negative)
-#     10.3 Influence strength validation (weak/moderate/strong)
-#     10.4 Flow type validation (information/material/energy)
+# - Section 10: Relationship Attribute Constraints (on the relationship's reifier)
+#     10.1 Access type (read/write/readwrite/unspecified), only on access
+#     10.2 Association isDirected (boolean), only on association
+#     10.3 Influence modifier (any string), only on influence
 #
 # This validation file should be used alongside:
 # - archimate_validation_core.ttl (Level 1: graph integrity, concept requirements)
@@ -790,21 +789,35 @@ avmeta:JunctionRelationshipHomogeneity rdf:type sh:NodeShape ;
         """
     ] .
 
-### 10. RELATIONSHIP ATTRIBUTE CONSTRAINTS (RDF-Star metadata values)
+### 10. RELATIONSHIP ATTRIBUTE CONSTRAINTS (stated on the relationship's reifier)
+#
+# Each attribute belongs to one relationship type and lives on the reifier, e.g.
+#   :p archimate:access :d ~ :rel_1 {| a archimate:Relationship ; archimate:accessType "read" |} .
+# The shapes target the reifier itself, so a violation names the relationship that carries the bad
+# value. Under RDF-star (v2-beta) the only node available was the source element.
+#
+# Each attribute gets two checks: its value, and that the reifier it sits on reifies a relationship of
+# the matching type. The second check is new with RDF 1.2: on a quoted triple the type was in plain
+# sight, on a reifier it has to be read through rdf:reifies.
 
 ## 10.1 Access type validation
 
 avmeta:AccessTypeValidation rdf:type sh:NodeShape ;
-    sh:targetSubjectsOf archimate:access ;
+    sh:targetSubjectsOf archimate:accessType ;
     rdfs:label "Access Type Validation" ;
+    rdfs:comment "accessType appears at most once, takes one of read, write, readwrite or unspecified, and only on a relationship that reifies an access triple. See archimate:accessType for mapping the Exchange Format's capitalised values." ;
+    sh:property [
+        sh:path archimate:accessType ;
+        sh:maxCount 1 ;
+        sh:in ( "read" "write" "readwrite" "unspecified" ) ;
+        sh:message "Access type must be: read, write, readwrite, or unspecified"
+    ] ;
     sh:sparql [
         sh:prefixes <https://purl.org/archimate/validation/metamodel> ;
-        sh:message "Access type must be: read, write, readwrite, or unspecified" ;
+        sh:message "accessType is only allowed on an access relationship" ;
         sh:select """
-            SELECT $this ?target WHERE {
-                $this archimate:access ?target .
-                <<$this archimate:access ?target>> archimate:accessType ?val .
-                FILTER(?val NOT IN ("read", "write", "readwrite", "unspecified"))
+            SELECT $this WHERE {
+                FILTER NOT EXISTS { $this rdf:reifies <<( ?s archimate:access ?o )>> }
             }
         """
     ] .
@@ -812,16 +825,46 @@ avmeta:AccessTypeValidation rdf:type sh:NodeShape ;
 ## 10.2 Association directedness validation
 
 avmeta:AssociationIsDirectedValidation rdf:type sh:NodeShape ;
-    sh:targetSubjectsOf archimate:association ;
+    sh:targetSubjectsOf archimate:isDirected ;
     rdfs:label "Association Is Directed Validation" ;
+    rdfs:comment "isDirected appears at most once, is an xsd:boolean, and only on a relationship that reifies an association triple. Absent means undirected, the Exchange Format default." ;
+    sh:property [
+        sh:path archimate:isDirected ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean ;
+        sh:message "isDirected must be a single boolean true or false"
+    ] ;
     sh:sparql [
         sh:prefixes <https://purl.org/archimate/validation/metamodel> ;
-        sh:message "isDirected must be a boolean true or false" ;
+        sh:message "isDirected is only allowed on an association relationship" ;
         sh:select """
-            SELECT $this ?target WHERE {
-                $this archimate:association ?target .
-                <<$this archimate:association ?target>> archimate:isDirected ?val .
-                FILTER(?val NOT IN (true, false))
+            SELECT $this WHERE {
+                FILTER NOT EXISTS { $this rdf:reifies <<( ?s archimate:association ?o )>> }
+            }
+        """
+    ] .
+
+## 10.3 Influence modifier validation
+#
+# No value check: the Exchange Format accepts any string as an influence modifier (see
+# archimate:influenceModifier). Only its cardinality, datatype and placement are checked.
+
+avmeta:InfluenceModifierValidation rdf:type sh:NodeShape ;
+    sh:targetSubjectsOf archimate:influenceModifier ;
+    rdfs:label "Influence Modifier Validation" ;
+    rdfs:comment "influenceModifier appears at most once, is a plain string, and only on a relationship that reifies an influence triple. Any string value is valid." ;
+    sh:property [
+        sh:path archimate:influenceModifier ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "influenceModifier must be a single plain string"
+    ] ;
+    sh:sparql [
+        sh:prefixes <https://purl.org/archimate/validation/metamodel> ;
+        sh:message "influenceModifier is only allowed on an influence relationship" ;
+        sh:select """
+            SELECT $this WHERE {
+                FILTER NOT EXISTS { $this rdf:reifies <<( ?s archimate:influence ?o )>> }
             }
         """
     ] .

@@ -29,6 +29,9 @@
 ###
 ### Derived from derivation/relationships.xml
 ###
+### RDF 1.2: relationships are reifiers typed archimate:Relationship, so they can be
+###   checked as sources and targets like elements (see the final section).
+###
 
 <https://purl.org/archimate/validation/relationships> rdf:type owl:Ontology ;
     owl:imports <https://purl.org/archimate/owl> ;
@@ -3447,3 +3450,30 @@ avrel:ValueRelationships rdf:type sh:NodeShape ;
     ] ;
 
     .
+
+###############################################################################
+### Relationships as source (RDF 1.2)
+###############################################################################
+#
+# Under RDF 1.2 a relationship is a reifier IRI and can stand as the subject of a triple
+# (see ontology/archimate.ttl). Appendix B's Relationship row permits association only
+# (relationships.xml: 'O' to every target), so every other relationship type is ruled out here.
+# Relationships as TARGET need nothing new: the element shapes above already list
+# archimate:Relationship where Appendix B permits it (Plateau; Grouping and Location are
+# unconstrained), and those sh:class tests now match real reifiers rather than quoted triples.
+
+avrel:RelationshipRelationships rdf:type sh:NodeShape ;
+    sh:targetClass archimate:Relationship ;
+    rdfs:label "Relationship Valid Relationships" ;
+    rdfs:comment "A relationship may be the source of an association and of nothing else (ArchiMate 3.2 Appendix B, Relationship row)." ;
+    sh:property
+        [ sh:path archimate:composition ; sh:maxCount 0 ; sh:message "Relationship: only association may start at a relationship." ] ,
+        [ sh:path archimate:aggregation ; sh:maxCount 0 ; sh:message "Relationship: only association may start at a relationship." ] ,
+        [ sh:path archimate:assignment ; sh:maxCount 0 ; sh:message "Relationship: only association may start at a relationship." ] ,
+        [ sh:path archimate:realization ; sh:maxCount 0 ; sh:message "Relationship: only association may start at a relationship." ] ,
+        [ sh:path archimate:serving ; sh:maxCount 0 ; sh:message "Relationship: only association may start at a relationship." ] ,
+        [ sh:path archimate:access ; sh:maxCount 0 ; sh:message "Relationship: only association may start at a relationship." ] ,
+        [ sh:path archimate:influence ; sh:maxCount 0 ; sh:message "Relationship: only association may start at a relationship." ] ,
+        [ sh:path archimate:triggering ; sh:maxCount 0 ; sh:message "Relationship: only association may start at a relationship." ] ,
+        [ sh:path archimate:flow ; sh:maxCount 0 ; sh:message "Relationship: only association may start at a relationship." ] ,
+        [ sh:path archimate:specialization ; sh:maxCount 0 ; sh:message "Relationship: only association may start at a relationship." ] .

@@ -20,9 +20,8 @@ working repository.**
 | `fixture-profile-expected.ttl` | oracle: the exact violations the SHACL report must contain, matched on (focusNode, resultPath, sourceConstraintComponent). |
 | `fixture-pattern-bad.ttl` | deliberately malformed profile *definitions*, one meta-shape violation each. Data graph for a meta-validation run. |
 | `fixture-pattern-expected.ttl` | oracle: the exact meta-shape violations, matched on (focusNode, sourceShape). |
-| `fixture-concept-kinds-data.ttl` | a junction splitting a flow, a location composing that junction, a relationship node aggregated by a grouping and associated with an element, and one probe typed as both an element and a relationship. Data graph only. |
-| `fixture-concept-kinds-expected.ttl` | oracle: the only node that may be both an element and a relationship or relationship connector after RDFS entailment, and the exact `avcore:ConceptKindsDisjoint` violation, matched on (focusNode, sourceShape). |
-| `../../tools/concept_kinds_conformance.py` | runner for the two concept-kinds oracles: computes RDFS entailment (subproperty, subclass, domain, range) over `ontology/archimate.ttl` plus the fixture, then validates against `validation/archimate_validation_core.ttl`. Exit 1 on any mismatch. Requires `pyshacl`. |
+| `fixture-concept-kinds-data.ttl` | **RDF 1.2** (annotation syntax; rdflib cannot parse it). A junction splitting a flow, a location composing that junction, a relationship (its reifier) aggregated by a grouping and associated with an element, and one probe typed as both an element and a relationship. Every relationship is reified with an identifier, so only the probe is reported. Data graph only. |
+| `fixture-concept-kinds-expected.ttl` | oracle: the only node that may be both an element and a relationship or relationship connector after RDFS entailment, and the exact `avcore:ConceptKindsDisjoint` violation, matched on (focusNode, sourceShape). Run with Apache Jena 6 — see below. |
 | `../../tools/profile_conformance.py` | runner: executes all four oracles below, exit 1 on any mismatch. Requires `pyshacl`. |
 
 The fixture TBox is deliberately independent of the `myModel:` examples — those are documented as
@@ -73,9 +72,26 @@ python3 tools/profile_conformance.py
 
 ## The concept-kinds oracles
 
+The fixture is RDF 1.2, so it runs on Apache Jena 6 (`riot`, `infer`, `sparql`, `shacl` in the
+distribution's `bin/`), not rdflib. From the repository root:
+
 ```
-python3 tools/concept_kinds_conformance.py
+grep -v 'owl:imports' validation/archimate_validation_core.ttl > /tmp/core-shapes.ttl
+cat ontology/archimate.ttl validation/conformance/fixture-concept-kinds-data.ttl > /tmp/kinds.ttl
+infer --rdfs=ontology/archimate.ttl /tmp/kinds.ttl > /tmp/kinds-entailed.nt
+
+# 1. entailment oracle — expect exactly fixk:probe-both
+sparql --data=/tmp/kinds-entailed.nt --results=csv "PREFIX a: <https://purl.org/archimate#>
+  SELECT DISTINCT ?x WHERE { ?x a a:Element . { ?x a a:Relationship } UNION { ?x a a:RelationshipConnector } }"
+
+# 2. validation oracle — expect exactly (fixk:probe-both, avcore:ConceptKindsDisjoint)
+shacl validate --shapes=/tmp/core-shapes.ttl --data=/tmp/kinds-entailed.nt > /tmp/kinds-report.ttl
+sparql --data=/tmp/kinds-report.ttl --results=csv "PREFIX sh: <http://www.w3.org/ns/shacl#>
+  SELECT ?focus ?shape WHERE { ?r a sh:ValidationResult ; sh:focusNode ?focus ; sh:sourceShape ?shape }"
 ```
+
+The `owl:imports` line is stripped because Jena's `shacl` dereferences it and the PURL serves
+`text/plain`; the ontology is concatenated into the data instead.
 
 Appendix B.6 lets a relationship start or end at a relationship or a junction, and lets grouping and
 location aggregate or compose any concept. Relationship properties therefore have domain and range
