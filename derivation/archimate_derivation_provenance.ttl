@@ -1,6 +1,6 @@
 # Derivation provenance vocabulary — LOAD THIS into a working repository.
 #
-# The terms an application writes onto a relationship's quoted triple to record that the relationship
+# The terms an application writes onto a relationship's RDF 1.2 reifier to record that the relationship
 # came from a derivation rather than from someone drawing it. Nothing about the ArchiMate language
 # requires them: a deployment that does no derivation has no use for them, and an exchange file has
 # nowhere to put them. That is why they are here rather than in the base ontology.
@@ -22,6 +22,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix archimate: <https://purl.org/archimate#> .
 
 <#DerivationCertainty> rdf:type owl:Class ;
     rdfs:label "Derivation certainty" ;
@@ -33,33 +34,40 @@
 
 <#PotentialDerivation> rdf:type <#DerivationCertainty> ;
     rdfs:label "potential derivation" ;
-    rdfs:comment "Produced by one of Appendix B's potential derivation rules (PDR1-PDR12). B.3 says such a relationship \"might be relevant but may also be wrong… it is up to the modeler to decide\", so asserting it without a modeller's judgement asserts something the specification does not sanction." .
+    rdfs:comment "Produced by one of Appendix B's potential derivation rules (PDR1-PDR12). B.3 says such a relationship \"might be relevant but may also be wrong… it is up to the modeler to decide\", so asserting it without a modeller's judgement asserts something the specification does not sanction. The rules therefore write only the reifier, not the triple; a modeller accepts the suggestion by asserting the triple it reifies." .
 
 <#confidence> rdf:type owl:ObjectProperty ;
     rdfs:label "Confidence" ;
-    rdfs:comment "On a derived relationship's quoted triple: how far the derivation is to be trusted. Points at <#ValidDerivation> or <#PotentialDerivation> — an IRI rather than a string, so the distinction can be joined against and carries its own definition." ;
+    rdfs:domain archimate:Relationship ;
+    rdfs:comment "On a derived relationship's reifier: how far the derivation is to be trusted. Points at <#ValidDerivation> or <#PotentialDerivation> — an IRI rather than a string, so the distinction can be joined against and carries its own definition." ;
     rdfs:range <#DerivationCertainty> .
 
 <#derivedFrom> rdf:type owl:ObjectProperty ;
     rdfs:label "derived from" ;
-    rdfs:comment "On a derived relationship's quoted triple: the quoted source triples the derivation consumed — the actual relationships, not their types, so a derived relationship can be traced back to the specific edges that justified it. Every rule writes one per premise it matched." .
+    rdfs:domain archimate:Relationship ;
+    rdfs:range archimate:Relationship ;
+    rdfs:comment "On a derived relationship's reifier: the reifiers of the premise relationships the derivation consumed — the actual relationships, by their own IRIs, not their types or their triples, so a derived relationship can be traced back to the specific relationships that justified it, even where two relationships share one triple. Every rule writes one per premise it matched (none for a premise nobody reified)." .
 
 <#derivationRule> rdf:type owl:ObjectProperty ;
     rdfs:label "derivation rule" ;
-    rdfs:comment "On a derived relationship's quoted triple: the rule that produced it, as the rule's own IRI (e.g. deriv:DR2_StructuralChain). An IRI rather than a name, so a query reaches the rule's label, comment and Appendix B reference without matching substrings — \"PDR1\" is a prefix of PDR10, PDR11 and PDR12." ;
+    rdfs:domain archimate:Relationship ;
+    rdfs:comment "On a derived relationship's reifier: the rule that produced it, as the rule's own IRI (e.g. deriv:DR2_StructuralChain). An IRI rather than a name, so a query reaches the rule's label, comment and Appendix B reference without matching substrings — \"PDR1\" is a prefix of PDR10, PDR11 and PDR12." ;
     rdfs:range sh:SPARQLRule .
 
 <#description> rdf:type owl:DatatypeProperty ;
     rdfs:label "description" ;
-    rdfs:comment "On a derived relationship's quoted triple: a human-readable note on how it arose, e.g. \"Derived via DR2: structural relationship chain\". Written by every rule in archimate_derivation_rules.ttl." ;
+    rdfs:domain archimate:Relationship ;
+    rdfs:comment "On a derived relationship's reifier: a human-readable note on how it arose, e.g. \"Derived via DR2: structural relationship chain\". Written by every rule in archimate_derivation_rules.ttl." ;
     rdfs:range xsd:string .
 
 <#createdBy> rdf:type owl:DatatypeProperty ;
     rdfs:label "created by" ;
-    rdfs:comment "On a derived relationship's quoted triple: what produced it — an engine name, or a user identifier where a modeller accepted a suggestion." ;
+    rdfs:domain archimate:Relationship ;
+    rdfs:comment "On a derived relationship's reifier: what produced it — an engine name, or a user identifier where a modeller accepted a suggestion." ;
     rdfs:range xsd:string .
 
 <#createdDate> rdf:type owl:DatatypeProperty ;
     rdfs:label "created date" ;
-    rdfs:comment "On a derived relationship's quoted triple: when it was produced." ;
+    rdfs:domain archimate:Relationship ;
+    rdfs:comment "On a derived relationship's reifier: when it was produced." ;
     rdfs:range xsd:dateTime .
