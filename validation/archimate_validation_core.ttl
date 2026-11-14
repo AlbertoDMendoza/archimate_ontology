@@ -109,6 +109,17 @@
 # 5. Load your model data
 # 6. Run SHACL validation
 
+### 0. Shapes-Graph Vocabulary
+
+# Profile classes are declared owl:Class, and each profile class is also its own shape (implicit class
+# target, SHACL 2.1.3.3). An implicit class target applies only to a SHACL instance of rdfs:Class, and
+# SHACL resolves that through rdf:type/rdfs:subClassOf* in the shapes graph -- which says nothing about
+# owl:Class unless told. pyshacl assumes it; Jena does not, and without this triple every profile
+# attribute shape on Jena selects zero focus nodes and reports nothing. The statement is part of OWL's
+# own RDF-based semantics, so asserting it here changes no meaning; this file is in every shapes graph,
+# which is why it lives here.
+<http://www.w3.org/2002/07/owl#Class> rdfs:subClassOf rdfs:Class .
+
 ### 1. Universal Concepts Requirements
 
 # Every concept must have an identifier
