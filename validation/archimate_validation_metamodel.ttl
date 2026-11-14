@@ -422,18 +422,10 @@ avmeta:CoreInterfaceAssignmentTarget rdf:type sh:NodeShape ;
             SELECT $this ?target WHERE {
                 $this archimate:assignment ?target .
                 # Source is an Interface element (Business, Application, or Technology)
-                VALUES ?interfaceType {
-                    archimate:BusinessInterface
-                    archimate:ApplicationInterface
-                    archimate:TechnologyInterface
-                }
+                FILTER(?interfaceType IN (archimate:BusinessInterface, archimate:ApplicationInterface, archimate:TechnologyInterface))
                 $this rdf:type/rdfs:subClassOf* ?interfaceType .
                 # Source and target must share a core layer
-                VALUES ?layer {
-                    archimate:BusinessLayer
-                    archimate:ApplicationLayer
-                    archimate:TechnologyLayer
-                }
+                FILTER(?layer IN (archimate:BusinessLayer, archimate:ApplicationLayer, archimate:TechnologyLayer))
                 $this rdf:type/rdfs:subClassOf* ?layer .
                 # Target must be ExternalBehavior in the same layer, or a universal target
                 FILTER NOT EXISTS {
