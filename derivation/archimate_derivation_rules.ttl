@@ -1825,16 +1825,16 @@ deriv:PDR12_GroupingDerivation rdf:type sh:SPARQLRule ;
             
             # Source relationship must be aggregation or composition
             {
-                ?sourceRel rdfs:subPropertyOf+ archimate:aggregation
+                ?sourceRel rdfs:subPropertyOf* archimate:aggregation
             } UNION {
-                ?sourceRel rdfs:subPropertyOf+ archimate:composition  
+                ?sourceRel rdfs:subPropertyOf* archimate:composition  
             }
             
             # Target relationship must be realization or assignment
             {
-                ?targetRel rdfs:subPropertyOf+ archimate:realization
+                ?targetRel rdfs:subPropertyOf* archimate:realization
             } UNION {
-                ?targetRel rdfs:subPropertyOf+ archimate:assignment
+                ?targetRel rdfs:subPropertyOf* archimate:assignment
             }
             
             FILTER(?a != ?c)
