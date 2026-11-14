@@ -11,7 +11,7 @@
 <https://example.org/myModel> rdf:type owl:Ontology ;
     owl:imports <https://purl.org/archimate/owl> ;
     rdfs:label "ArchiMate Profile Examples" ;
-    rdfs:comment "Example specialization profiles for ArchiMate elements. These demonstrate how to create custom subtypes of standard ArchiMate elements using the profile pattern. The myModel: prefix is illustrative — organizations define their own namespace. This file is not a published specification." ;
+    rdfs:comment "Example specialization profiles for ArchiMate elements and relationships. These demonstrate how to create custom subtypes of standard ArchiMate elements and relationship types using the profile pattern. The myModel: prefix is illustrative — organizations define their own namespace. This file is not a published specification." ;
     dct:description "Profile classes are owl:Class that specialize standard ArchiMate elements via rdfs:subClassOf (OWL inference) and archimate:profileSpecialization (profile marker). SHACL shapes for these profiles are defined in validation/archimate_validation_profile_examples.ttl." ;
     dct:creator "Alberto D. Mendoza" ;
     dct:created "2026-02-10"^^xsd:date ;
@@ -30,8 +30,8 @@
     ] .
 
 # DESIGN NOTES
-# ArchiMate profiles allow user-defined subtypes of standard elements,
-# e.g. BusinessActor → Person, Organization. In native RDF, we model them as real OWL
+# ArchiMate profiles allow user-defined subtypes of standard elements and relationships,
+# e.g. BusinessActor → Person, Organization; flow → DataTransfer (section 4). In native RDF, we model them as real OWL
 # classes using the three-declaration profile pattern:
 #
 #   myModel:Person a owl:Class ;
@@ -160,7 +160,39 @@ myModel:EmployeeEmploymentStatusRule rdf:type sh:SPARQLRule ;
         }
     """ .
 
-### 4. Additional Profile Examples (Commented Out - Expand As Needed)
+### 4. Relationship Profile (DataTransfer)
+
+# A relationship profile specializes a relationship TYPE. Because a relationship's type is the
+# predicate of the triple its reifier reifies (see the RDF 1.2 design note in ontology/archimate.ttl),
+# the marker names that property, and the subclass axiom names archimate:Relationship:
+#
+#   - rdfs:subClassOf archimate:Relationship       instances are relationships (core shapes apply)
+#   - archimate:profileSpecialization archimate:flow  the type it specializes (discovery + type check)
+#
+# Instances are reifiers typed with the profile class:
+#
+#   :orders archimate:flow :billing ~ :rel_42 {|
+#       a myModel:DataTransfer ;
+#       archimate:identifier "rel_42" ;
+#       myModel:transferProtocol "HTTPS" |} .
+#
+# avcore:RelationshipProfileType rejects a DataTransfer reifier on anything but a flow triple; the
+# profile-pattern meta-shapes (section 5) check the declaration itself. Sub-profiles nest as for
+# elements: marker names the parent profile, subclass axioms name the parent and archimate:Relationship.
+
+myModel:DataTransfer rdf:type owl:Class ;
+    rdfs:subClassOf archimate:Relationship ;
+    archimate:profileSpecialization archimate:flow ;
+    rdfs:label "Data Transfer" ;
+    rdfs:comment "A flow relationship that moves data between systems over a named protocol." .
+
+myModel:transferProtocol rdf:type owl:DatatypeProperty ;
+    rdfs:label "transfer protocol" ;
+    rdfs:comment "Open attribute: the protocol a DataTransfer uses. Stated on the relationship's reifier." ;
+    rdfs:domain myModel:DataTransfer ;
+    rdfs:range xsd:string .
+
+### 5. Additional Profile Examples (Commented Out - Expand As Needed)
 
 # ## BusinessRole Profiles
 # myModel:Manager rdf:type owl:Class ;

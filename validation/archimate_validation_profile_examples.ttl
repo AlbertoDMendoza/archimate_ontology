@@ -11,7 +11,7 @@
 <https://purl.org/archimate/validation/profiles> rdf:type owl:Ontology ;
     owl:imports <https://purl.org/archimate/owl> ;
     rdfs:label "ArchiMate Profile Shapes — Example" ;
-    rdfs:comment "Example SHACL shapes for ArchiMate specialization profiles. Profile classes are owl:Class that specialize standard ArchiMate elements; this file defines their typed attributes. The myModel: prefix is illustrative — organizations define their own namespace. This file is not a published specification." ;
+    rdfs:comment "Example SHACL shapes for ArchiMate specialization profiles. Profile classes are owl:Class that specialize standard ArchiMate elements or relationship types; this file defines their typed attributes. The myModel: prefix is illustrative — organizations define their own namespace. This file is not a published specification." ;
     dct:creator "Alberto D. Mendoza" ;
     dct:created "2026-02-15"^^xsd:date ;
     dct:modified "2026-09-10"^^xsd:date ;
@@ -134,5 +134,24 @@ myModel:Organization a sh:NodeShape ;
         sh:path archimate:aggregation ;
         sh:name "Members" ;
         sh:class myModel:Person ;
+        sh:order 1
+    ] .
+
+### 2. Relationship Profile Shapes
+
+## DataTransfer Shape
+# Targets reifiers typed myModel:DataTransfer (implicit class target). The relationship's identifier
+# is enforced by Level 1 (avcore:RelationshipConceptShape), and its type by
+# avcore:RelationshipProfileType; this shape declares only the profile's own attribute.
+myModel:DataTransfer a sh:NodeShape ;
+    rdfs:label "Data Transfer" ;
+    rdfs:comment "Typed attribute shape for the DataTransfer profile (specialization of flow). Declares only profile-specific properties." ;
+    sh:property [
+        sh:path myModel:transferProtocol ;
+        sh:name "Transfer Protocol" ;
+        sh:datatype xsd:string ;
+        sh:in ( "HTTPS" "SFTP" "AMQP" "Kafka" ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
         sh:order 1
     ] .

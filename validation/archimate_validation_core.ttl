@@ -48,7 +48,7 @@
 # - Section 2: Specialization Relationship Validation (permitted pairs, self-loops, cycles, depth)
 # - Section 3: Structural Relationship Validation (composition, aggregation)
 # - Section 4: Relationship Reifier Integrity (RDF 1.2: reifier attributes, one reified triple,
-#   reified triples asserted, asserted triples reified)
+#   reified triples asserted, asserted triples reified, profiled relationships of the profile's type)
 #
 # Severity levels:
 # - sh:Violation (default): every shape in this file. Most declare no sh:severity and get this by
@@ -384,7 +384,8 @@ avcore:NoCircularAggregation rdf:type sh:NodeShape ;
 # halves in step. Under RDF-star (v2-beta) a relationship had no node of its own, so nothing here could
 # be checked.
 #
-# The eleven concrete relationship properties are listed inline (VALUES) rather than reached through
+# The eleven concrete relationship properties are listed inline (FILTER IN; SHACL forbids VALUES in a SPARQL
+# constraint) rather than reached through
 # rdfs:subPropertyOf, so these shapes need no ontology in the data graph and cannot select nothing in
 # silence (see the ENGINE REQUIREMENT note above).
 
@@ -494,16 +495,38 @@ avcore:RelationshipHasReifier rdf:type sh:NodeShape ;
         sh:message "Relationship triple has no archimate:Relationship reifier, so it has no identifier" ;
         sh:select """
             SELECT $this ?path ?value WHERE {
-                VALUES ?path {
-                    archimate:assignment archimate:aggregation archimate:composition
-                    archimate:realization archimate:serving archimate:access
-                    archimate:influence archimate:association archimate:triggering
-                    archimate:flow archimate:specialization }
+                FILTER(?path IN (archimate:assignment, archimate:aggregation, archimate:composition, archimate:realization, archimate:serving, archimate:access, archimate:influence, archimate:association, archimate:triggering, archimate:flow, archimate:specialization))
                 $this ?path ?value .
                 FILTER NOT EXISTS {
                     ?rel rdf:reifies <<( $this ?path ?value )>> ;
-                         rdf:type archimate:Relationship .
+                         rdf:type/rdfs:subClassOf* archimate:Relationship .
                 }
+            }
+        """
+    ] .
+
+## 4.5 A profiled relationship reifies a triple of its profile's type
+#
+# A relationship profile names the relationship type it specializes as the object of
+# archimate:profileSpecialization (ex:DataTransfer archimate:profileSpecialization archimate:flow), and
+# its instances are reifiers typed with the profile class. Nothing in RDF stops a DataTransfer reifier
+# from reifying a serving triple; this shape does. The profile TBox must be in the data graph, as for
+# every profile shape. Profile definitions themselves are checked by
+# archimate_validation_profile_pattern.ttl section 5.
+avcore:RelationshipProfileType rdf:type sh:NodeShape ;
+    sh:targetClass archimate:Relationship ;
+    rdfs:label "Relationship Profile Type" ;
+    rdfs:comment "A relationship typed with a relationship profile reifies a triple whose predicate is the relationship type that profile (or its ancestor profile) specializes." ;
+    sh:sparql [
+        sh:prefixes <https://purl.org/archimate/validation> ;
+        sh:message "Relationship's profile specializes a different relationship type than the triple it reifies" ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this rdf:type ?profile .
+                ?profile archimate:profileSpecialization+ ?type .
+                FILTER(?type IN (archimate:assignment, archimate:aggregation, archimate:composition, archimate:realization, archimate:serving, archimate:access, archimate:influence, archimate:association, archimate:triggering, archimate:flow, archimate:specialization))
+                $this rdf:reifies ?value .
+                FILTER(!isTRIPLE(?value) || PREDICATE(?value) != ?type)
             }
         """
     ] .

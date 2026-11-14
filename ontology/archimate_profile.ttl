@@ -9,7 +9,7 @@
 <https://purl.org/archimate/profile> rdf:type owl:Ontology ;
     owl:imports <https://purl.org/archimate/owl> ;
     rdfs:label "ArchiMate Profile Mechanism" ;
-    rdfs:comment "Defines the profileSpecialization annotation property used by the ArchiMate profile pattern. This property marks an OWL class as a domain-specific profile (specialization) of a standard ArchiMate element type. It is a class-level declaration, distinct from archimate:specialization which is an instance-level ArchiMate relationship per spec Section 5.4." ;
+    rdfs:comment "Defines the profileSpecialization annotation property used by the ArchiMate profile pattern. This property marks an OWL class as a domain-specific profile (specialization) of a standard ArchiMate element type or relationship type. It is a class-level declaration, distinct from archimate:specialization which is an instance-level ArchiMate relationship per spec Section 5.4." ;
     dct:creator "Alberto D. Mendoza" ;
     dct:created "2026-07-05"^^xsd:date ;
     dct:license <http://www.apache.org/licenses/LICENSE-2.0> ;
@@ -25,7 +25,8 @@
 # archimate:specialization (owl:ObjectProperty, owl:TransitiveProperty).
 #
 # Profiles are a different concept: they declare new OWL classes that
-# refine standard ArchiMate element types with domain-specific semantics
+# refine standard ArchiMate element types (or relationship types, see below)
+# with domain-specific semantics
 # and typed attributes. This is a class-level (TBox) declaration, not an
 # instance-level (ABox) relationship.
 #
@@ -108,6 +109,39 @@
 # ontology/archimate_profile_examples.ttl, shape in
 # validation/archimate_validation_profile_examples.ttl.
 #
+# -----------------------------------------------------------------------------
+# Relationship Profiles
+# -----------------------------------------------------------------------------
+#
+# ArchiMate profiles apply to relationships as well as elements. Under RDF 1.2
+# a relationship instance is a reifier typed archimate:Relationship, and its
+# ArchiMate type is the PREDICATE of the triple it reifies, not a class. A
+# relationship profile therefore adapts the three declarations:
+#
+#   ex:DataTransfer rdf:type owl:Class , sh:NodeShape ;
+#       rdfs:subClassOf archimate:Relationship ;            # instances are relationships
+#       archimate:profileSpecialization archimate:flow .    # the type it specializes
+#
+# The marker names the relationship PROPERTY, so discovery reads the same for
+# both kinds of profile:
+#
+#   SELECT ?profile WHERE { ?profile archimate:profileSpecialization+ archimate:flow }
+#
+# Instances are reifiers typed with the profile class, and carry the profile's
+# attributes beside the relationship's own:
+#
+#   :a archimate:flow :b ~ :rel_1 {| a ex:DataTransfer ;
+#       archimate:identifier "rel_1" ; ex:transferProtocol "HTTPS" |} .
+#
+# Sub-profiles nest as for elements: the marker names the parent profile, and
+# the subclass axioms name both the parent and archimate:Relationship.
+#
+# Checked at two levels: the meta-shapes (archimate_validation_profile_pattern.ttl
+# section 5) require a relationship profile to reach exactly one concrete
+# relationship type and to be nothing but a relationship; the instance shape
+# avcore:RelationshipProfileType requires each profiled reifier to reify a
+# triple of that type.
+#
 # The pattern is enforced and regression-guarded:
 # - validation/archimate_validation_profile_pattern.ttl — meta-shapes that
 #   validate profile DEFINITIONS as data (three-declaration coherence, the
@@ -123,7 +157,7 @@
 
 <#profileSpecialization> rdf:type owl:AnnotationProperty ;
     rdfs:label "profile specialization" ;
-    rdfs:comment "Marks an OWL class as a domain-specific profile (specialization) of a standard ArchiMate element type or another profile class. This is a class-level annotation for the profile pattern — it does not participate in OWL reasoning (rdfs:subClassOf handles inference) or ArchiMate derivation rules (archimate:specialization handles instance-level PDR1-4). Queryable via SPARQL property paths for profile discovery." .
+    rdfs:comment "Marks an OWL class as a domain-specific profile (specialization) of a standard ArchiMate element type, a relationship type, or another profile class. For an element profile the object is the element class (archimate:BusinessActor); for a relationship profile it is the relationship property (archimate:flow), because a relationship's type is the predicate of the triple its reifier reifies. This is a class-level annotation for the profile pattern — it does not participate in OWL reasoning (rdfs:subClassOf handles inference) or ArchiMate derivation rules (archimate:specialization handles instance-level PDR1-4). Queryable via SPARQL property paths for profile discovery." .
 
 # =============================================================================
 # DESIGN NOTE — Sibling order

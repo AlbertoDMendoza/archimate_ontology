@@ -147,7 +147,9 @@
 #   archimate:profileSpecialization (owl:AnnotationProperty)
 #       Class-level declaration for the profile pattern.
 #       Links a profile CLASS to the ArchiMate element CLASS it specializes
-#       (e.g., rdbs:Table profileSpecialization archimate:DataObject).
+#       (e.g., rdbs:Table profileSpecialization archimate:DataObject), or to the
+#       relationship PROPERTY a relationship profile specializes
+#       (e.g., ex:DataTransfer profileSpecialization archimate:flow).
 #       Not an ArchiMate relationship — it is a meta-ontology annotation
 #       that marks a class as a domain-specific profile. Ignored by OWL
 #       reasoners and derivation rules; OWL inference is handled by
@@ -168,6 +170,8 @@
 # - The profile class IS the shape (implicit target pattern) — no separate shape needed
 # - Profile shapes can define domain-specific properties (e.g. dateOfBirth, email)
 # - Profiles nest naturally: Employee → Person → BusinessActor
+# - Relationships take profiles too: a profile class subclasses archimate:Relationship and its
+#   marker names the relationship type (archimate:flow); instances are reifiers typed with it
 #
 # See ontology/archimate_profile.ttl for the property definition.
 # See ontology/archimate_profile_examples.ttl for example profile definitions.
