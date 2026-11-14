@@ -59,7 +59,7 @@
 # ---------------------------------------------------------------------------
 # ENGINE REQUIREMENT: sh:targetClass ON ABSTRACT CLASSES
 #
-# Five shapes in this file target archimate:Concept or archimate:Element. Both are marked
+# Six shapes in this file target archimate:Concept, archimate:Element or another abstract concept class. Both are marked
 # <#abstract> true in the ontology: they are organizing constructs, and NO NODE IN A REAL MODEL CARRIES
 # rdf:type archimate:Concept. A model element is typed archimate:BusinessActor, and reaching Concept
 # from there means traversing rdfs:subClassOf.
@@ -72,7 +72,7 @@
 # THAT PROVISO IS THE TRAP, and it fails quietly. An engine that evaluates shapes against a dedicated
 # shapes graph — RDF4J's ShaclSail, GraphDB — resolves the class hierarchy from THAT graph. Load these
 # shapes into the shapes graph while the ontology sits in the default graph, and archimate:Concept has
-# no subclasses as far as the validator is concerned. Every one of the five shapes then selects zero
+# no subclasses as far as the validator is concerned. Every one of the six shapes then selects zero
 # focus nodes, validation passes, and NOTHING REPORTS THAT ANYTHING WAS SKIPPED. A circular
 # composition is accepted in silence.
 #
@@ -111,39 +111,36 @@
 
 ### 1. Universal Concepts Requirements
 
-# All realized elements and relationships must have required attributes
+# Every concept must have an identifier
+#
+# Relationships are checked by avcore:RelationshipConceptShape (section 4.1), which leaves name optional;
+# this shape covers every other kind of concept and requires a name as well. Targeted by class, so it
+# depends on the subclass axioms being visible -- see the ENGINE REQUIREMENT note above.
 avcore:RealizedConceptShape rdf:type sh:NodeShape ;
-    sh:targetClass owl:NamedIndividual ;
+    sh:targetClass archimate:Element , archimate:RelationshipConnector , archimate:Model ;
     rdfs:label "Realized Concept Requirements" ;
-    rdfs:comment "Enforces that every realized ArchiMate concept (owl:NamedIndividual instance) has exactly one identifier, at least one name, and any number of documentation values -- name/documentation may repeat as rdf:langString with distinct xml:lang tags for multi-language exchange models, but at most one per language. Targets owl:NamedIndividual to exclude ontology class definitions, which are instances of archimate:Concept via class punning but are not realized model elements." ;
-    sh:or (
-        [ sh:not [ sh:class archimate:Concept ] ]
-        [
-            sh:and (
-                [ sh:property [
-                    sh:path archimate:identifier ;
-                    sh:minCount 1 ;
-                    sh:maxCount 1 ;
-                    sh:datatype xsd:string ;
-                    sh:pattern "^[a-zA-Z_][a-zA-Z0-9_-]*$" ;
-                    sh:message "All realized concepts must have exactly one valid identifier"
-                ] ]
-                [ sh:property [
-                    sh:path archimate:name ;
-                    sh:minCount 1 ;
-                    sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
-                    sh:uniqueLang true ;
-                    sh:message "All realized concepts must have at least one name (plain xsd:string, or one rdf:langString per xml:lang for multi-language exchange models)"
-                ] ]
-                [ sh:property [
-                    sh:path archimate:documentation ;
-                    sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
-                    sh:uniqueLang true ;
-                    sh:message "documentation values must be plain xsd:string, or one rdf:langString per xml:lang for multi-language exchange models"
-                ] ]
-            )
-        ]
-    ) .
+    rdfs:comment "Enforces that every element, relationship connector and model has exactly one identifier, at least one name, and any number of documentation values -- name/documentation may repeat as rdf:langString with distinct xml:lang tags for multi-language exchange models, but at most one per language. Relationships carry the same identifier requirement in avcore:RelationshipConceptShape. Previously targeted owl:NamedIndividual, which no model in this repository declares, so the requirement never applied." ;
+    sh:property [
+        sh:path archimate:identifier ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[a-zA-Z_][a-zA-Z0-9_-]*$" ;
+        sh:message "All realized concepts must have exactly one valid identifier"
+    ] ;
+    sh:property [
+        sh:path archimate:name ;
+        sh:minCount 1 ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+        sh:uniqueLang true ;
+        sh:message "All realized concepts must have at least one name (plain xsd:string, or one rdf:langString per xml:lang for multi-language exchange models)"
+    ] ;
+    sh:property [
+        sh:path archimate:documentation ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+        sh:uniqueLang true ;
+        sh:message "documentation values must be plain xsd:string, or one rdf:langString per xml:lang for multi-language exchange models"
+    ] .
 
 # Unique identifier constraint across all concepts
 avcore:UniqueConceptIdentifier rdf:type sh:NodeShape ;
