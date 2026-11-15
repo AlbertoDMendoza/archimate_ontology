@@ -5455,6 +5455,7 @@ archi:TechnologyProcess archi:association archi:ApplicationFunction .
 archi:TechnologyProcess archi:association archi:ApplicationInteraction .
 archi:TechnologyProcess archi:association archi:ApplicationInterface .
 archi:TechnologyProcess archi:association archi:ApplicationProcess .
+archi:TechnologyProcess archi:realization archi:ApplicationProcess .
 archi:TechnologyProcess archi:association archi:ApplicationService .
 archi:TechnologyProcess archi:access archi:Artifact .
 archi:TechnologyProcess archi:association archi:Artifact .

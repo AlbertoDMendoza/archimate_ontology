@@ -4527,7 +4527,6 @@ archi:TechnologyProcess archi:flow archi:ApplicationInterface .
 archi:TechnologyProcess archi:serving archi:ApplicationInterface .
 archi:TechnologyProcess archi:triggering archi:ApplicationInterface .
 archi:TechnologyProcess archi:flow archi:ApplicationProcess .
-archi:TechnologyProcess archi:realization archi:ApplicationProcess .
 archi:TechnologyProcess archi:serving archi:ApplicationProcess .
 archi:TechnologyProcess archi:triggering archi:ApplicationProcess .
 archi:TechnologyProcess archi:flow archi:ApplicationService .

@@ -16064,6 +16064,7 @@ archi:TechnologyProcess archi:permitsDirectAssociation archi:ApplicationFunction
 archi:TechnologyProcess archi:permitsDirectAssociation archi:ApplicationInteraction .
 archi:TechnologyProcess archi:permitsDirectAssociation archi:ApplicationInterface .
 archi:TechnologyProcess archi:permitsDirectAssociation archi:ApplicationProcess .
+archi:TechnologyProcess archi:permitsDirectRealization archi:ApplicationProcess .
 archi:TechnologyProcess archi:permitsDirectAssociation archi:ApplicationService .
 archi:TechnologyProcess archi:permitsDirectAccess archi:Artifact .
 archi:TechnologyProcess archi:permitsDirectAssociation archi:Artifact .

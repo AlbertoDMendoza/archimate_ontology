@@ -3613,7 +3613,7 @@
         <target concept="ApplicationFunction" relations="fOrtv" />
         <target concept="ApplicationInteraction" relations="fOrtv" />
         <target concept="ApplicationInterface" relations="fOtv" />
-        <target concept="ApplicationProcess" relations="fOrtv" />
+        <target concept="ApplicationProcess" relations="fORtv" />
         <target concept="ApplicationService" relations="fOrtv" />
         <target concept="Artifact" relations="AO" />
         <target concept="Assessment" relations="nO" />
