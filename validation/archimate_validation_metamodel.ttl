@@ -31,6 +31,13 @@
 ### NOTES
 # Level 2 Metamodel Validation — ArchiMate architectural pattern enforcement.
 #
+# DIRECT RELATIONSHIPS ONLY. These shapes encode the metamodel figures, which say what a modeller may
+# DRAW. Appendix B permits some relationships only as the conclusion of a derivation (lowercase in
+# derivation/relationships.xml) -- e.g. ApplicationComponent realization BusinessInterface -- and a
+# shape here would wrongly reject them. So every relationship-pattern shape judges a triple only if it
+# is drawn: unreified, or with at least one reifier that carries no archimate:confidence. A triple
+# whose every reifier is a derivation is left to core (Level 1) and the Appendix B matrix (Level 3).
+#
 # Uses the ontology's abstract class hierarchy to validate relationship patterns
 # via aspect x layer intersections (e.g., BehaviorAspect ∩ StrategyLayer = Capability).
 # No intermediate abstract classes needed.
@@ -159,6 +166,11 @@ avmeta:AssignmentSourceConstraint rdf:type sh:NodeShape ;
         sh:select """
             SELECT $this WHERE {
                 $this archimate:assignment ?target .
+                # Level 2 is the direct metamodel: judge only drawn relationships. A triple whose
+                # every reifier is a derivation is checked by core and Level 3 instead.
+                FILTER (NOT EXISTS { ?l2r rdf:reifies <<( $this archimate:assignment ?target )>> }
+                        || EXISTS { ?l2r rdf:reifies <<( $this archimate:assignment ?target )>> .
+                                    FILTER NOT EXISTS { ?l2r archimate:confidence ?l2c } })
                 $this rdf:type/rdfs:subClassOf* archimate:CoreLayer .
                 FILTER NOT EXISTS {
                     $this rdf:type/rdfs:subClassOf* archimate:ActiveStructure
@@ -176,6 +188,11 @@ avmeta:AssignmentTargetConstraint rdf:type sh:NodeShape ;
         sh:select """
             SELECT $this WHERE {
                 ?source archimate:assignment $this .
+                # Level 2 is the direct metamodel: judge only drawn relationships. A triple whose
+                # every reifier is a derivation is checked by core and Level 3 instead.
+                FILTER (NOT EXISTS { ?l2r rdf:reifies <<( ?source archimate:assignment $this )>> }
+                        || EXISTS { ?l2r rdf:reifies <<( ?source archimate:assignment $this )>> .
+                                    FILTER NOT EXISTS { ?l2r archimate:confidence ?l2c } })
                 $this rdf:type/rdfs:subClassOf* archimate:CoreLayer .
                 FILTER NOT EXISTS {
                     { $this rdf:type/rdfs:subClassOf* archimate:BehaviorAspect }
@@ -203,6 +220,11 @@ avmeta:AccessSourceConstraint rdf:type sh:NodeShape ;
         sh:select """
             SELECT $this WHERE {
                 $this archimate:access ?target .
+                # Level 2 is the direct metamodel: judge only drawn relationships. A triple whose
+                # every reifier is a derivation is checked by core and Level 3 instead.
+                FILTER (NOT EXISTS { ?l2r rdf:reifies <<( $this archimate:access ?target )>> }
+                        || EXISTS { ?l2r rdf:reifies <<( $this archimate:access ?target )>> .
+                                    FILTER NOT EXISTS { ?l2r archimate:confidence ?l2c } })
                 $this rdf:type/rdfs:subClassOf* archimate:CoreLayer .
                 FILTER NOT EXISTS {
                     { $this rdf:type/rdfs:subClassOf* archimate:BehaviorAspect }
@@ -222,6 +244,11 @@ avmeta:AccessTargetConstraint rdf:type sh:NodeShape ;
         sh:select """
             SELECT $this WHERE {
                 ?source archimate:access $this .
+                # Level 2 is the direct metamodel: judge only drawn relationships. A triple whose
+                # every reifier is a derivation is checked by core and Level 3 instead.
+                FILTER (NOT EXISTS { ?l2r rdf:reifies <<( ?source archimate:access $this )>> }
+                        || EXISTS { ?l2r rdf:reifies <<( ?source archimate:access $this )>> .
+                                    FILTER NOT EXISTS { ?l2r archimate:confidence ?l2c } })
                 $this rdf:type/rdfs:subClassOf* archimate:CoreLayer .
                 FILTER NOT EXISTS {
                     $this rdf:type/rdfs:subClassOf* archimate:PassiveStructure
@@ -251,6 +278,11 @@ avmeta:TriggeringSourceConstraint rdf:type sh:NodeShape ;
         sh:select """
             SELECT $this WHERE {
                 $this archimate:triggering ?target .
+                # Level 2 is the direct metamodel: judge only drawn relationships. A triple whose
+                # every reifier is a derivation is checked by core and Level 3 instead.
+                FILTER (NOT EXISTS { ?l2r rdf:reifies <<( $this archimate:triggering ?target )>> }
+                        || EXISTS { ?l2r rdf:reifies <<( $this archimate:triggering ?target )>> .
+                                    FILTER NOT EXISTS { ?l2r archimate:confidence ?l2c } })
                 $this rdf:type/rdfs:subClassOf* archimate:CoreLayer .
                 FILTER NOT EXISTS {
                     { $this rdf:type/rdfs:subClassOf* archimate:BehaviorAspect }
@@ -270,6 +302,11 @@ avmeta:TriggeringTargetConstraint rdf:type sh:NodeShape ;
         sh:select """
             SELECT $this WHERE {
                 ?source archimate:triggering $this .
+                # Level 2 is the direct metamodel: judge only drawn relationships. A triple whose
+                # every reifier is a derivation is checked by core and Level 3 instead.
+                FILTER (NOT EXISTS { ?l2r rdf:reifies <<( ?source archimate:triggering $this )>> }
+                        || EXISTS { ?l2r rdf:reifies <<( ?source archimate:triggering $this )>> .
+                                    FILTER NOT EXISTS { ?l2r archimate:confidence ?l2c } })
                 $this rdf:type/rdfs:subClassOf* archimate:CoreLayer .
                 FILTER NOT EXISTS {
                     { $this rdf:type/rdfs:subClassOf* archimate:BehaviorAspect }
@@ -291,6 +328,11 @@ avmeta:FlowSourceConstraint rdf:type sh:NodeShape ;
         sh:select """
             SELECT $this WHERE {
                 $this archimate:flow ?target .
+                # Level 2 is the direct metamodel: judge only drawn relationships. A triple whose
+                # every reifier is a derivation is checked by core and Level 3 instead.
+                FILTER (NOT EXISTS { ?l2r rdf:reifies <<( $this archimate:flow ?target )>> }
+                        || EXISTS { ?l2r rdf:reifies <<( $this archimate:flow ?target )>> .
+                                    FILTER NOT EXISTS { ?l2r archimate:confidence ?l2c } })
                 $this rdf:type/rdfs:subClassOf* archimate:CoreLayer .
                 FILTER NOT EXISTS {
                     { $this rdf:type/rdfs:subClassOf* archimate:BehaviorAspect }
@@ -310,6 +352,11 @@ avmeta:FlowTargetConstraint rdf:type sh:NodeShape ;
         sh:select """
             SELECT $this WHERE {
                 ?source archimate:flow $this .
+                # Level 2 is the direct metamodel: judge only drawn relationships. A triple whose
+                # every reifier is a derivation is checked by core and Level 3 instead.
+                FILTER (NOT EXISTS { ?l2r rdf:reifies <<( ?source archimate:flow $this )>> }
+                        || EXISTS { ?l2r rdf:reifies <<( ?source archimate:flow $this )>> .
+                                    FILTER NOT EXISTS { ?l2r archimate:confidence ?l2c } })
                 $this rdf:type/rdfs:subClassOf* archimate:CoreLayer .
                 FILTER NOT EXISTS {
                     { $this rdf:type/rdfs:subClassOf* archimate:BehaviorAspect }
@@ -348,6 +395,11 @@ avmeta:StrategyAssignmentTarget rdf:type sh:NodeShape ;
         sh:select """
             SELECT $this ?target WHERE {
                 $this archimate:assignment ?target .
+                # Level 2 is the direct metamodel: judge only drawn relationships. A triple whose
+                # every reifier is a derivation is checked by core and Level 3 instead.
+                FILTER (NOT EXISTS { ?l2r rdf:reifies <<( $this archimate:assignment ?target )>> }
+                        || EXISTS { ?l2r rdf:reifies <<( $this archimate:assignment ?target )>> .
+                                    FILTER NOT EXISTS { ?l2r archimate:confidence ?l2c } })
                 # Source is Strategy StructureAspect (Resource)
                 $this rdf:type/rdfs:subClassOf* archimate:StructureAspect .
                 $this rdf:type/rdfs:subClassOf* archimate:StrategyLayer .
@@ -376,6 +428,11 @@ avmeta:StrategyBehaviorRealizesCoA rdf:type sh:NodeShape ;
         sh:select """
             SELECT $this ?target WHERE {
                 $this archimate:realization ?target .
+                # Level 2 is the direct metamodel: judge only drawn relationships. A triple whose
+                # every reifier is a derivation is checked by core and Level 3 instead.
+                FILTER (NOT EXISTS { ?l2r rdf:reifies <<( $this archimate:realization ?target )>> }
+                        || EXISTS { ?l2r rdf:reifies <<( $this archimate:realization ?target )>> .
+                                    FILTER NOT EXISTS { ?l2r archimate:confidence ?l2c } })
                 # Source is CourseOfAction
                 $this rdf:type/rdfs:subClassOf* archimate:CourseOfAction .
                 # Target is Capability or ValueStream
@@ -421,6 +478,11 @@ avmeta:CoreInterfaceAssignmentTarget rdf:type sh:NodeShape ;
         sh:select """
             SELECT $this ?target WHERE {
                 $this archimate:assignment ?target .
+                # Level 2 is the direct metamodel: judge only drawn relationships. A triple whose
+                # every reifier is a derivation is checked by core and Level 3 instead.
+                FILTER (NOT EXISTS { ?l2r rdf:reifies <<( $this archimate:assignment ?target )>> }
+                        || EXISTS { ?l2r rdf:reifies <<( $this archimate:assignment ?target )>> .
+                                    FILTER NOT EXISTS { ?l2r archimate:confidence ?l2c } })
                 # Source is an Interface element (Business, Application, or Technology)
                 FILTER(?interfaceType IN (archimate:BusinessInterface, archimate:ApplicationInterface, archimate:TechnologyInterface))
                 $this rdf:type/rdfs:subClassOf* ?interfaceType .
@@ -475,6 +537,11 @@ avmeta:NoRealizationOfBusinessActiveStructure rdf:type sh:NodeShape ;
         sh:select """
             SELECT $this ?target WHERE {
                 $this archimate:realization ?target .
+                # Level 2 is the direct metamodel: judge only drawn relationships. A triple whose
+                # every reifier is a derivation is checked by core and Level 3 instead.
+                FILTER (NOT EXISTS { ?l2r rdf:reifies <<( $this archimate:realization ?target )>> }
+                        || EXISTS { ?l2r rdf:reifies <<( $this archimate:realization ?target )>> .
+                                    FILTER NOT EXISTS { ?l2r archimate:confidence ?l2c } })
                 # Target is Business ActiveStructure
                 ?target rdf:type/rdfs:subClassOf* archimate:ActiveStructure .
                 ?target rdf:type/rdfs:subClassOf* archimate:BusinessLayer .
@@ -516,6 +583,11 @@ avmeta:PhysicalAssignmentSource rdf:type sh:NodeShape ;
         sh:select """
             SELECT $this WHERE {
                 $this archimate:assignment ?target .
+                # Level 2 is the direct metamodel: judge only drawn relationships. A triple whose
+                # every reifier is a derivation is checked by core and Level 3 instead.
+                FILTER (NOT EXISTS { ?l2r rdf:reifies <<( $this archimate:assignment ?target )>> }
+                        || EXISTS { ?l2r rdf:reifies <<( $this archimate:assignment ?target )>> .
+                                    FILTER NOT EXISTS { ?l2r archimate:confidence ?l2c } })
                 $this rdf:type/rdfs:subClassOf* archimate:PhysicalLayer .
                 FILTER NOT EXISTS {
                     $this rdf:type/rdfs:subClassOf* archimate:ActiveStructure
@@ -537,6 +609,11 @@ avmeta:PhysicalAssignmentTarget rdf:type sh:NodeShape ;
         sh:select """
             SELECT $this WHERE {
                 ?source archimate:assignment $this .
+                # Level 2 is the direct metamodel: judge only drawn relationships. A triple whose
+                # every reifier is a derivation is checked by core and Level 3 instead.
+                FILTER (NOT EXISTS { ?l2r rdf:reifies <<( ?source archimate:assignment $this )>> }
+                        || EXISTS { ?l2r rdf:reifies <<( ?source archimate:assignment $this )>> .
+                                    FILTER NOT EXISTS { ?l2r archimate:confidence ?l2c } })
                 $this rdf:type/rdfs:subClassOf* archimate:PhysicalLayer .
                 FILTER NOT EXISTS {
                     $this rdf:type/rdfs:subClassOf* archimate:ActiveStructure
@@ -577,6 +654,11 @@ avmeta:MotivationAssignmentSource rdf:type sh:NodeShape ;
         sh:select """
             SELECT $this ?target WHERE {
                 $this archimate:assignment ?target .
+                # Level 2 is the direct metamodel: judge only drawn relationships. A triple whose
+                # every reifier is a derivation is checked by core and Level 3 instead.
+                FILTER (NOT EXISTS { ?l2r rdf:reifies <<( $this archimate:assignment ?target )>> }
+                        || EXISTS { ?l2r rdf:reifies <<( $this archimate:assignment ?target )>> .
+                                    FILTER NOT EXISTS { ?l2r archimate:confidence ?l2c } })
                 ?target rdf:type/rdfs:subClassOf* archimate:MotivationAspect .
                 # Source must be Business ActiveStructure
                 FILTER NOT EXISTS {
@@ -596,6 +678,11 @@ avmeta:MotivationAssignmentTarget rdf:type sh:NodeShape ;
         sh:select """
             SELECT $this WHERE {
                 ?source archimate:assignment $this .
+                # Level 2 is the direct metamodel: judge only drawn relationships. A triple whose
+                # every reifier is a derivation is checked by core and Level 3 instead.
+                FILTER (NOT EXISTS { ?l2r rdf:reifies <<( ?source archimate:assignment $this )>> }
+                        || EXISTS { ?l2r rdf:reifies <<( ?source archimate:assignment $this )>> .
+                                    FILTER NOT EXISTS { ?l2r archimate:confidence ?l2c } })
                 $this rdf:type/rdfs:subClassOf* archimate:MotivationAspect .
                 FILTER NOT EXISTS {
                     $this rdf:type/rdfs:subClassOf* archimate:Stakeholder
@@ -616,6 +703,12 @@ avmeta:MotivationNoTriggeringSource rdf:type sh:NodeShape ;
         sh:message "Motivation elements should not be sources of triggering relationships" ;
         sh:select """
             SELECT $this WHERE {
+                $this archimate:triggering ?target .
+                # Level 2 is the direct metamodel: judge only drawn relationships. A triple whose
+                # every reifier is a derivation is checked by core and Level 3 instead.
+                FILTER (NOT EXISTS { ?l2r rdf:reifies <<( $this archimate:triggering ?target )>> }
+                        || EXISTS { ?l2r rdf:reifies <<( $this archimate:triggering ?target )>> .
+                                    FILTER NOT EXISTS { ?l2r archimate:confidence ?l2c } })
                 $this rdf:type/rdfs:subClassOf* archimate:MotivationAspect .
             }
         """
@@ -629,6 +722,12 @@ avmeta:MotivationNoTriggeringTarget rdf:type sh:NodeShape ;
         sh:message "Motivation elements should not be targets of triggering relationships" ;
         sh:select """
             SELECT $this WHERE {
+                ?source archimate:triggering $this .
+                # Level 2 is the direct metamodel: judge only drawn relationships. A triple whose
+                # every reifier is a derivation is checked by core and Level 3 instead.
+                FILTER (NOT EXISTS { ?l2r rdf:reifies <<( ?source archimate:triggering $this )>> }
+                        || EXISTS { ?l2r rdf:reifies <<( ?source archimate:triggering $this )>> .
+                                    FILTER NOT EXISTS { ?l2r archimate:confidence ?l2c } })
                 $this rdf:type/rdfs:subClassOf* archimate:MotivationAspect .
             }
         """
@@ -642,6 +741,12 @@ avmeta:MotivationNoFlowSource rdf:type sh:NodeShape ;
         sh:message "Motivation elements should not be sources of flow relationships" ;
         sh:select """
             SELECT $this WHERE {
+                $this archimate:flow ?target .
+                # Level 2 is the direct metamodel: judge only drawn relationships. A triple whose
+                # every reifier is a derivation is checked by core and Level 3 instead.
+                FILTER (NOT EXISTS { ?l2r rdf:reifies <<( $this archimate:flow ?target )>> }
+                        || EXISTS { ?l2r rdf:reifies <<( $this archimate:flow ?target )>> .
+                                    FILTER NOT EXISTS { ?l2r archimate:confidence ?l2c } })
                 $this rdf:type/rdfs:subClassOf* archimate:MotivationAspect .
             }
         """
@@ -655,6 +760,12 @@ avmeta:MotivationNoFlowTarget rdf:type sh:NodeShape ;
         sh:message "Motivation elements should not be targets of flow relationships" ;
         sh:select """
             SELECT $this WHERE {
+                ?source archimate:flow $this .
+                # Level 2 is the direct metamodel: judge only drawn relationships. A triple whose
+                # every reifier is a derivation is checked by core and Level 3 instead.
+                FILTER (NOT EXISTS { ?l2r rdf:reifies <<( ?source archimate:flow $this )>> }
+                        || EXISTS { ?l2r rdf:reifies <<( ?source archimate:flow $this )>> .
+                                    FILTER NOT EXISTS { ?l2r archimate:confidence ?l2c } })
                 $this rdf:type/rdfs:subClassOf* archimate:MotivationAspect .
             }
         """
@@ -674,6 +785,11 @@ avmeta:MotivationRealizationTarget rdf:type sh:NodeShape ;
         sh:select """
             SELECT $this ?target WHERE {
                 $this archimate:realization ?target .
+                # Level 2 is the direct metamodel: judge only drawn relationships. A triple whose
+                # every reifier is a derivation is checked by core and Level 3 instead.
+                FILTER (NOT EXISTS { ?l2r rdf:reifies <<( $this archimate:realization ?target )>> }
+                        || EXISTS { ?l2r rdf:reifies <<( $this archimate:realization ?target )>> .
+                                    FILTER NOT EXISTS { ?l2r archimate:confidence ?l2c } })
                 $this rdf:type/rdfs:subClassOf* archimate:MotivationAspect .
                 FILTER NOT EXISTS {
                     ?target rdf:type/rdfs:subClassOf* archimate:MotivationAspect
@@ -716,6 +832,11 @@ avmeta:StrategyRealizationTarget rdf:type sh:NodeShape ;
         sh:select """
             SELECT $this ?target WHERE {
                 $this archimate:realization ?target .
+                # Level 2 is the direct metamodel: judge only drawn relationships. A triple whose
+                # every reifier is a derivation is checked by core and Level 3 instead.
+                FILTER (NOT EXISTS { ?l2r rdf:reifies <<( $this archimate:realization ?target )>> }
+                        || EXISTS { ?l2r rdf:reifies <<( $this archimate:realization ?target )>> .
+                                    FILTER NOT EXISTS { ?l2r archimate:confidence ?l2c } })
                 # Source is Strategy layer
                 $this rdf:type/rdfs:subClassOf* archimate:StrategyLayer .
                 # Target is Core layer (not Strategy, not Motivation)
