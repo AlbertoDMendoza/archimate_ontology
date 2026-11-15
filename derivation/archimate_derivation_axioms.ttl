@@ -11320,10 +11320,12 @@ archi:ApplicationService archi:permitsDirectAssociation archi:BusinessActor .
 archi:ApplicationService archi:permitsDirectAssociation archi:BusinessCollaboration .
 archi:ApplicationService archi:permitsDirectAssociation archi:BusinessEvent .
 archi:ApplicationService archi:permitsDirectAssociation archi:BusinessFunction .
+archi:ApplicationService archi:permitsDirectServing archi:BusinessFunction .
 archi:ApplicationService archi:permitsDirectAssociation archi:BusinessInteraction .
 archi:ApplicationService archi:permitsDirectAssociation archi:BusinessInterface .
 archi:ApplicationService archi:permitsDirectAssociation archi:BusinessObject .
 archi:ApplicationService archi:permitsDirectAssociation archi:BusinessProcess .
+archi:ApplicationService archi:permitsDirectServing archi:BusinessProcess .
 archi:ApplicationService archi:permitsDirectAssociation archi:BusinessRole .
 archi:ApplicationService archi:permitsDirectAssociation archi:BusinessService .
 archi:ApplicationService archi:permitsDirectRealization archi:BusinessService .
@@ -16126,6 +16128,7 @@ archi:TechnologyProcess archi:permitsDirectRealization archi:ValueStream .
 archi:TechnologyProcess archi:permitsDirectAssociation archi:WorkPackage .
 archi:TechnologyService archi:permitsDirectAssociation archi:ApplicationCollaboration .
 archi:TechnologyService archi:permitsDirectAssociation archi:ApplicationComponent .
+archi:TechnologyService archi:permitsDirectServing archi:ApplicationComponent .
 archi:TechnologyService archi:permitsDirectAssociation archi:ApplicationEvent .
 archi:TechnologyService archi:permitsDirectAssociation archi:ApplicationFunction .
 archi:TechnologyService archi:permitsDirectAssociation archi:ApplicationInteraction .

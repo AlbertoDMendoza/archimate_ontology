@@ -711,10 +711,12 @@ archi:ApplicationService archi:association archi:BusinessActor .
 archi:ApplicationService archi:association archi:BusinessCollaboration .
 archi:ApplicationService archi:association archi:BusinessEvent .
 archi:ApplicationService archi:association archi:BusinessFunction .
+archi:ApplicationService archi:serving archi:BusinessFunction .
 archi:ApplicationService archi:association archi:BusinessInteraction .
 archi:ApplicationService archi:association archi:BusinessInterface .
 archi:ApplicationService archi:association archi:BusinessObject .
 archi:ApplicationService archi:association archi:BusinessProcess .
+archi:ApplicationService archi:serving archi:BusinessProcess .
 archi:ApplicationService archi:association archi:BusinessRole .
 archi:ApplicationService archi:association archi:BusinessService .
 archi:ApplicationService archi:realization archi:BusinessService .
@@ -5517,6 +5519,7 @@ archi:TechnologyProcess archi:realization archi:ValueStream .
 archi:TechnologyProcess archi:association archi:WorkPackage .
 archi:TechnologyService archi:association archi:ApplicationCollaboration .
 archi:TechnologyService archi:association archi:ApplicationComponent .
+archi:TechnologyService archi:serving archi:ApplicationComponent .
 archi:TechnologyService archi:association archi:ApplicationEvent .
 archi:TechnologyService archi:association archi:ApplicationFunction .
 archi:TechnologyService archi:association archi:ApplicationInteraction .

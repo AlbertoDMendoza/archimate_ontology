@@ -484,11 +484,11 @@
         <target concept="BusinessActor" relations="fOtv" />
         <target concept="BusinessCollaboration" relations="fOtv" />
         <target concept="BusinessEvent" relations="fOtv" />
-        <target concept="BusinessFunction" relations="fOtv" />
+        <target concept="BusinessFunction" relations="fOtV" />
         <target concept="BusinessInteraction" relations="fOtv" />
         <target concept="BusinessInterface" relations="fOtv" />
         <target concept="BusinessObject" relations="aO" />
-        <target concept="BusinessProcess" relations="fOtv" />
+        <target concept="BusinessProcess" relations="fOtV" />
         <target concept="BusinessRole" relations="fOtv" />
         <target concept="BusinessService" relations="fORtv" />
         <target concept="Capability" relations="OR" />
@@ -3672,7 +3672,7 @@
 
     <source concept="TechnologyService">
         <target concept="ApplicationCollaboration" relations="fOtv" />
-        <target concept="ApplicationComponent" relations="fOtv" />
+        <target concept="ApplicationComponent" relations="fOtV" />
         <target concept="ApplicationEvent" relations="fOtv" />
         <target concept="ApplicationFunction" relations="fOtv" />
         <target concept="ApplicationInteraction" relations="fOtv" />

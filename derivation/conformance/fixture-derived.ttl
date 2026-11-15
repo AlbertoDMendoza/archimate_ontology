@@ -886,7 +886,6 @@ archi:ApplicationService archi:flow archi:BusinessEvent .
 archi:ApplicationService archi:serving archi:BusinessEvent .
 archi:ApplicationService archi:triggering archi:BusinessEvent .
 archi:ApplicationService archi:flow archi:BusinessFunction .
-archi:ApplicationService archi:serving archi:BusinessFunction .
 archi:ApplicationService archi:triggering archi:BusinessFunction .
 archi:ApplicationService archi:flow archi:BusinessInteraction .
 archi:ApplicationService archi:serving archi:BusinessInteraction .
@@ -896,7 +895,6 @@ archi:ApplicationService archi:serving archi:BusinessInterface .
 archi:ApplicationService archi:triggering archi:BusinessInterface .
 archi:ApplicationService archi:access archi:BusinessObject .
 archi:ApplicationService archi:flow archi:BusinessProcess .
-archi:ApplicationService archi:serving archi:BusinessProcess .
 archi:ApplicationService archi:triggering archi:BusinessProcess .
 archi:ApplicationService archi:flow archi:BusinessRole .
 archi:ApplicationService archi:serving archi:BusinessRole .
@@ -4655,7 +4653,6 @@ archi:TechnologyService archi:flow archi:ApplicationCollaboration .
 archi:TechnologyService archi:serving archi:ApplicationCollaboration .
 archi:TechnologyService archi:triggering archi:ApplicationCollaboration .
 archi:TechnologyService archi:flow archi:ApplicationComponent .
-archi:TechnologyService archi:serving archi:ApplicationComponent .
 archi:TechnologyService archi:triggering archi:ApplicationComponent .
 archi:TechnologyService archi:flow archi:ApplicationEvent .
 archi:TechnologyService archi:serving archi:ApplicationEvent .
