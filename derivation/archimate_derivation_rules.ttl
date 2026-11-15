@@ -157,6 +157,14 @@ deriv:DR2_StructuralChain rdf:type sh:SPARQLRule ;
                 archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?rel1 archimate:permittedBy ?permitsRel1 .
+            ?rel2 archimate:permittedBy ?permitsRel2 .
+
             # Find chain of two structural relationships
             ?a ?rel1 ?b .
             ?b ?rel2 ?c .
@@ -176,12 +184,15 @@ deriv:DR2_StructuralChain rdf:type sh:SPARQLRule ;
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?a ?weakerRel ?c }
 
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?rel1 archimate:permittedBy ?permitsRel1 }
-            FILTER EXISTS { ?rel2 archimate:permittedBy ?permitsRel2 }
+            # Appendix B permits this relationship between these endpoint types.
+            # Requires archimate_derivation_axioms.ttl. Checked before the restrictions
+            # below so their OPTIONAL lookups run only on rows the table already permits.
+            FILTER EXISTS {
+                ?a rdf:type ?permSourceType .
+                ?c rdf:type ?permTargetType .
+                ?weakerRel archimate:permittedBy ?permits .
+                ?permSourceType ?permits ?permTargetType .
+            }
 
             # --- Restrictions on applying this rule -------------------------
             # Named explicitly because two rules conclude in the opposite
@@ -218,15 +229,6 @@ deriv:DR2_StructuralChain rdf:type sh:SPARQLRule ;
                      && NOT EXISTS { ?b rdf:type ?lg .
                                      FILTER(?lg IN (archimate:Location, archimate:Grouping)) } )
             )
-
-            # Appendix B permits this relationship between these endpoint types.
-            # Requires archimate_derivation_axioms.ttl.
-            FILTER EXISTS {
-                ?a rdf:type ?permSourceType .
-                ?c rdf:type ?permTargetType .
-                ?weakerRel archimate:permittedBy ?permits .
-                ?permSourceType ?permits ?permTargetType .
-            }
 
             # Cross-domain endpoint restrictions.
             FILTER( !BOUND(?domSource) || !BOUND(?domTarget) || (
@@ -293,6 +295,14 @@ deriv:DR3_StructuralDependency rdf:type sh:SPARQLRule ;
                 archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?depRel archimate:permittedBy ?permitsDepRel .
+            ?structRel archimate:permittedBy ?permitsStructRel .
+
             ?a ?structRel ?b .
             ?b ?depRel ?c .
             
@@ -302,12 +312,15 @@ deriv:DR3_StructuralDependency rdf:type sh:SPARQLRule ;
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?a ?depRel ?c }
 
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?depRel archimate:permittedBy ?permitsDepRel }
-            FILTER EXISTS { ?structRel archimate:permittedBy ?permitsStructRel }
+            # Appendix B permits this relationship between these endpoint types.
+            # Requires archimate_derivation_axioms.ttl. Checked before the restrictions
+            # below so their OPTIONAL lookups run only on rows the table already permits.
+            FILTER EXISTS {
+                ?a rdf:type ?permSourceType .
+                ?c rdf:type ?permTargetType .
+                ?depRel archimate:permittedBy ?permits .
+                ?permSourceType ?permits ?permTargetType .
+            }
 
             # --- Restrictions on applying this rule -------------------------
             # Named explicitly because two rules conclude in the opposite
@@ -344,15 +357,6 @@ deriv:DR3_StructuralDependency rdf:type sh:SPARQLRule ;
                      && NOT EXISTS { ?b rdf:type ?lg .
                                      FILTER(?lg IN (archimate:Location, archimate:Grouping)) } )
             )
-
-            # Appendix B permits this relationship between these endpoint types.
-            # Requires archimate_derivation_axioms.ttl.
-            FILTER EXISTS {
-                ?a rdf:type ?permSourceType .
-                ?c rdf:type ?permTargetType .
-                ?depRel archimate:permittedBy ?permits .
-                ?permSourceType ?permits ?permTargetType .
-            }
 
             # Cross-domain endpoint restrictions.
             FILTER( !BOUND(?domSource) || !BOUND(?domTarget) || (
@@ -419,6 +423,14 @@ deriv:DR4_OpposingStructuralDependency rdf:type sh:SPARQLRule ;
                 archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?depRel archimate:permittedBy ?permitsDepRel .
+            ?structRel archimate:permittedBy ?permitsStructRel .
+
             ?a ?structRel ?b .
             ?c ?depRel ?b .
             
@@ -428,12 +440,15 @@ deriv:DR4_OpposingStructuralDependency rdf:type sh:SPARQLRule ;
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?c ?depRel ?a }
 
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?depRel archimate:permittedBy ?permitsDepRel }
-            FILTER EXISTS { ?structRel archimate:permittedBy ?permitsStructRel }
+            # Appendix B permits this relationship between these endpoint types.
+            # Requires archimate_derivation_axioms.ttl. Checked before the restrictions
+            # below so their OPTIONAL lookups run only on rows the table already permits.
+            FILTER EXISTS {
+                ?c rdf:type ?permSourceType .
+                ?a rdf:type ?permTargetType .
+                ?depRel archimate:permittedBy ?permits .
+                ?permSourceType ?permits ?permTargetType .
+            }
 
             # --- Restrictions on applying this rule -------------------------
             # Named explicitly because two rules conclude in the opposite
@@ -470,15 +485,6 @@ deriv:DR4_OpposingStructuralDependency rdf:type sh:SPARQLRule ;
                      && NOT EXISTS { ?b rdf:type ?lg .
                                      FILTER(?lg IN (archimate:Location, archimate:Grouping)) } )
             )
-
-            # Appendix B permits this relationship between these endpoint types.
-            # Requires archimate_derivation_axioms.ttl.
-            FILTER EXISTS {
-                ?c rdf:type ?permSourceType .
-                ?a rdf:type ?permTargetType .
-                ?depRel archimate:permittedBy ?permits .
-                ?permSourceType ?permits ?permTargetType .
-            }
 
             # Cross-domain endpoint restrictions.
             FILTER( !BOUND(?domSource) || !BOUND(?domTarget) || (
@@ -545,6 +551,14 @@ deriv:DR5_StructuralDynamic rdf:type sh:SPARQLRule ;
                 archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?dynRel archimate:permittedBy ?permitsDynRel .
+            ?structRel archimate:permittedBy ?permitsStructRel .
+
             ?a ?structRel ?b .
             ?b ?dynRel ?c .
             
@@ -554,12 +568,15 @@ deriv:DR5_StructuralDynamic rdf:type sh:SPARQLRule ;
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?a ?dynRel ?c }
 
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?dynRel archimate:permittedBy ?permitsDynRel }
-            FILTER EXISTS { ?structRel archimate:permittedBy ?permitsStructRel }
+            # Appendix B permits this relationship between these endpoint types.
+            # Requires archimate_derivation_axioms.ttl. Checked before the restrictions
+            # below so their OPTIONAL lookups run only on rows the table already permits.
+            FILTER EXISTS {
+                ?a rdf:type ?permSourceType .
+                ?c rdf:type ?permTargetType .
+                ?dynRel archimate:permittedBy ?permits .
+                ?permSourceType ?permits ?permTargetType .
+            }
 
             # --- Restrictions on applying this rule -------------------------
             # Named explicitly because two rules conclude in the opposite
@@ -596,15 +613,6 @@ deriv:DR5_StructuralDynamic rdf:type sh:SPARQLRule ;
                      && NOT EXISTS { ?b rdf:type ?lg .
                                      FILTER(?lg IN (archimate:Location, archimate:Grouping)) } )
             )
-
-            # Appendix B permits this relationship between these endpoint types.
-            # Requires archimate_derivation_axioms.ttl.
-            FILTER EXISTS {
-                ?a rdf:type ?permSourceType .
-                ?c rdf:type ?permTargetType .
-                ?dynRel archimate:permittedBy ?permits .
-                ?permSourceType ?permits ?permTargetType .
-            }
 
             # Cross-domain endpoint restrictions.
             FILTER( !BOUND(?domSource) || !BOUND(?domTarget) || (
@@ -671,6 +679,13 @@ deriv:DR6_StructuralFlow rdf:type sh:SPARQLRule ;
                 archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?structRel archimate:permittedBy ?permitsStructRel .
+
             ?a ?structRel ?b .
             ?c archimate:flow ?b .
             
@@ -679,11 +694,15 @@ deriv:DR6_StructuralFlow rdf:type sh:SPARQLRule ;
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?c archimate:flow ?a }
 
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?structRel archimate:permittedBy ?permitsStructRel }
+            # Appendix B permits this relationship between these endpoint types.
+            # Requires archimate_derivation_axioms.ttl. Checked before the restrictions
+            # below so their OPTIONAL lookups run only on rows the table already permits.
+            FILTER EXISTS {
+                ?c rdf:type ?permSourceType .
+                ?a rdf:type ?permTargetType .
+                archimate:flow archimate:permittedBy ?permits .
+                ?permSourceType ?permits ?permTargetType .
+            }
 
             # --- Restrictions on applying this rule -------------------------
             # Named explicitly because two rules conclude in the opposite
@@ -720,15 +739,6 @@ deriv:DR6_StructuralFlow rdf:type sh:SPARQLRule ;
                      && NOT EXISTS { ?b rdf:type ?lg .
                                      FILTER(?lg IN (archimate:Location, archimate:Grouping)) } )
             )
-
-            # Appendix B permits this relationship between these endpoint types.
-            # Requires archimate_derivation_axioms.ttl.
-            FILTER EXISTS {
-                ?c rdf:type ?permSourceType .
-                ?a rdf:type ?permTargetType .
-                archimate:flow archimate:permittedBy ?permits .
-                ?permSourceType ?permits ?permTargetType .
-            }
 
             # Cross-domain endpoint restrictions.
             FILTER( !BOUND(?domSource) || !BOUND(?domTarget) || (
@@ -795,6 +805,13 @@ deriv:DR7_TriggeringStructural rdf:type sh:SPARQLRule ;
                 archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?structRel archimate:permittedBy ?permitsStructRel .
+
             ?a archimate:triggering ?b .
             ?b ?structRel ?c .
             
@@ -803,11 +820,15 @@ deriv:DR7_TriggeringStructural rdf:type sh:SPARQLRule ;
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?a archimate:triggering ?c }
 
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?structRel archimate:permittedBy ?permitsStructRel }
+            # Appendix B permits this relationship between these endpoint types.
+            # Requires archimate_derivation_axioms.ttl. Checked before the restrictions
+            # below so their OPTIONAL lookups run only on rows the table already permits.
+            FILTER EXISTS {
+                ?a rdf:type ?permSourceType .
+                ?c rdf:type ?permTargetType .
+                archimate:triggering archimate:permittedBy ?permits .
+                ?permSourceType ?permits ?permTargetType .
+            }
 
             # --- Restrictions on applying this rule -------------------------
             # Named explicitly because two rules conclude in the opposite
@@ -844,15 +865,6 @@ deriv:DR7_TriggeringStructural rdf:type sh:SPARQLRule ;
                      && NOT EXISTS { ?b rdf:type ?lg .
                                      FILTER(?lg IN (archimate:Location, archimate:Grouping)) } )
             )
-
-            # Appendix B permits this relationship between these endpoint types.
-            # Requires archimate_derivation_axioms.ttl.
-            FILTER EXISTS {
-                ?a rdf:type ?permSourceType .
-                ?c rdf:type ?permTargetType .
-                archimate:triggering archimate:permittedBy ?permits .
-                ?permSourceType ?permits ?permTargetType .
-            }
 
             # Cross-domain endpoint restrictions.
             FILTER( !BOUND(?domSource) || !BOUND(?domTarget) || (
@@ -925,6 +937,16 @@ deriv:DR8_TriggeringTransitivity rdf:type sh:SPARQLRule ;
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?a archimate:triggering ?c }
 
+            # Appendix B permits this relationship between these endpoint types.
+            # Requires archimate_derivation_axioms.ttl. Checked before the restrictions
+            # below so their OPTIONAL lookups run only on rows the table already permits.
+            FILTER EXISTS {
+                ?a rdf:type ?permSourceType .
+                ?c rdf:type ?permTargetType .
+                archimate:triggering archimate:permittedBy ?permits .
+                ?permSourceType ?permits ?permTargetType .
+            }
+
             # --- Restrictions on applying this rule -------------------------
             # Named explicitly because two rules conclude in the opposite
             # direction to the chain they match.
@@ -960,15 +982,6 @@ deriv:DR8_TriggeringTransitivity rdf:type sh:SPARQLRule ;
                      && NOT EXISTS { ?b rdf:type ?lg .
                                      FILTER(?lg IN (archimate:Location, archimate:Grouping)) } )
             )
-
-            # Appendix B permits this relationship between these endpoint types.
-            # Requires archimate_derivation_axioms.ttl.
-            FILTER EXISTS {
-                ?a rdf:type ?permSourceType .
-                ?c rdf:type ?permTargetType .
-                archimate:triggering archimate:permittedBy ?permits .
-                ?permSourceType ?permits ?permTargetType .
-            }
 
             # Cross-domain endpoint restrictions.
             FILTER( !BOUND(?domSource) || !BOUND(?domTarget) || (
@@ -1047,6 +1060,13 @@ deriv:JunctionTransparency rdf:type sh:SPARQLRule ;
                 archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?r archimate:permittedBy ?permitsR .
+
             ?a ?r ?j .
             ?j a archimate:Junction .
             ?j ?r ?c .
@@ -1054,11 +1074,20 @@ deriv:JunctionTransparency rdf:type sh:SPARQLRule ;
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?a ?r ?c }
 
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?r archimate:permittedBy ?permitsR }
+            # Appendix B permits this relationship between these endpoint types.
+            # Requires archimate_derivation_axioms.ttl. A Junction endpoint is exempt:
+            # connectors have no row in the tables, and an intermediate hop of a
+            # multi-junction chain is one. The chain's final conclusion is still judged.
+            FILTER (
+                EXISTS { ?a a archimate:Junction }
+                || EXISTS { ?c a archimate:Junction }
+                || EXISTS {
+                    ?a rdf:type ?permSourceType .
+                    ?c rdf:type ?permTargetType .
+                    ?r archimate:permittedBy ?permits .
+                    ?permSourceType ?permits ?permTargetType .
+                }
+            )
 
             # --- Restrictions on applying this rule -------------------------
             # Named explicitly because two rules conclude in the opposite
@@ -1094,21 +1123,6 @@ deriv:JunctionTransparency rdf:type sh:SPARQLRule ;
                      && ?domTarget IN (archimate:MotivationDomain, archimate:StrategyDomain)
                      && NOT EXISTS { ?j rdf:type ?lg .
                                      FILTER(?lg IN (archimate:Location, archimate:Grouping)) } )
-            )
-
-            # Appendix B permits this relationship between these endpoint types.
-            # Requires archimate_derivation_axioms.ttl. A Junction endpoint is exempt:
-            # connectors have no row in the tables, and an intermediate hop of a
-            # multi-junction chain is one. The chain's final conclusion is still judged.
-            FILTER (
-                EXISTS { ?a a archimate:Junction }
-                || EXISTS { ?c a archimate:Junction }
-                || EXISTS {
-                    ?a rdf:type ?permSourceType .
-                    ?c rdf:type ?permTargetType .
-                    ?r archimate:permittedBy ?permits .
-                    ?permSourceType ?permits ?permTargetType .
-                }
             )
 
             # Cross-domain endpoint restrictions.
@@ -1177,6 +1191,13 @@ deriv:PDR1_SpecializationInheritance rdf:type sh:SPARQLRule ;
                 archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?rel archimate:permittedBy ?permitsRel .
+
             ?a archimate:specialization ?b .
             ?b ?rel ?c .
             
@@ -1191,12 +1212,6 @@ deriv:PDR1_SpecializationInheritance rdf:type sh:SPARQLRule ;
             
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?a ?rel ?c }
-
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?rel archimate:permittedBy ?permitsRel }
 
             # Appendix B permits this relationship between these endpoint types.
             # Requires archimate_derivation_axioms.ttl.
@@ -1239,6 +1254,13 @@ deriv:PDR2_SpecializationInheritanceReverse rdf:type sh:SPARQLRule ;
                 archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?rel archimate:permittedBy ?permitsRel .
+
             ?a archimate:specialization ?b .
             ?c ?rel ?b .
             
@@ -1253,12 +1275,6 @@ deriv:PDR2_SpecializationInheritanceReverse rdf:type sh:SPARQLRule ;
             
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?c ?rel ?a }
-
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?rel archimate:permittedBy ?permitsRel }
 
             # Appendix B permits this relationship between these endpoint types.
             # Requires archimate_derivation_axioms.ttl.
@@ -1301,6 +1317,13 @@ deriv:PDR3_SpecializationSourceInheritance rdf:type sh:SPARQLRule ;
                 archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?rel archimate:permittedBy ?permitsRel .
+
             ?a archimate:specialization ?b .
             ?a ?rel ?c .
             
@@ -1315,12 +1338,6 @@ deriv:PDR3_SpecializationSourceInheritance rdf:type sh:SPARQLRule ;
             
             FILTER(?b != ?c)
             FILTER NOT EXISTS { ?b ?rel ?c }
-
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?rel archimate:permittedBy ?permitsRel }
 
             # Appendix B permits this relationship between these endpoint types.
             # Requires archimate_derivation_axioms.ttl.
@@ -1363,6 +1380,13 @@ deriv:PDR4_SpecializationTargetInheritance rdf:type sh:SPARQLRule ;
                 archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?rel archimate:permittedBy ?permitsRel .
+
             ?a archimate:specialization ?b .
             ?c ?rel ?a .
             
@@ -1377,12 +1401,6 @@ deriv:PDR4_SpecializationTargetInheritance rdf:type sh:SPARQLRule ;
             
             FILTER(?c != ?b)
             FILTER NOT EXISTS { ?c ?rel ?b }
-
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?rel archimate:permittedBy ?permitsRel }
 
             # Appendix B permits this relationship between these endpoint types.
             # Requires archimate_derivation_axioms.ttl.
@@ -1425,6 +1443,14 @@ deriv:PDR5_StructuralDependencyAtSource rdf:type sh:SPARQLRule ;
                 archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?depRel archimate:permittedBy ?permitsDepRel .
+            ?structRel archimate:permittedBy ?permitsStructRel .
+
             ?a ?structRel ?b .
             ?c ?depRel ?a .
             
@@ -1433,13 +1459,6 @@ deriv:PDR5_StructuralDependencyAtSource rdf:type sh:SPARQLRule ;
             
             FILTER(?c != ?b)
             FILTER NOT EXISTS { ?c ?depRel ?b }
-
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?depRel archimate:permittedBy ?permitsDepRel }
-            FILTER EXISTS { ?structRel archimate:permittedBy ?permitsStructRel }
 
             # Appendix B permits this relationship between these endpoint types.
             # Requires archimate_derivation_axioms.ttl.
@@ -1482,6 +1501,14 @@ deriv:PDR6_StructuralDependencyFromSource rdf:type sh:SPARQLRule ;
                 archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?depRel archimate:permittedBy ?permitsDepRel .
+            ?structRel archimate:permittedBy ?permitsStructRel .
+
             ?a ?structRel ?b .
             ?a ?depRel ?c .
             
@@ -1490,13 +1517,6 @@ deriv:PDR6_StructuralDependencyFromSource rdf:type sh:SPARQLRule ;
             
             FILTER(?b != ?c)
             FILTER NOT EXISTS { ?b ?depRel ?c }
-
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?depRel archimate:permittedBy ?permitsDepRel }
-            FILTER EXISTS { ?structRel archimate:permittedBy ?permitsStructRel }
 
             # Appendix B permits this relationship between these endpoint types.
             # Requires archimate_derivation_axioms.ttl.
@@ -1539,6 +1559,14 @@ deriv:PDR7_DependencyChain rdf:type sh:SPARQLRule ;
                 archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?rel1 archimate:permittedBy ?permitsRel1 .
+            ?rel2 archimate:permittedBy ?permitsRel2 .
+
             ?a ?rel1 ?b .
             ?b ?rel2 ?c .
             
@@ -1554,13 +1582,6 @@ deriv:PDR7_DependencyChain rdf:type sh:SPARQLRule ;
             
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?a ?weakerRel ?c }
-
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?rel1 archimate:permittedBy ?permitsRel1 }
-            FILTER EXISTS { ?rel2 archimate:permittedBy ?permitsRel2 }
 
             # Appendix B permits this relationship between these endpoint types.
             # Requires archimate_derivation_axioms.ttl.
@@ -1603,6 +1624,13 @@ deriv:PDR8_FlowStructural rdf:type sh:SPARQLRule ;
                 archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?structRel archimate:permittedBy ?permitsStructRel .
+
             ?a archimate:flow ?b .
             ?b ?structRel ?c .
             
@@ -1610,12 +1638,6 @@ deriv:PDR8_FlowStructural rdf:type sh:SPARQLRule ;
             
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?a archimate:flow ?c }
-
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?structRel archimate:permittedBy ?permitsStructRel }
 
             # Appendix B permits this relationship between these endpoint types.
             # Requires archimate_derivation_axioms.ttl.
@@ -1658,6 +1680,14 @@ deriv:PDR9_StructuralDynamicReverse rdf:type sh:SPARQLRule ;
                 archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?dynRel archimate:permittedBy ?permitsDynRel .
+            ?structRel archimate:permittedBy ?permitsStructRel .
+
             ?a ?structRel ?b .
             ?a ?dynRel ?c .
             
@@ -1666,13 +1696,6 @@ deriv:PDR9_StructuralDynamicReverse rdf:type sh:SPARQLRule ;
             
             FILTER(?b != ?c)
             FILTER NOT EXISTS { ?b ?dynRel ?c }
-
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?dynRel archimate:permittedBy ?permitsDynRel }
-            FILTER EXISTS { ?structRel archimate:permittedBy ?permitsStructRel }
 
             # Appendix B permits this relationship between these endpoint types.
             # Requires archimate_derivation_axioms.ttl.
@@ -1762,6 +1785,13 @@ deriv:PDR11_TriggeringStructuralReverse rdf:type sh:SPARQLRule ;
                 archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?structRel archimate:permittedBy ?permitsStructRel .
+
             ?a archimate:triggering ?b .
             ?c ?structRel ?b .
             
@@ -1769,12 +1799,6 @@ deriv:PDR11_TriggeringStructuralReverse rdf:type sh:SPARQLRule ;
             
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?a archimate:triggering ?c }
-
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?structRel archimate:permittedBy ?permitsStructRel }
 
             # Appendix B permits this relationship between these endpoint types.
             # Requires archimate_derivation_axioms.ttl.
@@ -1817,6 +1841,14 @@ deriv:PDR12_GroupingDerivation rdf:type sh:SPARQLRule ;
                 archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?sourceRel archimate:permittedBy ?permitsSourceRel .
+            ?targetRel archimate:permittedBy ?permitsTargetRel .
+
             ?b ?sourceRel ?a .
             ?b ?targetRel ?c .
             
@@ -1839,13 +1871,6 @@ deriv:PDR12_GroupingDerivation rdf:type sh:SPARQLRule ;
             
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?a ?targetRel ?c }
-
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?sourceRel archimate:permittedBy ?permitsSourceRel }
-            FILTER EXISTS { ?targetRel archimate:permittedBy ?permitsTargetRel }
 
             # Appendix B permits this relationship between these endpoint types.
             # Requires archimate_derivation_axioms.ttl.
