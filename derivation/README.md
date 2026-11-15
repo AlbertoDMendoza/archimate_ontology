@@ -56,7 +56,9 @@ ASK { archi:ApplicationComponent archi:permitsRealization archi:ApplicationProce
 ```
 
 `archi:permittedBy` maps a relation to the predicate carrying its permissions, so one generic query can
-look up permission for whatever relation it is handling.
+look up permission for whatever relation it is handling. `archi:permittedDirectlyBy` does the same for the direct
+half; `validation/archimate_validation_relationships.ttl` uses it to hold every drawn relationship to
+`permitsDirect`.
 
 ## Valid and potential derivations
 

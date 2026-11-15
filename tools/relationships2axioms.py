@@ -144,6 +144,9 @@ def main():
     A.append("\n### Relation -> the predicate carrying its permissions\n")
     for rel in sorted(set(LETTER.values())):
         A.append(f"archi:{rel} archi:permittedBy archi:{permits_predicate(rel)} .\n")
+    A.append("\n### Relation -> the predicate carrying its DIRECT permissions\n")
+    for rel in sorted(set(LETTER.values())):
+        A.append(f"archi:{rel} archi:permittedDirectlyBy archi:permitsDirect{rel[0].upper()}{rel[1:]} .\n")
     A.append("\n### Permitted relationships per (source, target) — direct union derived\n")
     for (s_, t_) in sorted(permitted):
         for rel in sorted(permitted[(s_, t_)]):

@@ -52,6 +52,19 @@ archi:serving archi:permittedBy archi:permitsServing .
 archi:specialization archi:permittedBy archi:permitsSpecialization .
 archi:triggering archi:permittedBy archi:permitsTriggering .
 
+### Relation -> the predicate carrying its DIRECT permissions
+archi:access archi:permittedDirectlyBy archi:permitsDirectAccess .
+archi:aggregation archi:permittedDirectlyBy archi:permitsDirectAggregation .
+archi:assignment archi:permittedDirectlyBy archi:permitsDirectAssignment .
+archi:association archi:permittedDirectlyBy archi:permitsDirectAssociation .
+archi:composition archi:permittedDirectlyBy archi:permitsDirectComposition .
+archi:flow archi:permittedDirectlyBy archi:permitsDirectFlow .
+archi:influence archi:permittedDirectlyBy archi:permitsDirectInfluence .
+archi:realization archi:permittedDirectlyBy archi:permitsDirectRealization .
+archi:serving archi:permittedDirectlyBy archi:permitsDirectServing .
+archi:specialization archi:permittedDirectlyBy archi:permitsDirectSpecialization .
+archi:triggering archi:permittedDirectlyBy archi:permitsDirectTriggering .
+
 ### Permitted relationships per (source, target) — direct union derived
 archi:ApplicationCollaboration archi:permitsAggregation archi:ApplicationCollaboration .
 archi:ApplicationCollaboration archi:permitsAssociation archi:ApplicationCollaboration .
