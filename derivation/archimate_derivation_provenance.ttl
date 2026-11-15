@@ -71,9 +71,3 @@
     rdfs:domain archimate:Relationship ;
     rdfs:comment "On a derived relationship's reifier: when it was produced." ;
     rdfs:range xsd:dateTime .
-
-<#rejectedBy> rdf:type owl:ObjectProperty ;
-    rdfs:label "rejected by" ;
-    rdfs:domain archimate:Relationship ;
-    rdfs:range sh:ValidationResult ;
-    rdfs:comment "Written by derivation/archimate_derivation_gate.ru on a candidate's reifier in the staging graph: a validation result that appeared only once the candidate was added (or one that rejected a candidate it was derived from). A candidate carrying it is not promoted into the model. Lives in staging only, so it disappears when staging is dropped." .
