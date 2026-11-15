@@ -292,12 +292,8 @@ archi:ApplicationEvent archi:serving archi:ApplicationInteraction .
 archi:ApplicationEvent archi:flow archi:ApplicationInterface .
 archi:ApplicationEvent archi:serving archi:ApplicationInterface .
 archi:ApplicationEvent archi:triggering archi:ApplicationInterface .
-archi:ApplicationEvent archi:flow archi:ApplicationProcess .
 archi:ApplicationEvent archi:serving archi:ApplicationProcess .
-archi:ApplicationEvent archi:triggering archi:ApplicationProcess .
-archi:ApplicationEvent archi:flow archi:ApplicationService .
 archi:ApplicationEvent archi:serving archi:ApplicationService .
-archi:ApplicationEvent archi:triggering archi:ApplicationService .
 archi:ApplicationEvent archi:access archi:Artifact .
 archi:ApplicationEvent archi:influence archi:Assessment .
 archi:ApplicationEvent archi:flow archi:BusinessActor .

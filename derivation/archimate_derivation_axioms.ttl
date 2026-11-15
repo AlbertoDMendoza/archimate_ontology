@@ -10864,7 +10864,11 @@ archi:ApplicationEvent archi:permitsDirectFlow archi:ApplicationInteraction .
 archi:ApplicationEvent archi:permitsDirectTriggering archi:ApplicationInteraction .
 archi:ApplicationEvent archi:permitsDirectAssociation archi:ApplicationInterface .
 archi:ApplicationEvent archi:permitsDirectAssociation archi:ApplicationProcess .
+archi:ApplicationEvent archi:permitsDirectFlow archi:ApplicationProcess .
+archi:ApplicationEvent archi:permitsDirectTriggering archi:ApplicationProcess .
 archi:ApplicationEvent archi:permitsDirectAssociation archi:ApplicationService .
+archi:ApplicationEvent archi:permitsDirectFlow archi:ApplicationService .
+archi:ApplicationEvent archi:permitsDirectTriggering archi:ApplicationService .
 archi:ApplicationEvent archi:permitsDirectAssociation archi:Artifact .
 archi:ApplicationEvent archi:permitsDirectAssociation archi:Assessment .
 archi:ApplicationEvent archi:permitsDirectAssociation archi:BusinessActor .

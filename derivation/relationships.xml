@@ -157,8 +157,8 @@
         <target concept="ApplicationFunction" relations="FOTv" />
         <target concept="ApplicationInteraction" relations="FOTv" />
         <target concept="ApplicationInterface" relations="fOtv" />
-        <target concept="ApplicationProcess" relations="fOtv" />
-        <target concept="ApplicationService" relations="fOtv" />
+        <target concept="ApplicationProcess" relations="FOTv" />
+        <target concept="ApplicationService" relations="FOTv" />
         <target concept="Artifact" relations="aO" />
         <target concept="Assessment" relations="nO" />
         <target concept="BusinessActor" relations="fOtv" />

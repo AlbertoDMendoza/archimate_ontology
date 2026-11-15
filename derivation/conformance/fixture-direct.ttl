@@ -255,7 +255,11 @@ archi:ApplicationEvent archi:flow archi:ApplicationInteraction .
 archi:ApplicationEvent archi:triggering archi:ApplicationInteraction .
 archi:ApplicationEvent archi:association archi:ApplicationInterface .
 archi:ApplicationEvent archi:association archi:ApplicationProcess .
+archi:ApplicationEvent archi:flow archi:ApplicationProcess .
+archi:ApplicationEvent archi:triggering archi:ApplicationProcess .
 archi:ApplicationEvent archi:association archi:ApplicationService .
+archi:ApplicationEvent archi:flow archi:ApplicationService .
+archi:ApplicationEvent archi:triggering archi:ApplicationService .
 archi:ApplicationEvent archi:association archi:Artifact .
 archi:ApplicationEvent archi:association archi:Assessment .
 archi:ApplicationEvent archi:association archi:BusinessActor .
