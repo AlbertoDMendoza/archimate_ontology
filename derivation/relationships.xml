@@ -154,8 +154,8 @@
         <target concept="ApplicationCollaboration" relations="fOtv" />
         <target concept="ApplicationComponent" relations="fOtv" />
         <target concept="ApplicationEvent" relations="CFGOSTv" />
-        <target concept="ApplicationFunction" relations="fOtv" />
-        <target concept="ApplicationInteraction" relations="fOtv" />
+        <target concept="ApplicationFunction" relations="FOTv" />
+        <target concept="ApplicationInteraction" relations="FOTv" />
         <target concept="ApplicationInterface" relations="fOtv" />
         <target concept="ApplicationProcess" relations="fOtv" />
         <target concept="ApplicationService" relations="fOtv" />
@@ -217,11 +217,11 @@
     <source concept="ApplicationFunction">
         <target concept="ApplicationCollaboration" relations="fOtv" />
         <target concept="ApplicationComponent" relations="fOtv" />
-        <target concept="ApplicationEvent" relations="fOtv" />
+        <target concept="ApplicationEvent" relations="FOTv" />
         <target concept="ApplicationFunction" relations="CFGOSTv" />
-        <target concept="ApplicationInteraction" relations="CfGOtv" />
+        <target concept="ApplicationInteraction" relations="CFGOTv" />
         <target concept="ApplicationInterface" relations="fOtv" />
-        <target concept="ApplicationProcess" relations="CfGOtv" />
+        <target concept="ApplicationProcess" relations="CFGOTv" />
         <target concept="ApplicationService" relations="fORtv" />
         <target concept="Artifact" relations="aO" />
         <target concept="Assessment" relations="nO" />
@@ -281,11 +281,11 @@
     <source concept="ApplicationInteraction">
         <target concept="ApplicationCollaboration" relations="fOtv" />
         <target concept="ApplicationComponent" relations="fOtv" />
-        <target concept="ApplicationEvent" relations="fOtv" />
-        <target concept="ApplicationFunction" relations="CfGOtv" />
+        <target concept="ApplicationEvent" relations="FOTv" />
+        <target concept="ApplicationFunction" relations="CFGOTv" />
         <target concept="ApplicationInteraction" relations="CFGOSTv" />
         <target concept="ApplicationInterface" relations="fOtv" />
-        <target concept="ApplicationProcess" relations="CfGOtv" />
+        <target concept="ApplicationProcess" relations="CFGOTv" />
         <target concept="ApplicationService" relations="fORtv" />
         <target concept="Artifact" relations="aO" />
         <target concept="Assessment" relations="nO" />
@@ -343,7 +343,7 @@
     </source>
 
     <source concept="ApplicationInterface">
-        <target concept="ApplicationCollaboration" relations="fOtV" />
+        <target concept="ApplicationCollaboration" relations="fOtv" />
         <target concept="ApplicationComponent" relations="fOtV" />
         <target concept="ApplicationEvent" relations="fOtv" />
         <target concept="ApplicationFunction" relations="fOtv" />
@@ -474,10 +474,10 @@
         <target concept="ApplicationCollaboration" relations="fOtV" />
         <target concept="ApplicationComponent" relations="fOtV" />
         <target concept="ApplicationEvent" relations="FOTv" />
-        <target concept="ApplicationFunction" relations="FOTV" />
-        <target concept="ApplicationInteraction" relations="fOtv" />
+        <target concept="ApplicationFunction" relations="fOtV" />
+        <target concept="ApplicationInteraction" relations="fOtV" />
         <target concept="ApplicationInterface" relations="fOtv" />
-        <target concept="ApplicationProcess" relations="FOTV" />
+        <target concept="ApplicationProcess" relations="fOtV" />
         <target concept="ApplicationService" relations="CFGOSTv" />
         <target concept="Artifact" relations="aO" />
         <target concept="Assessment" relations="nO" />
@@ -742,7 +742,7 @@
         <target concept="BusinessEvent" relations="fIOtv" />
         <target concept="BusinessFunction" relations="fIOtv" />
         <target concept="BusinessInteraction" relations="fIOtv" />
-        <target concept="BusinessInterface" relations="cfgiOtV" />
+        <target concept="BusinessInterface" relations="CfgiOtv" />
         <target concept="BusinessObject" relations="aO" />
         <target concept="BusinessProcess" relations="fIOtv" />
         <target concept="BusinessRole" relations="fGiOtv" />
@@ -808,9 +808,9 @@
         <target concept="BusinessInteraction" relations="FOTv" />
         <target concept="BusinessInterface" relations="fOtv" />
         <target concept="BusinessObject" relations="aO" />
-        <target concept="BusinessProcess" relations="fOtv" />
+        <target concept="BusinessProcess" relations="FOTv" />
         <target concept="BusinessRole" relations="fOtv" />
-        <target concept="BusinessService" relations="fOtv" />
+        <target concept="BusinessService" relations="FOTv" />
         <target concept="Capability" relations="O" />
         <target concept="CommunicationNetwork" relations="fOtv" />
         <target concept="Constraint" relations="NOR" />
@@ -874,7 +874,7 @@
         <target concept="BusinessObject" relations="aO" />
         <target concept="BusinessProcess" relations="CFGOTv" />
         <target concept="BusinessRole" relations="fOtv" />
-        <target concept="BusinessService" relations="fOrtv" />
+        <target concept="BusinessService" relations="fORtv" />
         <target concept="Capability" relations="OR" />
         <target concept="CommunicationNetwork" relations="fOtv" />
         <target concept="Constraint" relations="NOR" />
@@ -938,7 +938,7 @@
         <target concept="BusinessObject" relations="aO" />
         <target concept="BusinessProcess" relations="CFGOTv" />
         <target concept="BusinessRole" relations="fOtv" />
-        <target concept="BusinessService" relations="fOrtv" />
+        <target concept="BusinessService" relations="fORtv" />
         <target concept="Capability" relations="OR" />
         <target concept="CommunicationNetwork" relations="fOtv" />
         <target concept="Constraint" relations="NOR" />
@@ -1256,7 +1256,7 @@
         <target concept="BusinessInteraction" relations="fOtV" />
         <target concept="BusinessInterface" relations="fOtv" />
         <target concept="BusinessObject" relations="AO" />
-        <target concept="BusinessProcess" relations="fOtv" />
+        <target concept="BusinessProcess" relations="fOtV" />
         <target concept="BusinessRole" relations="fOtV" />
         <target concept="BusinessService" relations="CFGOSTv" />
         <target concept="Capability" relations="OR" />
