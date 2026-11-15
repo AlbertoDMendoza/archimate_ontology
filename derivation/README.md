@@ -13,6 +13,7 @@ and SPARQL rules that consume what it produces. Everything needed to use this is
 | `archimate_derivation_strengths.ttl` | the B.2.2 / B.3.3 strength orderings as integers. Load this — the weakest-link rules compare them. |
 | `archimate_derivation_provenance.ttl` | terms recording where a derived relationship came from. Load this — every rule writes them. |
 | `archimate_derivation_rules.ttl` | DR1–DR8 and PDR1–PDR12 as SPARQL 1.2 CONSTRUCT rules writing RDF 1.2 reifiers. |
+| `archimate_derivation_gate.ru` | SPARQL 1.2 Update: the validation gate between rule output and the model (below). |
 | `conformance/fixture-direct.ttl` | *generated.* The direct relationships as type-level instance data. **Test data — never load into a working repository.** |
 | `conformance/fixture-derived.ttl` | *generated.* The derived relationships, same shape. Test data. |
 
@@ -107,6 +108,31 @@ reach the same conclusion are two reifiers of one triple, each with its own `der
 
 **Scope.** The rules are whole-graph: run to a fixpoint over a large model, chained derivations grow
 quadratically. Run them over a bounded subgraph, or search from a given source to a given target.
+
+## The validation gate
+
+The Appendix B tables inside each rule only say a derived relationship *type* is permitted between two
+endpoint *types*. They do not check what validation checks — no circular composition, composition part
+uniqueness, identifiers. So rule output goes to a staging graph, not the model, and
+`archimate_derivation_gate.ru` lets a candidate in only if adding it introduced no new violation:
+
+1. Run the rules over the model plus `<urn:archimate:derivation:staging>`, inserting their results
+   into staging (repeat the valid rules until nothing new is added).
+2. Validate the model alone → `<urn:archimate:derivation:report:baseline>`.
+3. Validate the model plus staging → `<urn:archimate:derivation:report:staged>`.
+4. Run the gate. A violation in the staged report with no match in the baseline rejects every candidate
+   whose subject, object or reifier is its focus node; rejection cascades along `derivedFrom`;
+   surviving valid candidates are asserted, surviving potential ones promoted as reifiers only.
+5. Drop the staging and report graphs.
+
+Level 2 (`validation/archimate_validation_metamodel.ttl`) is the **direct** metamodel — what a modeller
+may draw — so it judges only drawn relationships. A relationship Appendix B permits only as a derivation
+(lowercase in `relationships.xml`) would otherwise be rejected for not being drawable. Derived
+relationships face core (Level 1) and the Appendix B matrix (Level 3).
+
+Measured on the conformance fixture (Jena 6.2, TDB2): 32,905 valid and 1,049 potential candidates,
+validation of model plus staging 294 s, gate 44 s; deliberately faulty candidates and everything derived
+from them rejected, nothing else.
 
 ## Restrictions as positive premises
 
