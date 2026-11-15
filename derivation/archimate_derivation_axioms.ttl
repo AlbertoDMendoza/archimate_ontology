@@ -11401,6 +11401,7 @@ archi:ApplicationService archi:permitsDirectAssociation archi:TechnologyFunction
 archi:ApplicationService archi:permitsDirectAssociation archi:TechnologyInteraction .
 archi:ApplicationService archi:permitsDirectAssociation archi:TechnologyInterface .
 archi:ApplicationService archi:permitsDirectAssociation archi:TechnologyProcess .
+archi:ApplicationService archi:permitsDirectServing archi:TechnologyProcess .
 archi:ApplicationService archi:permitsDirectAssociation archi:TechnologyService .
 archi:ApplicationService archi:permitsDirectAssociation archi:Value .
 archi:ApplicationService archi:permitsDirectAssociation archi:ValueStream .

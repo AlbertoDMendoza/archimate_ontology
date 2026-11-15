@@ -792,6 +792,7 @@ archi:ApplicationService archi:association archi:TechnologyFunction .
 archi:ApplicationService archi:association archi:TechnologyInteraction .
 archi:ApplicationService archi:association archi:TechnologyInterface .
 archi:ApplicationService archi:association archi:TechnologyProcess .
+archi:ApplicationService archi:serving archi:TechnologyProcess .
 archi:ApplicationService archi:association archi:TechnologyService .
 archi:ApplicationService archi:association archi:Value .
 archi:ApplicationService archi:association archi:ValueStream .

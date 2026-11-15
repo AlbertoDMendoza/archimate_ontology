@@ -941,7 +941,6 @@ archi:ApplicationService archi:flow archi:TechnologyInterface .
 archi:ApplicationService archi:serving archi:TechnologyInterface .
 archi:ApplicationService archi:triggering archi:TechnologyInterface .
 archi:ApplicationService archi:flow archi:TechnologyProcess .
-archi:ApplicationService archi:serving archi:TechnologyProcess .
 archi:ApplicationService archi:triggering archi:TechnologyProcess .
 archi:ApplicationService archi:flow archi:TechnologyService .
 archi:ApplicationService archi:serving archi:TechnologyService .

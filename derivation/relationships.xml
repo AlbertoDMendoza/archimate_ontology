@@ -527,7 +527,7 @@
         <target concept="TechnologyFunction" relations="fOtv" />
         <target concept="TechnologyInteraction" relations="fOtv" />
         <target concept="TechnologyInterface" relations="fOtv" />
-        <target concept="TechnologyProcess" relations="fOtv" />
+        <target concept="TechnologyProcess" relations="fOtV" />
         <target concept="TechnologyService" relations="fOtv" />
         <target concept="Value" relations="nO" />
         <target concept="ValueStream" relations="OR" />
