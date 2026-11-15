@@ -3477,3 +3477,57 @@ avrel:RelationshipRelationships rdf:type sh:NodeShape ;
         [ sh:path archimate:triggering ; sh:maxCount 0 ; sh:message "Relationship: only association may start at a relationship." ] ,
         [ sh:path archimate:flow ; sh:maxCount 0 ; sh:message "Relationship: only association may start at a relationship." ] ,
         [ sh:path archimate:specialization ; sh:maxCount 0 ; sh:message "Relationship: only association may start at a relationship." ] .
+
+###############################################################################
+### Drawn relationships are permitted DIRECTLY (Appendix B UPPERCASE)
+###############################################################################
+#
+# The property shapes above test the permitted matrix as a whole -- direct and derived together -- so
+# they accept a drawn relationship that Appendix B permits only as the conclusion of a derivation
+# (lowercase in derivation/relationships.xml), e.g. ApplicationComponent realization BusinessInterface.
+# A modeller may not draw that. This shape holds every DRAWN relationship, of all eleven types, to the
+# UPPERCASE half of the tables: archimate:permitsDirect<Relation>, reached from the relation through
+# archimate:permittedDirectlyBy.
+#
+# "Drawn" is the same test Level 2 uses: unreified, or with at least one reifier that carries no
+# archimate:confidence. A triple whose every reifier is a derivation is judged by the property shapes
+# above (permitted at all), not here.
+#
+# Reads derivation/archimate_derivation_axioms.ttl, which must be in the DEFAULT graph, as for
+# avcore:SpecializationPermitted. Where it is not loaded the shape stands aside. It judges only endpoints
+# whose types the matrix covers (a Junction has no row and is exempt), and looks types up through
+# rdfs:subClassOf* so a profile instance is judged by its ArchiMate type.
+avrel:DrawnRelationshipPermittedDirectly rdf:type sh:NodeShape ;
+    sh:targetSubjectsOf archimate:assignment , archimate:aggregation , archimate:composition ,
+        archimate:realization , archimate:serving , archimate:access , archimate:influence ,
+        archimate:association , archimate:triggering , archimate:flow , archimate:specialization ;
+    rdfs:label "Drawn Relationship Permitted Directly" ;
+    rdfs:comment "A drawn relationship must be one Appendix B permits directly (UPPERCASE) between its endpoint types; a relationship permitted only by derivation may exist as a derivation but may not be drawn. Requires derivation/archimate_derivation_axioms.ttl." ;
+    sh:sparql [
+        sh:prefixes <https://purl.org/archimate/validation/relationships> ;
+        sh:message "Appendix B permits this relationship between these element types only as a derivation; it may not be drawn directly" ;
+        sh:select """
+            SELECT $this ?path ?value WHERE {
+                ?path archimate:permittedDirectlyBy ?direct .
+                $this ?path ?value .
+
+                # Drawn only
+                FILTER (NOT EXISTS { ?r rdf:reifies <<( $this ?path ?value )>> }
+                        || EXISTS { ?r rdf:reifies <<( $this ?path ?value )>> .
+                                    FILTER NOT EXISTS { ?r archimate:confidence ?c } })
+
+                # Judge only endpoints the matrix covers
+                FILTER EXISTS { $this rdf:type/rdfs:subClassOf* ?anySource .
+                                ?anySource archimate:permitsAssociation ?anyTarget }
+                FILTER EXISTS { ?value rdf:type/rdfs:subClassOf* ?anyTarget2 .
+                                ?anySource2 archimate:permitsAssociation ?anyTarget2 }
+
+                # No pair of their types is permitted directly
+                FILTER NOT EXISTS {
+                    $this rdf:type/rdfs:subClassOf* ?st .
+                    ?value rdf:type/rdfs:subClassOf* ?tt .
+                    ?st ?direct ?tt .
+                }
+            }
+        """
+    ] .
