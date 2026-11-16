@@ -112,7 +112,9 @@
 #
 # - Section 9: Junction Validation
 #     9.1 Junction type (and/or)
-#     9.2 Junction relationship homogeneity
+#     9.2 Junction relationship homogeneity (same relationship type, containment excluded)
+#     9.3 Relationship types a junction may connect (Table 21: afinortv)
+#     9.4 Junction has an incoming and an outgoing relationship
 #
 # - Section 10: Relationship Attribute Constraints (on the relationship's reifier)
 #     10.1 Access type (read/write/readwrite/unspecified), only on access
@@ -871,6 +873,13 @@ avmeta:JunctionTypeValidation rdf:type sh:NodeShape ;
     ] .
 
 ## 9.2 Junction relationship homogeneity
+#
+# Chapter 5: "All relationships connected with relationship connectors must be of the same type" -- the
+# same relationship type, not merely the same category (serving and access are both dependency
+# relationships, and may not meet at one junction). Section 5.5.1: a junction may also be aggregated or
+# composed in a plateau, grouping or location, and is then "interpreted without the aggregation or
+# composition to this containing element", so that containment is not one of the connected relationships.
+# The same exclusion applies in 9.3 and 9.4.
 
 avmeta:JunctionRelationshipHomogeneity rdf:type sh:NodeShape ;
     sh:targetClass archimate:Junction ;
@@ -880,25 +889,75 @@ avmeta:JunctionRelationshipHomogeneity rdf:type sh:NodeShape ;
         sh:message "All relationships connected to a junction must be of the same type" ;
         sh:select """
             SELECT $this WHERE {
-                # Every relationship touching this junction, incoming or outgoing
-                { ?a ?rel $this } UNION { $this ?rel ?a }
-
-                # Only consider concrete ArchiMate relationship properties (exclude abstract base properties)
-                FILTER NOT EXISTS { ?rel archimate:abstract true }
-                {
-                    { ?rel rdfs:subPropertyOf* archimate:structuralRelationship }
-                    UNION { ?rel rdfs:subPropertyOf* archimate:dependencyRelationship }
-                    UNION { ?rel rdfs:subPropertyOf* archimate:dynamicRelationship }
+                { ?a ?rel $this BIND(true AS ?incoming) } UNION { $this ?rel ?a BIND(false AS ?incoming) }
+                FILTER(?rel IN (archimate:assignment, archimate:aggregation, archimate:composition, archimate:realization, archimate:serving, archimate:access, archimate:influence, archimate:association, archimate:triggering, archimate:flow, archimate:specialization))
+                # Containment by a plateau, grouping or location is not a connected relationship
+                FILTER NOT EXISTS {
+                    FILTER(?incoming && ?rel IN (archimate:aggregation, archimate:composition))
+                    ?a rdf:type/rdfs:subClassOf* ?container .
+                    FILTER(?container IN (archimate:Plateau, archimate:Grouping, archimate:Location))
                 }
-
-                BIND(
-                    IF(EXISTS { ?rel rdfs:subPropertyOf* archimate:structuralRelationship }, "structural",
-                    IF(EXISTS { ?rel rdfs:subPropertyOf* archimate:dependencyRelationship }, "dependency",
-                    "dynamic")) AS ?category
-                )
             }
             GROUP BY $this
-            HAVING (COUNT(DISTINCT ?category) > 1)
+            HAVING (COUNT(DISTINCT ?rel) > 1)
+        """
+    ] .
+
+## 9.3 Relationship types a junction may connect
+#
+# Appendix B.6, Table 21: an element relates to a relationship connector, and a connector to an element,
+# with afinortv -- access, flow, assignment, influence, association, realization, triggering, serving.
+# Composition, aggregation and specialization do not pass through a junction. Containment of the junction
+# itself by a plateau, grouping or location (Section 5.5.1) is the one composition/aggregation allowed.
+
+avmeta:JunctionRelationshipTypes rdf:type sh:NodeShape ;
+    sh:targetClass archimate:Junction ;
+    rdfs:label "Junction Relationship Types" ;
+    sh:sparql [
+        sh:prefixes <https://purl.org/archimate/validation/metamodel> ;
+        sh:message "A junction connects only access, flow, assignment, influence, association, realization, triggering or serving relationships (Appendix B.6, Table 21); it may be composed or aggregated only by a plateau, grouping or location" ;
+        sh:select """
+            SELECT $this ?path ?value WHERE {
+                { ?value ?path $this BIND(true AS ?incoming) } UNION { $this ?path ?value BIND(false AS ?incoming) }
+                FILTER(?path IN (archimate:composition, archimate:aggregation, archimate:specialization))
+                FILTER NOT EXISTS {
+                    FILTER(?incoming && ?path IN (archimate:aggregation, archimate:composition))
+                    ?value rdf:type/rdfs:subClassOf* ?container .
+                    FILTER(?container IN (archimate:Plateau, archimate:Grouping, archimate:Location))
+                }
+            }
+        """
+    ] .
+
+## 9.4 A junction connects something to something
+#
+# Section 5.5.1: without its containment, a junction "must fulfill the same conditions as above: it
+# connects relationships of the same type, with at least one incoming and one outgoing relationship".
+
+avmeta:JunctionConnected rdf:type sh:NodeShape ;
+    sh:targetClass archimate:Junction ;
+    rdfs:label "Junction Connected" ;
+    sh:sparql [
+        sh:prefixes <https://purl.org/archimate/validation/metamodel> ;
+        sh:message "A junction must have at least one incoming and one outgoing relationship, not counting its containment by a plateau, grouping or location" ;
+        sh:select """
+            SELECT $this WHERE {
+                FILTER (
+                    NOT EXISTS {
+                        ?a ?rel $this .
+                        FILTER(?rel IN (archimate:assignment, archimate:aggregation, archimate:composition, archimate:realization, archimate:serving, archimate:access, archimate:influence, archimate:association, archimate:triggering, archimate:flow, archimate:specialization))
+                        FILTER NOT EXISTS {
+                            FILTER(?rel IN (archimate:aggregation, archimate:composition))
+                            ?a rdf:type/rdfs:subClassOf* ?container .
+                            FILTER(?container IN (archimate:Plateau, archimate:Grouping, archimate:Location))
+                        }
+                    }
+                    || NOT EXISTS {
+                        $this ?rel2 ?b .
+                        FILTER(?rel2 IN (archimate:assignment, archimate:aggregation, archimate:composition, archimate:realization, archimate:serving, archimate:access, archimate:influence, archimate:association, archimate:triggering, archimate:flow, archimate:specialization))
+                    }
+                )
+            }
         """
     ] .
 
