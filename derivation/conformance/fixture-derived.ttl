@@ -958,7 +958,6 @@ archi:Artifact archi:realization archi:BusinessService .
 archi:Artifact archi:realization archi:Capability .
 archi:Artifact archi:realization archi:Contract .
 archi:Artifact archi:realization archi:CourseOfAction .
-archi:Artifact archi:realization archi:DataObject .
 archi:Artifact archi:influence archi:Driver .
 archi:Artifact archi:influence archi:Goal .
 archi:Artifact archi:realization archi:Goal .

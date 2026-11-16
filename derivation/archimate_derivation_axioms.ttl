@@ -11446,6 +11446,7 @@ archi:Artifact archi:permitsDirectRealization archi:Constraint .
 archi:Artifact archi:permitsDirectAssociation archi:Contract .
 archi:Artifact archi:permitsDirectAssociation archi:CourseOfAction .
 archi:Artifact archi:permitsDirectAssociation archi:DataObject .
+archi:Artifact archi:permitsDirectRealization archi:DataObject .
 archi:Artifact archi:permitsDirectAssociation archi:Deliverable .
 archi:Artifact archi:permitsDirectAssociation archi:Device .
 archi:Artifact archi:permitsDirectAssociation archi:DistributionNetwork .

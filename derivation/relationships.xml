@@ -560,7 +560,7 @@
         <target concept="Constraint" relations="NOR" />
         <target concept="Contract" relations="Or" />
         <target concept="CourseOfAction" relations="Or" />
-        <target concept="DataObject" relations="Or" />
+        <target concept="DataObject" relations="OR" />
         <target concept="Deliverable" relations="O" />
         <target concept="Device" relations="O" />
         <target concept="DistributionNetwork" relations="O" />

@@ -837,6 +837,7 @@ archi:Artifact archi:realization archi:Constraint .
 archi:Artifact archi:association archi:Contract .
 archi:Artifact archi:association archi:CourseOfAction .
 archi:Artifact archi:association archi:DataObject .
+archi:Artifact archi:realization archi:DataObject .
 archi:Artifact archi:association archi:Deliverable .
 archi:Artifact archi:association archi:Device .
 archi:Artifact archi:association archi:DistributionNetwork .
