@@ -861,10 +861,8 @@ archi:ApplicationService archi:serving archi:ApplicationService .
 archi:ApplicationService archi:access archi:Artifact .
 archi:ApplicationService archi:influence archi:Assessment .
 archi:ApplicationService archi:flow archi:BusinessActor .
-archi:ApplicationService archi:serving archi:BusinessActor .
 archi:ApplicationService archi:triggering archi:BusinessActor .
 archi:ApplicationService archi:flow archi:BusinessCollaboration .
-archi:ApplicationService archi:serving archi:BusinessCollaboration .
 archi:ApplicationService archi:triggering archi:BusinessCollaboration .
 archi:ApplicationService archi:flow archi:BusinessEvent .
 archi:ApplicationService archi:serving archi:BusinessEvent .
@@ -872,7 +870,6 @@ archi:ApplicationService archi:triggering archi:BusinessEvent .
 archi:ApplicationService archi:flow archi:BusinessFunction .
 archi:ApplicationService archi:triggering archi:BusinessFunction .
 archi:ApplicationService archi:flow archi:BusinessInteraction .
-archi:ApplicationService archi:serving archi:BusinessInteraction .
 archi:ApplicationService archi:triggering archi:BusinessInteraction .
 archi:ApplicationService archi:flow archi:BusinessInterface .
 archi:ApplicationService archi:serving archi:BusinessInterface .
@@ -881,7 +878,6 @@ archi:ApplicationService archi:access archi:BusinessObject .
 archi:ApplicationService archi:flow archi:BusinessProcess .
 archi:ApplicationService archi:triggering archi:BusinessProcess .
 archi:ApplicationService archi:flow archi:BusinessRole .
-archi:ApplicationService archi:serving archi:BusinessRole .
 archi:ApplicationService archi:triggering archi:BusinessRole .
 archi:ApplicationService archi:flow archi:BusinessService .
 archi:ApplicationService archi:serving archi:BusinessService .
@@ -1595,10 +1591,8 @@ archi:BusinessInterface archi:triggering archi:ApplicationService .
 archi:BusinessInterface archi:access archi:Artifact .
 archi:BusinessInterface archi:influence archi:Assessment .
 archi:BusinessInterface archi:flow archi:BusinessActor .
-archi:BusinessInterface archi:serving archi:BusinessActor .
 archi:BusinessInterface archi:triggering archi:BusinessActor .
 archi:BusinessInterface archi:flow archi:BusinessCollaboration .
-archi:BusinessInterface archi:serving archi:BusinessCollaboration .
 archi:BusinessInterface archi:triggering archi:BusinessCollaboration .
 archi:BusinessInterface archi:flow archi:BusinessEvent .
 archi:BusinessInterface archi:serving archi:BusinessEvent .
@@ -1617,7 +1611,6 @@ archi:BusinessInterface archi:flow archi:BusinessProcess .
 archi:BusinessInterface archi:serving archi:BusinessProcess .
 archi:BusinessInterface archi:triggering archi:BusinessProcess .
 archi:BusinessInterface archi:flow archi:BusinessRole .
-archi:BusinessInterface archi:serving archi:BusinessRole .
 archi:BusinessInterface archi:triggering archi:BusinessRole .
 archi:BusinessInterface archi:flow archi:BusinessService .
 archi:BusinessInterface archi:serving archi:BusinessService .

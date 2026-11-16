@@ -481,15 +481,15 @@
         <target concept="ApplicationService" relations="CFGOSTv" />
         <target concept="Artifact" relations="aO" />
         <target concept="Assessment" relations="nO" />
-        <target concept="BusinessActor" relations="fOtv" />
-        <target concept="BusinessCollaboration" relations="fOtv" />
+        <target concept="BusinessActor" relations="fOtV" />
+        <target concept="BusinessCollaboration" relations="fOtV" />
         <target concept="BusinessEvent" relations="fOtv" />
         <target concept="BusinessFunction" relations="fOtV" />
-        <target concept="BusinessInteraction" relations="fOtv" />
+        <target concept="BusinessInteraction" relations="fOtV" />
         <target concept="BusinessInterface" relations="fOtv" />
         <target concept="BusinessObject" relations="aO" />
         <target concept="BusinessProcess" relations="fOtV" />
-        <target concept="BusinessRole" relations="fOtv" />
+        <target concept="BusinessRole" relations="fOtV" />
         <target concept="BusinessService" relations="fORtv" />
         <target concept="Capability" relations="OR" />
         <target concept="CommunicationNetwork" relations="fOtv" />
@@ -993,15 +993,15 @@
         <target concept="ApplicationService" relations="fOtv" />
         <target concept="Artifact" relations="aO" />
         <target concept="Assessment" relations="nO" />
-        <target concept="BusinessActor" relations="fOtv" />
-        <target concept="BusinessCollaboration" relations="fOtv" />
+        <target concept="BusinessActor" relations="fOtV" />
+        <target concept="BusinessCollaboration" relations="fOtV" />
         <target concept="BusinessEvent" relations="fOtv" />
         <target concept="BusinessFunction" relations="fOtv" />
         <target concept="BusinessInteraction" relations="fOtv" />
         <target concept="BusinessInterface" relations="CfGOStv" />
         <target concept="BusinessObject" relations="aO" />
         <target concept="BusinessProcess" relations="fOtv" />
-        <target concept="BusinessRole" relations="fOtv" />
+        <target concept="BusinessRole" relations="fOtV" />
         <target concept="BusinessService" relations="fIOtv" />
         <target concept="Capability" relations="Or" />
         <target concept="CommunicationNetwork" relations="fOtv" />
