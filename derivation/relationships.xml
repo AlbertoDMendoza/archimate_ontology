@@ -3722,7 +3722,7 @@
         <target concept="Resource" relations="O" />
         <target concept="Stakeholder" relations="nO" />
         <target concept="SystemSoftware" relations="fOtv" />
-        <target concept="TechnologyCollaboration" relations="fOtv" />
+        <target concept="TechnologyCollaboration" relations="fOtV" />
         <target concept="TechnologyEvent" relations="FOTv" />
         <target concept="TechnologyFunction" relations="fOtV" />
         <target concept="TechnologyInteraction" relations="fOtV" />

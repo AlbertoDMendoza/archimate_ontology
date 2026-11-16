@@ -4704,7 +4704,6 @@ archi:TechnologyService archi:flow archi:SystemSoftware .
 archi:TechnologyService archi:serving archi:SystemSoftware .
 archi:TechnologyService archi:triggering archi:SystemSoftware .
 archi:TechnologyService archi:flow archi:TechnologyCollaboration .
-archi:TechnologyService archi:serving archi:TechnologyCollaboration .
 archi:TechnologyService archi:triggering archi:TechnologyCollaboration .
 archi:TechnologyService archi:serving archi:TechnologyEvent .
 archi:TechnologyService archi:flow archi:TechnologyFunction .

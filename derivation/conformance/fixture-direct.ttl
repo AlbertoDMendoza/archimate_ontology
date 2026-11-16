@@ -5629,6 +5629,7 @@ archi:TechnologyService archi:association archi:Resource .
 archi:TechnologyService archi:association archi:Stakeholder .
 archi:TechnologyService archi:association archi:SystemSoftware .
 archi:TechnologyService archi:association archi:TechnologyCollaboration .
+archi:TechnologyService archi:serving archi:TechnologyCollaboration .
 archi:TechnologyService archi:association archi:TechnologyEvent .
 archi:TechnologyService archi:flow archi:TechnologyEvent .
 archi:TechnologyService archi:triggering archi:TechnologyEvent .

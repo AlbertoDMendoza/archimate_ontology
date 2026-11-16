@@ -16238,6 +16238,7 @@ archi:TechnologyService archi:permitsDirectAssociation archi:Resource .
 archi:TechnologyService archi:permitsDirectAssociation archi:Stakeholder .
 archi:TechnologyService archi:permitsDirectAssociation archi:SystemSoftware .
 archi:TechnologyService archi:permitsDirectAssociation archi:TechnologyCollaboration .
+archi:TechnologyService archi:permitsDirectServing archi:TechnologyCollaboration .
 archi:TechnologyService archi:permitsDirectAssociation archi:TechnologyEvent .
 archi:TechnologyService archi:permitsDirectFlow archi:TechnologyEvent .
 archi:TechnologyService archi:permitsDirectTriggering archi:TechnologyEvent .
