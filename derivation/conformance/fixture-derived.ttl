@@ -661,7 +661,6 @@ archi:ApplicationInterface archi:flow archi:BusinessProcess .
 archi:ApplicationInterface archi:serving archi:BusinessProcess .
 archi:ApplicationInterface archi:triggering archi:BusinessProcess .
 archi:ApplicationInterface archi:flow archi:BusinessRole .
-archi:ApplicationInterface archi:serving archi:BusinessRole .
 archi:ApplicationInterface archi:triggering archi:BusinessRole .
 archi:ApplicationInterface archi:flow archi:BusinessService .
 archi:ApplicationInterface archi:realization archi:BusinessService .
@@ -4372,7 +4371,6 @@ archi:TechnologyInterface archi:flow archi:ApplicationCollaboration .
 archi:TechnologyInterface archi:serving archi:ApplicationCollaboration .
 archi:TechnologyInterface archi:triggering archi:ApplicationCollaboration .
 archi:TechnologyInterface archi:flow archi:ApplicationComponent .
-archi:TechnologyInterface archi:serving archi:ApplicationComponent .
 archi:TechnologyInterface archi:triggering archi:ApplicationComponent .
 archi:TechnologyInterface archi:flow archi:ApplicationEvent .
 archi:TechnologyInterface archi:serving archi:ApplicationEvent .
@@ -4609,7 +4607,6 @@ archi:TechnologyProcess archi:serving archi:TechnologyService .
 archi:TechnologyProcess archi:triggering archi:TechnologyService .
 archi:TechnologyProcess archi:influence archi:Value .
 archi:TechnologyService archi:flow archi:ApplicationCollaboration .
-archi:TechnologyService archi:serving archi:ApplicationCollaboration .
 archi:TechnologyService archi:triggering archi:ApplicationCollaboration .
 archi:TechnologyService archi:flow archi:ApplicationComponent .
 archi:TechnologyService archi:triggering archi:ApplicationComponent .
@@ -4619,7 +4616,6 @@ archi:TechnologyService archi:triggering archi:ApplicationEvent .
 archi:TechnologyService archi:flow archi:ApplicationFunction .
 archi:TechnologyService archi:triggering archi:ApplicationFunction .
 archi:TechnologyService archi:flow archi:ApplicationInteraction .
-archi:TechnologyService archi:serving archi:ApplicationInteraction .
 archi:TechnologyService archi:triggering archi:ApplicationInteraction .
 archi:TechnologyService archi:flow archi:ApplicationInterface .
 archi:TechnologyService archi:serving archi:ApplicationInterface .
@@ -4673,10 +4669,8 @@ archi:TechnologyService archi:serving archi:DistributionNetwork .
 archi:TechnologyService archi:triggering archi:DistributionNetwork .
 archi:TechnologyService archi:influence archi:Driver .
 archi:TechnologyService archi:flow archi:Equipment .
-archi:TechnologyService archi:serving archi:Equipment .
 archi:TechnologyService archi:triggering archi:Equipment .
 archi:TechnologyService archi:flow archi:Facility .
-archi:TechnologyService archi:serving archi:Facility .
 archi:TechnologyService archi:triggering archi:Facility .
 archi:TechnologyService archi:influence archi:Goal .
 archi:TechnologyService archi:realization archi:Goal .

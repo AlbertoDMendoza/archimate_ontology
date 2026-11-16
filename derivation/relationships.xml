@@ -361,7 +361,7 @@
         <target concept="BusinessInterface" relations="fORtv" />
         <target concept="BusinessObject" relations="aO" />
         <target concept="BusinessProcess" relations="fOtv" />
-        <target concept="BusinessRole" relations="fOtv" />
+        <target concept="BusinessRole" relations="fOtV" />
         <target concept="BusinessService" relations="fOrtv" />
         <target concept="Capability" relations="Or" />
         <target concept="CommunicationNetwork" relations="fOtv" />
@@ -3544,7 +3544,7 @@
 
     <source concept="TechnologyInterface">
         <target concept="ApplicationCollaboration" relations="fOtv" />
-        <target concept="ApplicationComponent" relations="fOtv" />
+        <target concept="ApplicationComponent" relations="fOtV" />
         <target concept="ApplicationEvent" relations="fOtv" />
         <target concept="ApplicationFunction" relations="fOtv" />
         <target concept="ApplicationInteraction" relations="fOtv" />
@@ -3671,11 +3671,11 @@
     </source>
 
     <source concept="TechnologyService">
-        <target concept="ApplicationCollaboration" relations="fOtv" />
+        <target concept="ApplicationCollaboration" relations="fOtV" />
         <target concept="ApplicationComponent" relations="fOtV" />
         <target concept="ApplicationEvent" relations="fOtv" />
         <target concept="ApplicationFunction" relations="fOtV" />
-        <target concept="ApplicationInteraction" relations="fOtv" />
+        <target concept="ApplicationInteraction" relations="fOtV" />
         <target concept="ApplicationInterface" relations="fOtv" />
         <target concept="ApplicationProcess" relations="fOtV" />
         <target concept="ApplicationService" relations="fORtv" />
@@ -3701,8 +3701,8 @@
         <target concept="Device" relations="fOtv" />
         <target concept="DistributionNetwork" relations="fOtv" />
         <target concept="Driver" relations="nO" />
-        <target concept="Equipment" relations="fOtv" />
-        <target concept="Facility" relations="fOtv" />
+        <target concept="Equipment" relations="fOtV" />
+        <target concept="Facility" relations="fOtV" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
         <target concept="Grouping" relations="ACFGNORSTV" />

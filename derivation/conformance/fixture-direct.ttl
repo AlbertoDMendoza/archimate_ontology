@@ -544,6 +544,7 @@ archi:ApplicationInterface archi:realization archi:BusinessInterface .
 archi:ApplicationInterface archi:association archi:BusinessObject .
 archi:ApplicationInterface archi:association archi:BusinessProcess .
 archi:ApplicationInterface archi:association archi:BusinessRole .
+archi:ApplicationInterface archi:serving archi:BusinessRole .
 archi:ApplicationInterface archi:association archi:BusinessService .
 archi:ApplicationInterface archi:association archi:Capability .
 archi:ApplicationInterface archi:association archi:CommunicationNetwork .
@@ -5382,6 +5383,7 @@ archi:TechnologyInteraction archi:realization archi:ValueStream .
 archi:TechnologyInteraction archi:association archi:WorkPackage .
 archi:TechnologyInterface archi:association archi:ApplicationCollaboration .
 archi:TechnologyInterface archi:association archi:ApplicationComponent .
+archi:TechnologyInterface archi:serving archi:ApplicationComponent .
 archi:TechnologyInterface archi:association archi:ApplicationEvent .
 archi:TechnologyInterface archi:association archi:ApplicationFunction .
 archi:TechnologyInterface archi:association archi:ApplicationInteraction .
@@ -5559,12 +5561,14 @@ archi:TechnologyProcess archi:association archi:ValueStream .
 archi:TechnologyProcess archi:realization archi:ValueStream .
 archi:TechnologyProcess archi:association archi:WorkPackage .
 archi:TechnologyService archi:association archi:ApplicationCollaboration .
+archi:TechnologyService archi:serving archi:ApplicationCollaboration .
 archi:TechnologyService archi:association archi:ApplicationComponent .
 archi:TechnologyService archi:serving archi:ApplicationComponent .
 archi:TechnologyService archi:association archi:ApplicationEvent .
 archi:TechnologyService archi:association archi:ApplicationFunction .
 archi:TechnologyService archi:serving archi:ApplicationFunction .
 archi:TechnologyService archi:association archi:ApplicationInteraction .
+archi:TechnologyService archi:serving archi:ApplicationInteraction .
 archi:TechnologyService archi:association archi:ApplicationInterface .
 archi:TechnologyService archi:association archi:ApplicationProcess .
 archi:TechnologyService archi:serving archi:ApplicationProcess .
@@ -5597,7 +5601,9 @@ archi:TechnologyService archi:association archi:Device .
 archi:TechnologyService archi:association archi:DistributionNetwork .
 archi:TechnologyService archi:association archi:Driver .
 archi:TechnologyService archi:association archi:Equipment .
+archi:TechnologyService archi:serving archi:Equipment .
 archi:TechnologyService archi:association archi:Facility .
+archi:TechnologyService archi:serving archi:Facility .
 archi:TechnologyService archi:association archi:Gap .
 archi:TechnologyService archi:association archi:Goal .
 archi:TechnologyService archi:access archi:Grouping .
