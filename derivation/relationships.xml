@@ -353,8 +353,8 @@
         <target concept="ApplicationService" relations="fIOtv" />
         <target concept="Artifact" relations="aO" />
         <target concept="Assessment" relations="nO" />
-        <target concept="BusinessActor" relations="fOtv" />
-        <target concept="BusinessCollaboration" relations="fOtv" />
+        <target concept="BusinessActor" relations="fOtV" />
+        <target concept="BusinessCollaboration" relations="fOtV" />
         <target concept="BusinessEvent" relations="fOtv" />
         <target concept="BusinessFunction" relations="fOtv" />
         <target concept="BusinessInteraction" relations="fOtv" />
@@ -3543,7 +3543,7 @@
     </source>
 
     <source concept="TechnologyInterface">
-        <target concept="ApplicationCollaboration" relations="fOtv" />
+        <target concept="ApplicationCollaboration" relations="fOtV" />
         <target concept="ApplicationComponent" relations="fOtV" />
         <target concept="ApplicationEvent" relations="fOtv" />
         <target concept="ApplicationFunction" relations="fOtv" />
@@ -3553,15 +3553,15 @@
         <target concept="ApplicationService" relations="fOrtv" />
         <target concept="Artifact" relations="aO" />
         <target concept="Assessment" relations="nO" />
-        <target concept="BusinessActor" relations="fOtv" />
-        <target concept="BusinessCollaboration" relations="fOtv" />
+        <target concept="BusinessActor" relations="fOtV" />
+        <target concept="BusinessCollaboration" relations="fOtV" />
         <target concept="BusinessEvent" relations="fOtv" />
         <target concept="BusinessFunction" relations="fOtv" />
         <target concept="BusinessInteraction" relations="fOtv" />
         <target concept="BusinessInterface" relations="fOrtv" />
         <target concept="BusinessObject" relations="aO" />
         <target concept="BusinessProcess" relations="fOtv" />
-        <target concept="BusinessRole" relations="fOtv" />
+        <target concept="BusinessRole" relations="fOtV" />
         <target concept="BusinessService" relations="fOrtv" />
         <target concept="Capability" relations="Or" />
         <target concept="CommunicationNetwork" relations="fOtv" />
@@ -3681,15 +3681,15 @@
         <target concept="ApplicationService" relations="fORtv" />
         <target concept="Artifact" relations="AO" />
         <target concept="Assessment" relations="nO" />
-        <target concept="BusinessActor" relations="fOtv" />
-        <target concept="BusinessCollaboration" relations="fOtv" />
+        <target concept="BusinessActor" relations="fOtV" />
+        <target concept="BusinessCollaboration" relations="fOtV" />
         <target concept="BusinessEvent" relations="fOtv" />
-        <target concept="BusinessFunction" relations="fOtv" />
-        <target concept="BusinessInteraction" relations="fOtv" />
+        <target concept="BusinessFunction" relations="fOtV" />
+        <target concept="BusinessInteraction" relations="fOtV" />
         <target concept="BusinessInterface" relations="fOtv" />
         <target concept="BusinessObject" relations="aO" />
-        <target concept="BusinessProcess" relations="fOtv" />
-        <target concept="BusinessRole" relations="fOtv" />
+        <target concept="BusinessProcess" relations="fOtV" />
+        <target concept="BusinessRole" relations="fOtV" />
         <target concept="BusinessService" relations="fOrtv" />
         <target concept="Capability" relations="OR" />
         <target concept="CommunicationNetwork" relations="fOtv" />
@@ -3698,7 +3698,7 @@
         <target concept="CourseOfAction" relations="Or" />
         <target concept="DataObject" relations="aO" />
         <target concept="Deliverable" relations="O" />
-        <target concept="Device" relations="fOtv" />
+        <target concept="Device" relations="fOtV" />
         <target concept="DistributionNetwork" relations="fOtv" />
         <target concept="Driver" relations="nO" />
         <target concept="Equipment" relations="fOtV" />
@@ -3710,7 +3710,7 @@
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aO" />
         <target concept="Meaning" relations="nO" />
-        <target concept="Node" relations="fOtv" />
+        <target concept="Node" relations="fOtV" />
         <target concept="Outcome" relations="nOr" />
         <target concept="Path" relations="fOtv" />
         <target concept="Plateau" relations="O" />
@@ -3721,7 +3721,7 @@
         <target concept="Requirement" relations="NOR" />
         <target concept="Resource" relations="O" />
         <target concept="Stakeholder" relations="nO" />
-        <target concept="SystemSoftware" relations="fOtv" />
+        <target concept="SystemSoftware" relations="fOtV" />
         <target concept="TechnologyCollaboration" relations="fOtV" />
         <target concept="TechnologyEvent" relations="FOTv" />
         <target concept="TechnologyFunction" relations="fOtV" />

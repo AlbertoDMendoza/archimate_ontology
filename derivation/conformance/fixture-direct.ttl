@@ -535,7 +535,9 @@ archi:ApplicationInterface archi:association archi:ApplicationService .
 archi:ApplicationInterface archi:association archi:Artifact .
 archi:ApplicationInterface archi:association archi:Assessment .
 archi:ApplicationInterface archi:association archi:BusinessActor .
+archi:ApplicationInterface archi:serving archi:BusinessActor .
 archi:ApplicationInterface archi:association archi:BusinessCollaboration .
+archi:ApplicationInterface archi:serving archi:BusinessCollaboration .
 archi:ApplicationInterface archi:association archi:BusinessEvent .
 archi:ApplicationInterface archi:association archi:BusinessFunction .
 archi:ApplicationInterface archi:association archi:BusinessInteraction .
@@ -5382,6 +5384,7 @@ archi:TechnologyInteraction archi:association archi:ValueStream .
 archi:TechnologyInteraction archi:realization archi:ValueStream .
 archi:TechnologyInteraction archi:association archi:WorkPackage .
 archi:TechnologyInterface archi:association archi:ApplicationCollaboration .
+archi:TechnologyInterface archi:serving archi:ApplicationCollaboration .
 archi:TechnologyInterface archi:association archi:ApplicationComponent .
 archi:TechnologyInterface archi:serving archi:ApplicationComponent .
 archi:TechnologyInterface archi:association archi:ApplicationEvent .
@@ -5394,7 +5397,9 @@ archi:TechnologyInterface archi:association archi:ApplicationService .
 archi:TechnologyInterface archi:association archi:Artifact .
 archi:TechnologyInterface archi:association archi:Assessment .
 archi:TechnologyInterface archi:association archi:BusinessActor .
+archi:TechnologyInterface archi:serving archi:BusinessActor .
 archi:TechnologyInterface archi:association archi:BusinessCollaboration .
+archi:TechnologyInterface archi:serving archi:BusinessCollaboration .
 archi:TechnologyInterface archi:association archi:BusinessEvent .
 archi:TechnologyInterface archi:association archi:BusinessFunction .
 archi:TechnologyInterface archi:association archi:BusinessInteraction .
@@ -5402,6 +5407,7 @@ archi:TechnologyInterface archi:association archi:BusinessInterface .
 archi:TechnologyInterface archi:association archi:BusinessObject .
 archi:TechnologyInterface archi:association archi:BusinessProcess .
 archi:TechnologyInterface archi:association archi:BusinessRole .
+archi:TechnologyInterface archi:serving archi:BusinessRole .
 archi:TechnologyInterface archi:association archi:BusinessService .
 archi:TechnologyInterface archi:association archi:Capability .
 archi:TechnologyInterface archi:association archi:CommunicationNetwork .
@@ -5578,14 +5584,20 @@ archi:TechnologyService archi:access archi:Artifact .
 archi:TechnologyService archi:association archi:Artifact .
 archi:TechnologyService archi:association archi:Assessment .
 archi:TechnologyService archi:association archi:BusinessActor .
+archi:TechnologyService archi:serving archi:BusinessActor .
 archi:TechnologyService archi:association archi:BusinessCollaboration .
+archi:TechnologyService archi:serving archi:BusinessCollaboration .
 archi:TechnologyService archi:association archi:BusinessEvent .
 archi:TechnologyService archi:association archi:BusinessFunction .
+archi:TechnologyService archi:serving archi:BusinessFunction .
 archi:TechnologyService archi:association archi:BusinessInteraction .
+archi:TechnologyService archi:serving archi:BusinessInteraction .
 archi:TechnologyService archi:association archi:BusinessInterface .
 archi:TechnologyService archi:association archi:BusinessObject .
 archi:TechnologyService archi:association archi:BusinessProcess .
+archi:TechnologyService archi:serving archi:BusinessProcess .
 archi:TechnologyService archi:association archi:BusinessRole .
+archi:TechnologyService archi:serving archi:BusinessRole .
 archi:TechnologyService archi:association archi:BusinessService .
 archi:TechnologyService archi:association archi:Capability .
 archi:TechnologyService archi:realization archi:Capability .
@@ -5598,6 +5610,7 @@ archi:TechnologyService archi:association archi:CourseOfAction .
 archi:TechnologyService archi:association archi:DataObject .
 archi:TechnologyService archi:association archi:Deliverable .
 archi:TechnologyService archi:association archi:Device .
+archi:TechnologyService archi:serving archi:Device .
 archi:TechnologyService archi:association archi:DistributionNetwork .
 archi:TechnologyService archi:association archi:Driver .
 archi:TechnologyService archi:association archi:Equipment .
@@ -5621,6 +5634,7 @@ archi:TechnologyService archi:association archi:Location .
 archi:TechnologyService archi:association archi:Material .
 archi:TechnologyService archi:association archi:Meaning .
 archi:TechnologyService archi:association archi:Node .
+archi:TechnologyService archi:serving archi:Node .
 archi:TechnologyService archi:association archi:Outcome .
 archi:TechnologyService archi:association archi:Path .
 archi:TechnologyService archi:association archi:Plateau .
@@ -5634,6 +5648,7 @@ archi:TechnologyService archi:realization archi:Requirement .
 archi:TechnologyService archi:association archi:Resource .
 archi:TechnologyService archi:association archi:Stakeholder .
 archi:TechnologyService archi:association archi:SystemSoftware .
+archi:TechnologyService archi:serving archi:SystemSoftware .
 archi:TechnologyService archi:association archi:TechnologyCollaboration .
 archi:TechnologyService archi:serving archi:TechnologyCollaboration .
 archi:TechnologyService archi:association archi:TechnologyEvent .

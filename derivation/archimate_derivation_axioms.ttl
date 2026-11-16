@@ -11144,7 +11144,9 @@ archi:ApplicationInterface archi:permitsDirectAssociation archi:ApplicationServi
 archi:ApplicationInterface archi:permitsDirectAssociation archi:Artifact .
 archi:ApplicationInterface archi:permitsDirectAssociation archi:Assessment .
 archi:ApplicationInterface archi:permitsDirectAssociation archi:BusinessActor .
+archi:ApplicationInterface archi:permitsDirectServing archi:BusinessActor .
 archi:ApplicationInterface archi:permitsDirectAssociation archi:BusinessCollaboration .
+archi:ApplicationInterface archi:permitsDirectServing archi:BusinessCollaboration .
 archi:ApplicationInterface archi:permitsDirectAssociation archi:BusinessEvent .
 archi:ApplicationInterface archi:permitsDirectAssociation archi:BusinessFunction .
 archi:ApplicationInterface archi:permitsDirectAssociation archi:BusinessInteraction .
@@ -15991,6 +15993,7 @@ archi:TechnologyInteraction archi:permitsDirectAssociation archi:ValueStream .
 archi:TechnologyInteraction archi:permitsDirectRealization archi:ValueStream .
 archi:TechnologyInteraction archi:permitsDirectAssociation archi:WorkPackage .
 archi:TechnologyInterface archi:permitsDirectAssociation archi:ApplicationCollaboration .
+archi:TechnologyInterface archi:permitsDirectServing archi:ApplicationCollaboration .
 archi:TechnologyInterface archi:permitsDirectAssociation archi:ApplicationComponent .
 archi:TechnologyInterface archi:permitsDirectServing archi:ApplicationComponent .
 archi:TechnologyInterface archi:permitsDirectAssociation archi:ApplicationEvent .
@@ -16003,7 +16006,9 @@ archi:TechnologyInterface archi:permitsDirectAssociation archi:ApplicationServic
 archi:TechnologyInterface archi:permitsDirectAssociation archi:Artifact .
 archi:TechnologyInterface archi:permitsDirectAssociation archi:Assessment .
 archi:TechnologyInterface archi:permitsDirectAssociation archi:BusinessActor .
+archi:TechnologyInterface archi:permitsDirectServing archi:BusinessActor .
 archi:TechnologyInterface archi:permitsDirectAssociation archi:BusinessCollaboration .
+archi:TechnologyInterface archi:permitsDirectServing archi:BusinessCollaboration .
 archi:TechnologyInterface archi:permitsDirectAssociation archi:BusinessEvent .
 archi:TechnologyInterface archi:permitsDirectAssociation archi:BusinessFunction .
 archi:TechnologyInterface archi:permitsDirectAssociation archi:BusinessInteraction .
@@ -16011,6 +16016,7 @@ archi:TechnologyInterface archi:permitsDirectAssociation archi:BusinessInterface
 archi:TechnologyInterface archi:permitsDirectAssociation archi:BusinessObject .
 archi:TechnologyInterface archi:permitsDirectAssociation archi:BusinessProcess .
 archi:TechnologyInterface archi:permitsDirectAssociation archi:BusinessRole .
+archi:TechnologyInterface archi:permitsDirectServing archi:BusinessRole .
 archi:TechnologyInterface archi:permitsDirectAssociation archi:BusinessService .
 archi:TechnologyInterface archi:permitsDirectAssociation archi:Capability .
 archi:TechnologyInterface archi:permitsDirectAssociation archi:CommunicationNetwork .
@@ -16187,14 +16193,20 @@ archi:TechnologyService archi:permitsDirectAccess archi:Artifact .
 archi:TechnologyService archi:permitsDirectAssociation archi:Artifact .
 archi:TechnologyService archi:permitsDirectAssociation archi:Assessment .
 archi:TechnologyService archi:permitsDirectAssociation archi:BusinessActor .
+archi:TechnologyService archi:permitsDirectServing archi:BusinessActor .
 archi:TechnologyService archi:permitsDirectAssociation archi:BusinessCollaboration .
+archi:TechnologyService archi:permitsDirectServing archi:BusinessCollaboration .
 archi:TechnologyService archi:permitsDirectAssociation archi:BusinessEvent .
 archi:TechnologyService archi:permitsDirectAssociation archi:BusinessFunction .
+archi:TechnologyService archi:permitsDirectServing archi:BusinessFunction .
 archi:TechnologyService archi:permitsDirectAssociation archi:BusinessInteraction .
+archi:TechnologyService archi:permitsDirectServing archi:BusinessInteraction .
 archi:TechnologyService archi:permitsDirectAssociation archi:BusinessInterface .
 archi:TechnologyService archi:permitsDirectAssociation archi:BusinessObject .
 archi:TechnologyService archi:permitsDirectAssociation archi:BusinessProcess .
+archi:TechnologyService archi:permitsDirectServing archi:BusinessProcess .
 archi:TechnologyService archi:permitsDirectAssociation archi:BusinessRole .
+archi:TechnologyService archi:permitsDirectServing archi:BusinessRole .
 archi:TechnologyService archi:permitsDirectAssociation archi:BusinessService .
 archi:TechnologyService archi:permitsDirectAssociation archi:Capability .
 archi:TechnologyService archi:permitsDirectRealization archi:Capability .
@@ -16207,6 +16219,7 @@ archi:TechnologyService archi:permitsDirectAssociation archi:CourseOfAction .
 archi:TechnologyService archi:permitsDirectAssociation archi:DataObject .
 archi:TechnologyService archi:permitsDirectAssociation archi:Deliverable .
 archi:TechnologyService archi:permitsDirectAssociation archi:Device .
+archi:TechnologyService archi:permitsDirectServing archi:Device .
 archi:TechnologyService archi:permitsDirectAssociation archi:DistributionNetwork .
 archi:TechnologyService archi:permitsDirectAssociation archi:Driver .
 archi:TechnologyService archi:permitsDirectAssociation archi:Equipment .
@@ -16230,6 +16243,7 @@ archi:TechnologyService archi:permitsDirectAssociation archi:Location .
 archi:TechnologyService archi:permitsDirectAssociation archi:Material .
 archi:TechnologyService archi:permitsDirectAssociation archi:Meaning .
 archi:TechnologyService archi:permitsDirectAssociation archi:Node .
+archi:TechnologyService archi:permitsDirectServing archi:Node .
 archi:TechnologyService archi:permitsDirectAssociation archi:Outcome .
 archi:TechnologyService archi:permitsDirectAssociation archi:Path .
 archi:TechnologyService archi:permitsDirectAssociation archi:Plateau .
@@ -16243,6 +16257,7 @@ archi:TechnologyService archi:permitsDirectRealization archi:Requirement .
 archi:TechnologyService archi:permitsDirectAssociation archi:Resource .
 archi:TechnologyService archi:permitsDirectAssociation archi:Stakeholder .
 archi:TechnologyService archi:permitsDirectAssociation archi:SystemSoftware .
+archi:TechnologyService archi:permitsDirectServing archi:SystemSoftware .
 archi:TechnologyService archi:permitsDirectAssociation archi:TechnologyCollaboration .
 archi:TechnologyService archi:permitsDirectServing archi:TechnologyCollaboration .
 archi:TechnologyService archi:permitsDirectAssociation archi:TechnologyEvent .
