@@ -9,6 +9,8 @@
 # Matched on (sh:focusNode, sh:sourceShape) for results whose source shape is an IRI. Results from
 # anonymous property shapes (the Level 3 per-element constraints) carry a blank-node source shape and are
 # not matched; T12 also produces one of those.
+#
+# fixj:jDangle (JunctionConnected) is reported at sh:Warning; every other row is sh:Violation.
 
 [] a sh:ValidationResult ; sh:focusNode fixj:jMix ;    sh:sourceShape avmeta:JunctionRelationshipHomogeneity .
 [] a sh:ValidationResult ; sh:focusNode fixj:jA ;      sh:sourceShape avmeta:JunctionRelationshipHomogeneity .
