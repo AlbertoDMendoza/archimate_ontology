@@ -22,6 +22,8 @@ working repository.**
 | `fixture-pattern-expected.ttl` | oracle: the exact meta-shape violations, matched on (focusNode, sourceShape). |
 | `fixture-concept-kinds-data.ttl` | **RDF 1.2** (annotation syntax; rdflib cannot parse it). A junction splitting a flow, a location composing that junction, a relationship (its reifier) aggregated by a grouping and associated with an element, and one probe typed as both an element and a relationship. Every relationship is reified with an identifier, so only the probe is reported. Data graph only. |
 | `fixture-concept-kinds-expected.ttl` | oracle: the only node that may be both an element and a relationship or relationship connector after RDFS entailment, and the exact `avcore:ConceptKindsDisjoint` violation, matched on (focusNode, sourceShape). Run with Apache Jena 6 — see below. |
+| `fixture-junctions-data.ttl` | **RDF 1.2.** One case per Chapter 5 / Table 21 rule for junctions and for relationships as endpoints (see the file header). Data graph only. |
+| `fixture-junctions-expected.ttl` | oracle: the exact named-shape results, matched on (focusNode, sourceShape). |
 | `../../tools/profile_conformance.py` | runner: executes all four oracles below, exit 1 on any mismatch. Requires `pyshacl`. |
 
 The fixture TBox is deliberately independent of the `myModel:` examples — those are documented as
@@ -104,3 +106,23 @@ as an element, silently. The two oracles pin that this does not happen:
    `fixk:j1` (junction) and `fixk:rel1` (relationship) appearing here means a domain or range has
    narrowed to Element again.
 2. **Validation oracle** — `avcore:ConceptKindsDisjoint` reports exactly `fixk:probe-both`.
+
+## The junction oracle
+
+Same toolchain as the concept-kinds oracles. From the repository root:
+
+```
+cat validation/archimate_validation_core.ttl validation/archimate_validation_metamodel.ttl \
+    validation/archimate_validation_relationships.ttl | grep -v 'owl:imports' > /tmp/shapes.ttl
+cat ontology/archimate.ttl derivation/archimate_derivation_axioms.ttl \
+    validation/conformance/fixture-junctions-data.ttl > /tmp/junctions.ttl
+infer --rdfs=ontology/archimate.ttl /tmp/junctions.ttl > /tmp/junctions.nt
+shacl validate --shapes=/tmp/shapes.ttl --data=/tmp/junctions.nt > /tmp/junctions-report.ttl
+sparql --data=/tmp/junctions-report.ttl --results=csv "PREFIX sh: <http://www.w3.org/ns/shacl#>
+  SELECT ?focus ?shape WHERE { ?r a sh:ValidationResult ; sh:focusNode ?focus ; sh:sourceShape ?shape
+  FILTER isIRI(?shape) }"
+```
+
+Expect exactly the nine rows in `fixture-junctions-expected.ttl`. A missing row means a junction or
+relationship-endpoint rule went inert; an extra row on `fixj:jOK`, `fixj:jTrig`, `fixj:jAcc`, `fixj:grp`
+or `fixj:f1` means a false violation has come back.
