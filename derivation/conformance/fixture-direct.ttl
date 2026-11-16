@@ -5096,6 +5096,7 @@ archi:TechnologyCollaboration archi:association archi:WorkPackage .
 archi:TechnologyEvent archi:association archi:ApplicationCollaboration .
 archi:TechnologyEvent archi:association archi:ApplicationComponent .
 archi:TechnologyEvent archi:association archi:ApplicationEvent .
+archi:TechnologyEvent archi:realization archi:ApplicationEvent .
 archi:TechnologyEvent archi:association archi:ApplicationFunction .
 archi:TechnologyEvent archi:association archi:ApplicationInteraction .
 archi:TechnologyEvent archi:association archi:ApplicationInterface .
@@ -5185,9 +5186,12 @@ archi:TechnologyFunction archi:association archi:ApplicationCollaboration .
 archi:TechnologyFunction archi:association archi:ApplicationComponent .
 archi:TechnologyFunction archi:association archi:ApplicationEvent .
 archi:TechnologyFunction archi:association archi:ApplicationFunction .
+archi:TechnologyFunction archi:realization archi:ApplicationFunction .
 archi:TechnologyFunction archi:association archi:ApplicationInteraction .
+archi:TechnologyFunction archi:realization archi:ApplicationInteraction .
 archi:TechnologyFunction archi:association archi:ApplicationInterface .
 archi:TechnologyFunction archi:association archi:ApplicationProcess .
+archi:TechnologyFunction archi:realization archi:ApplicationProcess .
 archi:TechnologyFunction archi:association archi:ApplicationService .
 archi:TechnologyFunction archi:access archi:Artifact .
 archi:TechnologyFunction archi:association archi:Artifact .
@@ -5278,7 +5282,9 @@ archi:TechnologyInteraction archi:association archi:ApplicationCollaboration .
 archi:TechnologyInteraction archi:association archi:ApplicationComponent .
 archi:TechnologyInteraction archi:association archi:ApplicationEvent .
 archi:TechnologyInteraction archi:association archi:ApplicationFunction .
+archi:TechnologyInteraction archi:realization archi:ApplicationFunction .
 archi:TechnologyInteraction archi:association archi:ApplicationInteraction .
+archi:TechnologyInteraction archi:realization archi:ApplicationInteraction .
 archi:TechnologyInteraction archi:association archi:ApplicationInterface .
 archi:TechnologyInteraction archi:association archi:ApplicationProcess .
 archi:TechnologyInteraction archi:association archi:ApplicationService .
@@ -5373,6 +5379,7 @@ archi:TechnologyInterface archi:association archi:ApplicationEvent .
 archi:TechnologyInterface archi:association archi:ApplicationFunction .
 archi:TechnologyInterface archi:association archi:ApplicationInteraction .
 archi:TechnologyInterface archi:association archi:ApplicationInterface .
+archi:TechnologyInterface archi:realization archi:ApplicationInterface .
 archi:TechnologyInterface archi:association archi:ApplicationProcess .
 archi:TechnologyInterface archi:association archi:ApplicationService .
 archi:TechnologyInterface archi:association archi:Artifact .
@@ -5452,7 +5459,9 @@ archi:TechnologyProcess archi:association archi:ApplicationCollaboration .
 archi:TechnologyProcess archi:association archi:ApplicationComponent .
 archi:TechnologyProcess archi:association archi:ApplicationEvent .
 archi:TechnologyProcess archi:association archi:ApplicationFunction .
+archi:TechnologyProcess archi:realization archi:ApplicationFunction .
 archi:TechnologyProcess archi:association archi:ApplicationInteraction .
+archi:TechnologyProcess archi:realization archi:ApplicationInteraction .
 archi:TechnologyProcess archi:association archi:ApplicationInterface .
 archi:TechnologyProcess archi:association archi:ApplicationProcess .
 archi:TechnologyProcess archi:realization archi:ApplicationProcess .
@@ -5547,10 +5556,13 @@ archi:TechnologyService archi:association archi:ApplicationComponent .
 archi:TechnologyService archi:serving archi:ApplicationComponent .
 archi:TechnologyService archi:association archi:ApplicationEvent .
 archi:TechnologyService archi:association archi:ApplicationFunction .
+archi:TechnologyService archi:serving archi:ApplicationFunction .
 archi:TechnologyService archi:association archi:ApplicationInteraction .
 archi:TechnologyService archi:association archi:ApplicationInterface .
 archi:TechnologyService archi:association archi:ApplicationProcess .
+archi:TechnologyService archi:serving archi:ApplicationProcess .
 archi:TechnologyService archi:association archi:ApplicationService .
+archi:TechnologyService archi:realization archi:ApplicationService .
 archi:TechnologyService archi:access archi:Artifact .
 archi:TechnologyService archi:association archi:Artifact .
 archi:TechnologyService archi:association archi:Assessment .

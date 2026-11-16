@@ -15705,6 +15705,7 @@ archi:TechnologyCollaboration archi:permitsDirectAssociation archi:WorkPackage .
 archi:TechnologyEvent archi:permitsDirectAssociation archi:ApplicationCollaboration .
 archi:TechnologyEvent archi:permitsDirectAssociation archi:ApplicationComponent .
 archi:TechnologyEvent archi:permitsDirectAssociation archi:ApplicationEvent .
+archi:TechnologyEvent archi:permitsDirectRealization archi:ApplicationEvent .
 archi:TechnologyEvent archi:permitsDirectAssociation archi:ApplicationFunction .
 archi:TechnologyEvent archi:permitsDirectAssociation archi:ApplicationInteraction .
 archi:TechnologyEvent archi:permitsDirectAssociation archi:ApplicationInterface .
@@ -15794,9 +15795,12 @@ archi:TechnologyFunction archi:permitsDirectAssociation archi:ApplicationCollabo
 archi:TechnologyFunction archi:permitsDirectAssociation archi:ApplicationComponent .
 archi:TechnologyFunction archi:permitsDirectAssociation archi:ApplicationEvent .
 archi:TechnologyFunction archi:permitsDirectAssociation archi:ApplicationFunction .
+archi:TechnologyFunction archi:permitsDirectRealization archi:ApplicationFunction .
 archi:TechnologyFunction archi:permitsDirectAssociation archi:ApplicationInteraction .
+archi:TechnologyFunction archi:permitsDirectRealization archi:ApplicationInteraction .
 archi:TechnologyFunction archi:permitsDirectAssociation archi:ApplicationInterface .
 archi:TechnologyFunction archi:permitsDirectAssociation archi:ApplicationProcess .
+archi:TechnologyFunction archi:permitsDirectRealization archi:ApplicationProcess .
 archi:TechnologyFunction archi:permitsDirectAssociation archi:ApplicationService .
 archi:TechnologyFunction archi:permitsDirectAccess archi:Artifact .
 archi:TechnologyFunction archi:permitsDirectAssociation archi:Artifact .
@@ -15887,7 +15891,9 @@ archi:TechnologyInteraction archi:permitsDirectAssociation archi:ApplicationColl
 archi:TechnologyInteraction archi:permitsDirectAssociation archi:ApplicationComponent .
 archi:TechnologyInteraction archi:permitsDirectAssociation archi:ApplicationEvent .
 archi:TechnologyInteraction archi:permitsDirectAssociation archi:ApplicationFunction .
+archi:TechnologyInteraction archi:permitsDirectRealization archi:ApplicationFunction .
 archi:TechnologyInteraction archi:permitsDirectAssociation archi:ApplicationInteraction .
+archi:TechnologyInteraction archi:permitsDirectRealization archi:ApplicationInteraction .
 archi:TechnologyInteraction archi:permitsDirectAssociation archi:ApplicationInterface .
 archi:TechnologyInteraction archi:permitsDirectAssociation archi:ApplicationProcess .
 archi:TechnologyInteraction archi:permitsDirectAssociation archi:ApplicationService .
@@ -15982,6 +15988,7 @@ archi:TechnologyInterface archi:permitsDirectAssociation archi:ApplicationEvent 
 archi:TechnologyInterface archi:permitsDirectAssociation archi:ApplicationFunction .
 archi:TechnologyInterface archi:permitsDirectAssociation archi:ApplicationInteraction .
 archi:TechnologyInterface archi:permitsDirectAssociation archi:ApplicationInterface .
+archi:TechnologyInterface archi:permitsDirectRealization archi:ApplicationInterface .
 archi:TechnologyInterface archi:permitsDirectAssociation archi:ApplicationProcess .
 archi:TechnologyInterface archi:permitsDirectAssociation archi:ApplicationService .
 archi:TechnologyInterface archi:permitsDirectAssociation archi:Artifact .
@@ -16061,7 +16068,9 @@ archi:TechnologyProcess archi:permitsDirectAssociation archi:ApplicationCollabor
 archi:TechnologyProcess archi:permitsDirectAssociation archi:ApplicationComponent .
 archi:TechnologyProcess archi:permitsDirectAssociation archi:ApplicationEvent .
 archi:TechnologyProcess archi:permitsDirectAssociation archi:ApplicationFunction .
+archi:TechnologyProcess archi:permitsDirectRealization archi:ApplicationFunction .
 archi:TechnologyProcess archi:permitsDirectAssociation archi:ApplicationInteraction .
+archi:TechnologyProcess archi:permitsDirectRealization archi:ApplicationInteraction .
 archi:TechnologyProcess archi:permitsDirectAssociation archi:ApplicationInterface .
 archi:TechnologyProcess archi:permitsDirectAssociation archi:ApplicationProcess .
 archi:TechnologyProcess archi:permitsDirectRealization archi:ApplicationProcess .
@@ -16156,10 +16165,13 @@ archi:TechnologyService archi:permitsDirectAssociation archi:ApplicationComponen
 archi:TechnologyService archi:permitsDirectServing archi:ApplicationComponent .
 archi:TechnologyService archi:permitsDirectAssociation archi:ApplicationEvent .
 archi:TechnologyService archi:permitsDirectAssociation archi:ApplicationFunction .
+archi:TechnologyService archi:permitsDirectServing archi:ApplicationFunction .
 archi:TechnologyService archi:permitsDirectAssociation archi:ApplicationInteraction .
 archi:TechnologyService archi:permitsDirectAssociation archi:ApplicationInterface .
 archi:TechnologyService archi:permitsDirectAssociation archi:ApplicationProcess .
+archi:TechnologyService archi:permitsDirectServing archi:ApplicationProcess .
 archi:TechnologyService archi:permitsDirectAssociation archi:ApplicationService .
+archi:TechnologyService archi:permitsDirectRealization archi:ApplicationService .
 archi:TechnologyService archi:permitsDirectAccess archi:Artifact .
 archi:TechnologyService archi:permitsDirectAssociation archi:Artifact .
 archi:TechnologyService archi:permitsDirectAssociation archi:Assessment .

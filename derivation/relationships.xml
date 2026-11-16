@@ -3353,7 +3353,7 @@
     <source concept="TechnologyEvent">
         <target concept="ApplicationCollaboration" relations="fOtv" />
         <target concept="ApplicationComponent" relations="fOtv" />
-        <target concept="ApplicationEvent" relations="fOrtv" />
+        <target concept="ApplicationEvent" relations="fORtv" />
         <target concept="ApplicationFunction" relations="fOtv" />
         <target concept="ApplicationInteraction" relations="fOtv" />
         <target concept="ApplicationInterface" relations="fOtv" />
@@ -3418,10 +3418,10 @@
         <target concept="ApplicationCollaboration" relations="fOtv" />
         <target concept="ApplicationComponent" relations="fOtv" />
         <target concept="ApplicationEvent" relations="fOtv" />
-        <target concept="ApplicationFunction" relations="fOrtv" />
-        <target concept="ApplicationInteraction" relations="fOrtv" />
+        <target concept="ApplicationFunction" relations="fORtv" />
+        <target concept="ApplicationInteraction" relations="fORtv" />
         <target concept="ApplicationInterface" relations="fOtv" />
-        <target concept="ApplicationProcess" relations="fOrtv" />
+        <target concept="ApplicationProcess" relations="fORtv" />
         <target concept="ApplicationService" relations="fOrtv" />
         <target concept="Artifact" relations="AO" />
         <target concept="Assessment" relations="nO" />
@@ -3482,8 +3482,8 @@
         <target concept="ApplicationCollaboration" relations="fOtv" />
         <target concept="ApplicationComponent" relations="fOtv" />
         <target concept="ApplicationEvent" relations="fOtv" />
-        <target concept="ApplicationFunction" relations="fOrtv" />
-        <target concept="ApplicationInteraction" relations="fOrtv" />
+        <target concept="ApplicationFunction" relations="fORtv" />
+        <target concept="ApplicationInteraction" relations="fORtv" />
         <target concept="ApplicationInterface" relations="fOtv" />
         <target concept="ApplicationProcess" relations="fOrtv" />
         <target concept="ApplicationService" relations="fOrtv" />
@@ -3548,7 +3548,7 @@
         <target concept="ApplicationEvent" relations="fOtv" />
         <target concept="ApplicationFunction" relations="fOtv" />
         <target concept="ApplicationInteraction" relations="fOtv" />
-        <target concept="ApplicationInterface" relations="fOrtv" />
+        <target concept="ApplicationInterface" relations="fORtv" />
         <target concept="ApplicationProcess" relations="fOtv" />
         <target concept="ApplicationService" relations="fOrtv" />
         <target concept="Artifact" relations="aO" />
@@ -3610,8 +3610,8 @@
         <target concept="ApplicationCollaboration" relations="fOtv" />
         <target concept="ApplicationComponent" relations="fOtv" />
         <target concept="ApplicationEvent" relations="fOtv" />
-        <target concept="ApplicationFunction" relations="fOrtv" />
-        <target concept="ApplicationInteraction" relations="fOrtv" />
+        <target concept="ApplicationFunction" relations="fORtv" />
+        <target concept="ApplicationInteraction" relations="fORtv" />
         <target concept="ApplicationInterface" relations="fOtv" />
         <target concept="ApplicationProcess" relations="fORtv" />
         <target concept="ApplicationService" relations="fOrtv" />
@@ -3674,11 +3674,11 @@
         <target concept="ApplicationCollaboration" relations="fOtv" />
         <target concept="ApplicationComponent" relations="fOtV" />
         <target concept="ApplicationEvent" relations="fOtv" />
-        <target concept="ApplicationFunction" relations="fOtv" />
+        <target concept="ApplicationFunction" relations="fOtV" />
         <target concept="ApplicationInteraction" relations="fOtv" />
         <target concept="ApplicationInterface" relations="fOtv" />
-        <target concept="ApplicationProcess" relations="fOtv" />
-        <target concept="ApplicationService" relations="fOrtv" />
+        <target concept="ApplicationProcess" relations="fOtV" />
+        <target concept="ApplicationService" relations="fORtv" />
         <target concept="Artifact" relations="AO" />
         <target concept="Assessment" relations="nO" />
         <target concept="BusinessActor" relations="fOtv" />
