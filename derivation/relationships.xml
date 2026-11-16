@@ -57,7 +57,7 @@
         <target concept="Facility" relations="fOtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGINORSTV" />
+        <target concept="Grouping" relations="acfginOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aO" />
@@ -121,7 +121,7 @@
         <target concept="Facility" relations="fOtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGINORSTV" />
+        <target concept="Grouping" relations="acfginOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aO" />
@@ -185,7 +185,7 @@
         <target concept="Facility" relations="fOtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGNORSTV" />
+        <target concept="Grouping" relations="acfgnOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aO" />
@@ -249,7 +249,7 @@
         <target concept="Facility" relations="fOtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGNORSTV" />
+        <target concept="Grouping" relations="acfgnOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aO" />
@@ -313,7 +313,7 @@
         <target concept="Facility" relations="fOtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGNORSTV" />
+        <target concept="Grouping" relations="acfgnOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aO" />
@@ -343,7 +343,7 @@
     </source>
 
     <source concept="ApplicationInterface">
-        <target concept="ApplicationCollaboration" relations="fOtv" />
+        <target concept="ApplicationCollaboration" relations="fOtV" />
         <target concept="ApplicationComponent" relations="fOtV" />
         <target concept="ApplicationEvent" relations="fOtv" />
         <target concept="ApplicationFunction" relations="fOtv" />
@@ -377,7 +377,7 @@
         <target concept="Facility" relations="fOtV" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGINORSTV" />
+        <target concept="Grouping" relations="acfginOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aO" />
@@ -393,8 +393,8 @@
         <target concept="Requirement" relations="NOR" />
         <target concept="Resource" relations="OR" />
         <target concept="Stakeholder" relations="nO" />
-        <target concept="SystemSoftware" relations="fOtv" />
-        <target concept="TechnologyCollaboration" relations="fOtv" />
+        <target concept="SystemSoftware" relations="fOtV" />
+        <target concept="TechnologyCollaboration" relations="fOtV" />
         <target concept="TechnologyEvent" relations="fOtv" />
         <target concept="TechnologyFunction" relations="fOtv" />
         <target concept="TechnologyInteraction" relations="fOtv" />
@@ -441,7 +441,7 @@
         <target concept="Facility" relations="fOtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGNORSTV" />
+        <target concept="Grouping" relations="acfgnOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aO" />
@@ -505,7 +505,7 @@
         <target concept="Facility" relations="fOtV" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGNORSTV" />
+        <target concept="Grouping" relations="acfgnOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aO" />
@@ -521,11 +521,11 @@
         <target concept="Requirement" relations="NOR" />
         <target concept="Resource" relations="O" />
         <target concept="Stakeholder" relations="nO" />
-        <target concept="SystemSoftware" relations="fOtv" />
-        <target concept="TechnologyCollaboration" relations="fOtv" />
+        <target concept="SystemSoftware" relations="fOtV" />
+        <target concept="TechnologyCollaboration" relations="fOtV" />
         <target concept="TechnologyEvent" relations="fOtv" />
-        <target concept="TechnologyFunction" relations="fOtv" />
-        <target concept="TechnologyInteraction" relations="fOtv" />
+        <target concept="TechnologyFunction" relations="fOtV" />
+        <target concept="TechnologyInteraction" relations="fOtV" />
         <target concept="TechnologyInterface" relations="fOtv" />
         <target concept="TechnologyProcess" relations="fOtV" />
         <target concept="TechnologyService" relations="fOtv" />
@@ -535,8 +535,8 @@
     </source>
 
     <source concept="Artifact">
-        <target concept="ApplicationCollaboration" relations="Or" />
-        <target concept="ApplicationComponent" relations="Or" />
+        <target concept="ApplicationCollaboration" relations="OR" />
+        <target concept="ApplicationComponent" relations="OR" />
         <target concept="ApplicationEvent" relations="Or" />
         <target concept="ApplicationFunction" relations="Or" />
         <target concept="ApplicationInteraction" relations="Or" />
@@ -569,7 +569,7 @@
         <target concept="Facility" relations="O" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="CGNORS" />
+        <target concept="Grouping" relations="cgnOrs" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="O" />
         <target concept="Material" relations="O" />
@@ -608,7 +608,7 @@
         <target concept="ApplicationProcess" relations="O" />
         <target concept="ApplicationService" relations="O" />
         <target concept="Artifact" relations="O" />
-        <target concept="Assessment" relations="CGnOS" />
+        <target concept="Assessment" relations="CGNOS" />
         <target concept="BusinessActor" relations="O" />
         <target concept="BusinessCollaboration" relations="O" />
         <target concept="BusinessEvent" relations="O" />
@@ -633,7 +633,7 @@
         <target concept="Facility" relations="O" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="NO" />
-        <target concept="Grouping" relations="CGNOS" />
+        <target concept="Grouping" relations="cgnOs" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="O" />
         <target concept="Material" relations="O" />
@@ -697,7 +697,7 @@
         <target concept="Facility" relations="fOtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGINORSTV" />
+        <target concept="Grouping" relations="acfginOrstv" />
         <target concept="ImplementationEvent" relations="IO" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aO" />
@@ -761,7 +761,7 @@
         <target concept="Facility" relations="fOtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGINORSTV" />
+        <target concept="Grouping" relations="acfginOrstv" />
         <target concept="ImplementationEvent" relations="IO" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aO" />
@@ -807,14 +807,14 @@
         <target concept="BusinessFunction" relations="FOTv" />
         <target concept="BusinessInteraction" relations="FOTv" />
         <target concept="BusinessInterface" relations="fOtv" />
-        <target concept="BusinessObject" relations="aO" />
+        <target concept="BusinessObject" relations="AO" />
         <target concept="BusinessProcess" relations="FOTv" />
         <target concept="BusinessRole" relations="fOtv" />
         <target concept="BusinessService" relations="FOTv" />
         <target concept="Capability" relations="O" />
         <target concept="CommunicationNetwork" relations="fOtv" />
         <target concept="Constraint" relations="NOR" />
-        <target concept="Contract" relations="aO" />
+        <target concept="Contract" relations="AO" />
         <target concept="CourseOfAction" relations="O" />
         <target concept="DataObject" relations="aO" />
         <target concept="Deliverable" relations="O" />
@@ -825,7 +825,7 @@
         <target concept="Facility" relations="fOtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGNORSTV" />
+        <target concept="Grouping" relations="acfgnOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aO" />
@@ -837,7 +837,7 @@
         <target concept="Principle" relations="nOr" />
         <target concept="Product" relations="fOtv" />
         <target concept="Relationship" relations="O" />
-        <target concept="Representation" relations="aO" />
+        <target concept="Representation" relations="AO" />
         <target concept="Requirement" relations="NOR" />
         <target concept="Resource" relations="O" />
         <target concept="Stakeholder" relations="nO" />
@@ -889,7 +889,7 @@
         <target concept="Facility" relations="fOtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGNORSTV" />
+        <target concept="Grouping" relations="acfgnOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aO" />
@@ -953,7 +953,7 @@
         <target concept="Facility" relations="fOtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGNORSTV" />
+        <target concept="Grouping" relations="acfgnOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aO" />
@@ -1013,11 +1013,11 @@
         <target concept="Device" relations="fOtV" />  <!-- flagged for spot-check -->
         <target concept="DistributionNetwork" relations="fOtv" />
         <target concept="Driver" relations="nO" />
-        <target concept="Equipment" relations="fOtv" />
+        <target concept="Equipment" relations="fOtV" />
         <target concept="Facility" relations="fOtV" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGINORSTV" />
+        <target concept="Grouping" relations="acfginOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aO" />
@@ -1033,8 +1033,8 @@
         <target concept="Requirement" relations="NOR" />
         <target concept="Resource" relations="OR" />
         <target concept="Stakeholder" relations="nO" />
-        <target concept="SystemSoftware" relations="fOtv" />
-        <target concept="TechnologyCollaboration" relations="fOtv" />
+        <target concept="SystemSoftware" relations="fOtV" />
+        <target concept="TechnologyCollaboration" relations="fOtV" />
         <target concept="TechnologyEvent" relations="fOtv" />
         <target concept="TechnologyFunction" relations="fOtv" />
         <target concept="TechnologyInteraction" relations="fOtv" />
@@ -1081,7 +1081,7 @@
         <target concept="Facility" relations="O" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="CGNORS" />
+        <target concept="Grouping" relations="cgnOrs" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="O" />
         <target concept="Material" relations="O" />
@@ -1145,7 +1145,7 @@
         <target concept="Facility" relations="fOtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGNORSTV" />
+        <target concept="Grouping" relations="acfgnOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aO" />
@@ -1209,7 +1209,7 @@
         <target concept="Facility" relations="fOtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGINORSTV" />
+        <target concept="Grouping" relations="acfginOrstv" />
         <target concept="ImplementationEvent" relations="IO" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aO" />
@@ -1241,12 +1241,12 @@
     <source concept="BusinessService">
         <target concept="ApplicationCollaboration" relations="fOtV" />
         <target concept="ApplicationComponent" relations="fOtV" />
-        <target concept="ApplicationEvent" relations="fOtV" />
+        <target concept="ApplicationEvent" relations="fOtv" />
         <target concept="ApplicationFunction" relations="fOtV" />
         <target concept="ApplicationInteraction" relations="fOtV" />
-        <target concept="ApplicationInterface" relations="fOtV" />
+        <target concept="ApplicationInterface" relations="fOtv" />
         <target concept="ApplicationProcess" relations="fOtV" />
-        <target concept="ApplicationService" relations="fOtV" />
+        <target concept="ApplicationService" relations="fOtv" />
         <target concept="Artifact" relations="aO" />
         <target concept="Assessment" relations="nO" />
         <target concept="BusinessActor" relations="fOtV" />
@@ -1260,27 +1260,27 @@
         <target concept="BusinessRole" relations="fOtV" />
         <target concept="BusinessService" relations="CFGOSTv" />
         <target concept="Capability" relations="OR" />
-        <target concept="CommunicationNetwork" relations="fOtV" />
+        <target concept="CommunicationNetwork" relations="fOtv" />
         <target concept="Constraint" relations="NOR" />
         <target concept="Contract" relations="AO" />
         <target concept="CourseOfAction" relations="Or" />
         <target concept="DataObject" relations="aO" />
         <target concept="Deliverable" relations="O" />
         <target concept="Device" relations="fOtV" />
-        <target concept="DistributionNetwork" relations="fOtV" />
+        <target concept="DistributionNetwork" relations="fOtv" />
         <target concept="Driver" relations="nO" />
         <target concept="Equipment" relations="fOtV" />
         <target concept="Facility" relations="fOtV" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGNORSTV" />
+        <target concept="Grouping" relations="acfgnOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aO" />
         <target concept="Meaning" relations="nO" />
         <target concept="Node" relations="fOtV" />
         <target concept="Outcome" relations="nOr" />
-        <target concept="Path" relations="fOtV" />
+        <target concept="Path" relations="fOtv" />
         <target concept="Plateau" relations="O" />
         <target concept="Principle" relations="nOr" />
         <target concept="Product" relations="fOtv" />
@@ -1291,12 +1291,12 @@
         <target concept="Stakeholder" relations="nO" />
         <target concept="SystemSoftware" relations="fOtV" />
         <target concept="TechnologyCollaboration" relations="fOtV" />
-        <target concept="TechnologyEvent" relations="fOtV" />
+        <target concept="TechnologyEvent" relations="fOtv" />
         <target concept="TechnologyFunction" relations="fOtV" />
         <target concept="TechnologyInteraction" relations="fOtV" />
-        <target concept="TechnologyInterface" relations="fOtV" />
+        <target concept="TechnologyInterface" relations="fOtv" />
         <target concept="TechnologyProcess" relations="fOtV" />
-        <target concept="TechnologyService" relations="fOtV" />
+        <target concept="TechnologyService" relations="fOtv" />
         <target concept="Value" relations="nO" />
         <target concept="ValueStream" relations="OR" />
         <target concept="WorkPackage" relations="O" />
@@ -1327,7 +1327,7 @@
         <target concept="CommunicationNetwork" relations="O" />
         <target concept="Constraint" relations="NOR" />
         <target concept="Contract" relations="O" />
-        <target concept="CourseOfAction" relations="fOrtv" />
+        <target concept="CourseOfAction" relations="fORtV" />
         <target concept="DataObject" relations="O" />
         <target concept="Deliverable" relations="O" />
         <target concept="Device" relations="O" />
@@ -1337,7 +1337,7 @@
         <target concept="Facility" relations="O" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="CFGNORSTV" />
+        <target concept="Grouping" relations="cfgnOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="O" />
         <target concept="Material" relations="O" />
@@ -1401,7 +1401,7 @@
         <target concept="Facility" relations="fOrtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGINORSTV" />
+        <target concept="Grouping" relations="acfginOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aO" />
@@ -1417,7 +1417,7 @@
         <target concept="Requirement" relations="NOR" />
         <target concept="Resource" relations="OR" />
         <target concept="Stakeholder" relations="nOr" />
-        <target concept="SystemSoftware" relations="fGIOrtv" />
+        <target concept="SystemSoftware" relations="fGiOrtv" />
         <target concept="TechnologyCollaboration" relations="fOrtv" />
         <target concept="TechnologyEvent" relations="fiOrtv" />
         <target concept="TechnologyFunction" relations="fiOrtv" />
@@ -1453,7 +1453,7 @@
         <target concept="BusinessService" relations="O" />
         <target concept="Capability" relations="O" />
         <target concept="CommunicationNetwork" relations="O" />
-        <target concept="Constraint" relations="CGnOS" />
+        <target concept="Constraint" relations="CGNOS" />
         <target concept="Contract" relations="O" />
         <target concept="CourseOfAction" relations="O" />
         <target concept="DataObject" relations="O" />
@@ -1465,7 +1465,7 @@
         <target concept="Facility" relations="O" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="NOr" />
-        <target concept="Grouping" relations="CGNORS" />
+        <target concept="Grouping" relations="cgnOrs" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="O" />
         <target concept="Material" relations="O" />
@@ -1478,7 +1478,7 @@
         <target concept="Product" relations="O" />
         <target concept="Relationship" relations="O" />
         <target concept="Representation" relations="O" />
-        <target concept="Requirement" relations="CgNOS" />  <!-- flagged for spot-check -->
+        <target concept="Requirement" relations="CGNOS" />  <!-- flagged for spot-check -->
         <target concept="Resource" relations="O" />
         <target concept="Stakeholder" relations="NO" />
         <target concept="SystemSoftware" relations="O" />
@@ -1529,7 +1529,7 @@
         <target concept="Facility" relations="O" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="CGNORS" />
+        <target concept="Grouping" relations="cgnOrs" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="O" />
         <target concept="Material" relations="O" />
@@ -1579,7 +1579,7 @@
         <target concept="BusinessProcess" relations="O" />
         <target concept="BusinessRole" relations="O" />
         <target concept="BusinessService" relations="O" />
-        <target concept="Capability" relations="fOtV" />
+        <target concept="Capability" relations="fOtv" />
         <target concept="CommunicationNetwork" relations="O" />
         <target concept="Constraint" relations="NOR" />
         <target concept="Contract" relations="O" />
@@ -1593,13 +1593,13 @@
         <target concept="Facility" relations="O" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="CFGNORSTV" />
+        <target concept="Grouping" relations="cfgnOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="O" />
         <target concept="Material" relations="O" />
         <target concept="Meaning" relations="nO" />
         <target concept="Node" relations="O" />
-        <target concept="Outcome" relations="nOr" />
+        <target concept="Outcome" relations="NOR" />
         <target concept="Path" relations="O" />
         <target concept="Plateau" relations="O" />
         <target concept="Principle" relations="nOr" />
@@ -1618,7 +1618,7 @@
         <target concept="TechnologyProcess" relations="O" />
         <target concept="TechnologyService" relations="O" />
         <target concept="Value" relations="nO" />
-        <target concept="ValueStream" relations="fOtV" />
+        <target concept="ValueStream" relations="fOtv" />
         <target concept="WorkPackage" relations="O" />
     </source>
 
@@ -1657,7 +1657,7 @@
         <target concept="Facility" relations="O" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="CGNORS" />
+        <target concept="Grouping" relations="cgnOrs" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="O" />
         <target concept="Material" relations="O" />
@@ -1720,23 +1720,23 @@
         <target concept="Equipment" relations="OR" />
         <target concept="Facility" relations="OR" />
         <target concept="Gap" relations="O" />
-        <target concept="Goal" relations="nOR" />
-        <target concept="Grouping" relations="CGNORS" />
+        <target concept="Goal" relations="nOr" />
+        <target concept="Grouping" relations="cgnOrs" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="OR" />
         <target concept="Material" relations="OR" />
         <target concept="Meaning" relations="nO" />
         <target concept="Node" relations="OR" />
-        <target concept="Outcome" relations="nOR" />
+        <target concept="Outcome" relations="nOr" />
         <target concept="Path" relations="OR" />
         <target concept="Plateau" relations="OR" />
-        <target concept="Principle" relations="nOR" />
+        <target concept="Principle" relations="nOr" />
         <target concept="Product" relations="OR" />
         <target concept="Relationship" relations="O" />
         <target concept="Representation" relations="OR" />
         <target concept="Requirement" relations="NOR" />
         <target concept="Resource" relations="OR" />
-        <target concept="Stakeholder" relations="nOR" />
+        <target concept="Stakeholder" relations="nOr" />
         <target concept="SystemSoftware" relations="OR" />
         <target concept="TechnologyCollaboration" relations="OR" />
         <target concept="TechnologyEvent" relations="OR" />
@@ -1785,7 +1785,7 @@
         <target concept="Facility" relations="fOtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGINORSTV" />
+        <target concept="Grouping" relations="acfginOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aO" />
@@ -1808,7 +1808,7 @@
         <target concept="TechnologyInteraction" relations="fIOrtv" />
         <target concept="TechnologyInterface" relations="CfgiOrtv" />
         <target concept="TechnologyProcess" relations="fIOrtv" />
-        <target concept="TechnologyService" relations="fIOrtv" />
+        <target concept="TechnologyService" relations="fiOrtv" />
         <target concept="Value" relations="nO" />
         <target concept="ValueStream" relations="Or" />
         <target concept="WorkPackage" relations="O" />
@@ -1849,7 +1849,7 @@
         <target concept="Facility" relations="fGiOrtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGINORSTV" />
+        <target concept="Grouping" relations="acfginOrstv" />
         <target concept="ImplementationEvent" relations="iO" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aiO" />
@@ -1908,12 +1908,12 @@
         <target concept="Deliverable" relations="O" />
         <target concept="Device" relations="O" />
         <target concept="DistributionNetwork" relations="O" />
-        <target concept="Driver" relations="CGnOS" />
+        <target concept="Driver" relations="CGNOS" />
         <target concept="Equipment" relations="O" />
         <target concept="Facility" relations="O" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="NO" />
-        <target concept="Grouping" relations="CGNOS" />
+        <target concept="Grouping" relations="cgnOs" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="O" />
         <target concept="Material" relations="O" />
@@ -1977,7 +1977,7 @@
         <target concept="Facility" relations="fOtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGINORSTV" />
+        <target concept="Grouping" relations="acfginOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aIO" />
@@ -2041,7 +2041,7 @@
         <target concept="Facility" relations="CfGiOStv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGINORSTV" />
+        <target concept="Grouping" relations="acfginOrstv" />
         <target concept="ImplementationEvent" relations="iO" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aiO" />
@@ -2105,7 +2105,7 @@
         <target concept="Facility" relations="O" />
         <target concept="Gap" relations="CGOS" />
         <target concept="Goal" relations="O" />
-        <target concept="Grouping" relations="CGOS" />
+        <target concept="Grouping" relations="cgOs" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="O" />
         <target concept="Material" relations="O" />
@@ -2168,8 +2168,8 @@
         <target concept="Equipment" relations="O" />
         <target concept="Facility" relations="O" />
         <target concept="Gap" relations="O" />
-        <target concept="Goal" relations="CGnOS" />
-        <target concept="Grouping" relations="CGNOS" />
+        <target concept="Goal" relations="CGNOS" />
+        <target concept="Grouping" relations="cgnOs" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="O" />
         <target concept="Material" relations="O" />
@@ -2199,67 +2199,67 @@
     </source>
 
     <source concept="Grouping">
-        <target concept="ApplicationCollaboration" relations="CFGORSTV" />
-        <target concept="ApplicationComponent" relations="CFGORSTV" />
-        <target concept="ApplicationEvent" relations="CFGIORSTV" />
-        <target concept="ApplicationFunction" relations="CFGIORSTV" />
-        <target concept="ApplicationInteraction" relations="CFGIORSTV" />
-        <target concept="ApplicationInterface" relations="CFGORSTV" />
-        <target concept="ApplicationProcess" relations="CFGIORSTV" />
-        <target concept="ApplicationService" relations="CFGIORSTV" />
-        <target concept="Artifact" relations="ACGIORS" />
-        <target concept="Assessment" relations="CGNOS" />
-        <target concept="BusinessActor" relations="CFGIORSTV" />
-        <target concept="BusinessCollaboration" relations="CFGIORSTV" />
-        <target concept="BusinessEvent" relations="CFGIORSTV" />
-        <target concept="BusinessFunction" relations="CFGIORSTV" />
-        <target concept="BusinessInteraction" relations="CFGIORSTV" />
-        <target concept="BusinessInterface" relations="CFGIORSTV" />
-        <target concept="BusinessObject" relations="ACGORS" />
-        <target concept="BusinessProcess" relations="CFGIORSTV" />
-        <target concept="BusinessRole" relations="CFGIORSTV" />
-        <target concept="BusinessService" relations="CFGIORSTV" />
-        <target concept="Capability" relations="CFGIORSTV" />  <!-- flagged for spot-check -->
-        <target concept="CommunicationNetwork" relations="CFGORSTV" />
-        <target concept="Constraint" relations="CGNORS" />
-        <target concept="Contract" relations="ACGORS" />
-        <target concept="CourseOfAction" relations="CFGORSTV" />  <!-- flagged for spot-check -->
-        <target concept="DataObject" relations="ACGORS" />
-        <target concept="Deliverable" relations="ACGORS" />
-        <target concept="Device" relations="CFGIORSTV" />
-        <target concept="DistributionNetwork" relations="CFGORSTV" />
-        <target concept="Driver" relations="CGNOS" />
-        <target concept="Equipment" relations="CFGIORSTV" />
-        <target concept="Facility" relations="CFGIORSTV" />
-        <target concept="Gap" relations="CGOS" />
-        <target concept="Goal" relations="CGNORS" />
-        <target concept="Grouping" relations="ACFGINORSTV" />  <!-- flagged for spot-check -->
-        <target concept="ImplementationEvent" relations="CFGIOST" />
-        <target concept="Location" relations="cfgOrstv" />
-        <target concept="Material" relations="ACGIORS" />
-        <target concept="Meaning" relations="CGNOS" />
-        <target concept="Node" relations="CFGIORSTV" />
-        <target concept="Outcome" relations="CGNORS" />
-        <target concept="Path" relations="CFGORSTV" />
-        <target concept="Plateau" relations="cfgOrst" />
-        <target concept="Principle" relations="CGNORS" />
-        <target concept="Product" relations="CFGORSTV" />
+        <target concept="ApplicationCollaboration" relations="CfGOrstv" />
+        <target concept="ApplicationComponent" relations="CfGOrstv" />
+        <target concept="ApplicationEvent" relations="CfGiOrstv" />
+        <target concept="ApplicationFunction" relations="CfGiOrstv" />
+        <target concept="ApplicationInteraction" relations="CfGiOrstv" />
+        <target concept="ApplicationInterface" relations="CfGOrstv" />
+        <target concept="ApplicationProcess" relations="CfGiOrstv" />
+        <target concept="ApplicationService" relations="CfGiOrstv" />
+        <target concept="Artifact" relations="aCGiOrs" />
+        <target concept="Assessment" relations="CGnOs" />
+        <target concept="BusinessActor" relations="CfGiOrstv" />
+        <target concept="BusinessCollaboration" relations="CfGiOrstv" />
+        <target concept="BusinessEvent" relations="CfGiOrstv" />
+        <target concept="BusinessFunction" relations="CfGiOrstv" />
+        <target concept="BusinessInteraction" relations="CfGiOrstv" />
+        <target concept="BusinessInterface" relations="CfGiOrstv" />
+        <target concept="BusinessObject" relations="aCGOrs" />
+        <target concept="BusinessProcess" relations="CfGiOrstv" />
+        <target concept="BusinessRole" relations="CfGiOrstv" />
+        <target concept="BusinessService" relations="CfGiOrstv" />
+        <target concept="Capability" relations="CfGiOrstv" />  <!-- flagged for spot-check -->
+        <target concept="CommunicationNetwork" relations="CfGOrstv" />
+        <target concept="Constraint" relations="CGNORs" />
+        <target concept="Contract" relations="aCGOrs" />
+        <target concept="CourseOfAction" relations="CfGOrstv" />  <!-- flagged for spot-check -->
+        <target concept="DataObject" relations="aCGOrs" />
+        <target concept="Deliverable" relations="aCGOrs" />
+        <target concept="Device" relations="CfGiOrstv" />
+        <target concept="DistributionNetwork" relations="CfGOrstv" />
+        <target concept="Driver" relations="CGnOs" />
+        <target concept="Equipment" relations="CfGiOrstv" />
+        <target concept="Facility" relations="CfGiOrstv" />
+        <target concept="Gap" relations="CGOs" />
+        <target concept="Goal" relations="CGnOrs" />
+        <target concept="Grouping" relations="aCfGinOrStv" />  <!-- flagged for spot-check -->
+        <target concept="ImplementationEvent" relations="CfGiOst" />
+        <target concept="Location" relations="CfGOrstv" />
+        <target concept="Material" relations="aCGiOrs" />
+        <target concept="Meaning" relations="CGnOs" />
+        <target concept="Node" relations="CfGiOrstv" />
+        <target concept="Outcome" relations="CGnOrs" />
+        <target concept="Path" relations="CfGOrstv" />
+        <target concept="Plateau" relations="CfGOrst" />
+        <target concept="Principle" relations="CGnOrs" />
+        <target concept="Product" relations="CfGOrstv" />
         <target concept="Relationship" relations="cgO" />
-        <target concept="Representation" relations="ACGORS" />
-        <target concept="Requirement" relations="CGNORS" />
-        <target concept="Resource" relations="CFGORSTV" />  <!-- flagged for spot-check -->
-        <target concept="Stakeholder" relations="CGINORS" />
-        <target concept="SystemSoftware" relations="CFGIORSTV" />
-        <target concept="TechnologyCollaboration" relations="CFGORSTV" />
-        <target concept="TechnologyEvent" relations="CFGIORSTV" />
-        <target concept="TechnologyFunction" relations="CFGIORSTV" />
-        <target concept="TechnologyInteraction" relations="CFGIORSTV" />
-        <target concept="TechnologyInterface" relations="CFGIORSTV" />
-        <target concept="TechnologyProcess" relations="CFGIORSTV" />
-        <target concept="TechnologyService" relations="CFGIORSTV" />
-        <target concept="Value" relations="CGNOS" />
-        <target concept="ValueStream" relations="CFGIORSTV" />  <!-- flagged for spot-check -->
-        <target concept="WorkPackage" relations="CFGIOST" />
+        <target concept="Representation" relations="aCGOrs" />
+        <target concept="Requirement" relations="CGNORs" />
+        <target concept="Resource" relations="CfGOrstv" />  <!-- flagged for spot-check -->
+        <target concept="Stakeholder" relations="CGinOrs" />
+        <target concept="SystemSoftware" relations="CfGiOrstv" />
+        <target concept="TechnologyCollaboration" relations="CfGOrstv" />
+        <target concept="TechnologyEvent" relations="CfGiOrstv" />
+        <target concept="TechnologyFunction" relations="CfGiOrstv" />
+        <target concept="TechnologyInteraction" relations="CfGiOrstv" />
+        <target concept="TechnologyInterface" relations="CfGiOrstv" />
+        <target concept="TechnologyProcess" relations="CfGiOrstv" />
+        <target concept="TechnologyService" relations="CfGiOrstv" />
+        <target concept="Value" relations="CGnOs" />
+        <target concept="ValueStream" relations="CfGiOrstv" />  <!-- flagged for spot-check -->
+        <target concept="WorkPackage" relations="CfGiOst" />
     </source>
 
     <source concept="ImplementationEvent">
@@ -2285,7 +2285,7 @@
         <target concept="BusinessService" relations="O" />
         <target concept="Capability" relations="O" />
         <target concept="CommunicationNetwork" relations="O" />
-        <target concept="Constraint" relations="NO" />
+        <target concept="Constraint" relations="nO" />
         <target concept="Contract" relations="O" />
         <target concept="CourseOfAction" relations="O" />
         <target concept="DataObject" relations="O" />
@@ -2297,7 +2297,7 @@
         <target concept="Facility" relations="O" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nO" />
-        <target concept="Grouping" relations="ACFGNOST" />
+        <target concept="Grouping" relations="acfgnOst" />
         <target concept="ImplementationEvent" relations="CFGOST" />
         <target concept="Location" relations="O" />
         <target concept="Material" relations="O" />
@@ -2305,12 +2305,12 @@
         <target concept="Node" relations="O" />
         <target concept="Outcome" relations="nO" />
         <target concept="Path" relations="O" />
-        <target concept="Plateau" relations="FOT" />
+        <target concept="Plateau" relations="fOT" />
         <target concept="Principle" relations="nO" />
         <target concept="Product" relations="O" />
         <target concept="Relationship" relations="O" />
         <target concept="Representation" relations="O" />
-        <target concept="Requirement" relations="NO" />
+        <target concept="Requirement" relations="nO" />
         <target concept="Resource" relations="O" />
         <target concept="Stakeholder" relations="nO" />
         <target concept="SystemSoftware" relations="O" />
@@ -2353,23 +2353,23 @@
         <target concept="Contract" relations="aCGO" />
         <target concept="CourseOfAction" relations="CGOr" />  <!-- flagged for spot-check -->
         <target concept="DataObject" relations="aCGO" />
-        <target concept="Deliverable" relations="cgO" />
+        <target concept="Deliverable" relations="CGO" />
         <target concept="Device" relations="CfGiOrtv" />
         <target concept="DistributionNetwork" relations="CfGOtv" />
         <target concept="Driver" relations="CGnO" />
         <target concept="Equipment" relations="CfGiOrtv" />
         <target concept="Facility" relations="CfGiOrtv" />
-        <target concept="Gap" relations="cgO" />
+        <target concept="Gap" relations="CGO" />
         <target concept="Goal" relations="CGnOr" />
-        <target concept="Grouping" relations="acfginOrstv" />
-        <target concept="ImplementationEvent" relations="cgiO" />
+        <target concept="Grouping" relations="aCfGinOrstv" />
+        <target concept="ImplementationEvent" relations="CGiO" />
         <target concept="Location" relations="CfGOStv" />
         <target concept="Material" relations="aCGiO" />
         <target concept="Meaning" relations="CGnO" />
         <target concept="Node" relations="CfGiOrtv" />
         <target concept="Outcome" relations="CGnOr" />
         <target concept="Path" relations="CfGOrtv" />
-        <target concept="Plateau" relations="cgO" />
+        <target concept="Plateau" relations="CGO" />
         <target concept="Principle" relations="CGnOr" />
         <target concept="Product" relations="CfGOtv" />
         <target concept="Relationship" relations="cgO" />
@@ -2387,7 +2387,7 @@
         <target concept="TechnologyService" relations="CfGiOrtv" />
         <target concept="Value" relations="CGnO" />
         <target concept="ValueStream" relations="CGOr" />  <!-- flagged for spot-check -->
-        <target concept="WorkPackage" relations="cgiO" />
+        <target concept="WorkPackage" relations="CGiO" />
     </source>
 
     <source concept="Material">
@@ -2425,7 +2425,7 @@
         <target concept="Facility" relations="O" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="CGNORS" />
+        <target concept="Grouping" relations="cgnOrs" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="O" />
         <target concept="Material" relations="CGOrS" />
@@ -2489,11 +2489,11 @@
         <target concept="Facility" relations="O" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="NO" />
-        <target concept="Grouping" relations="CGNOS" />
+        <target concept="Grouping" relations="cgnOs" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="O" />
         <target concept="Material" relations="O" />
-        <target concept="Meaning" relations="CGnOS" />
+        <target concept="Meaning" relations="CGNOS" />
         <target concept="Node" relations="O" />
         <target concept="Outcome" relations="NO" />
         <target concept="Path" relations="O" />
@@ -2553,7 +2553,7 @@
         <target concept="Facility" relations="CfGiOtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGINORSTV" />
+        <target concept="Grouping" relations="acfginOrstv" />
         <target concept="ImplementationEvent" relations="iO" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aiO" />
@@ -2617,13 +2617,13 @@
         <target concept="Facility" relations="O" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="NOR" />
-        <target concept="Grouping" relations="CGNORS" />
+        <target concept="Grouping" relations="cgnOrs" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="O" />
         <target concept="Material" relations="O" />
         <target concept="Meaning" relations="NO" />
         <target concept="Node" relations="O" />
-        <target concept="Outcome" relations="CGnOS" />
+        <target concept="Outcome" relations="CGNOS" />
         <target concept="Path" relations="O" />
         <target concept="Plateau" relations="O" />
         <target concept="Principle" relations="NO" />
@@ -2681,7 +2681,7 @@
         <target concept="Facility" relations="fGiOtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGINORSTV" />
+        <target concept="Grouping" relations="acfginOrstv" />
         <target concept="ImplementationEvent" relations="iO" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aiO" />
@@ -2744,23 +2744,23 @@
         <target concept="Equipment" relations="CGOR" />
         <target concept="Facility" relations="CGOR" />
         <target concept="Gap" relations="O" />
-        <target concept="Goal" relations="CGnOR" />
+        <target concept="Goal" relations="CGnOr" />
         <target concept="Grouping" relations="acfginOrst" />
         <target concept="ImplementationEvent" relations="fOT" />
         <target concept="Location" relations="CGOR" />
         <target concept="Material" relations="CGOR" />
         <target concept="Meaning" relations="nO" />
         <target concept="Node" relations="CGOR" />
-        <target concept="Outcome" relations="CGnOR" />
+        <target concept="Outcome" relations="CGnOr" />
         <target concept="Path" relations="CGOR" />
-        <target concept="Plateau" relations="CFGOST" />
-        <target concept="Principle" relations="nOR" />
+        <target concept="Plateau" relations="CfGOST" />
+        <target concept="Principle" relations="nOr" />
         <target concept="Product" relations="CGOR" />
         <target concept="Relationship" relations="cgO" />
         <target concept="Representation" relations="CGOR" />
         <target concept="Requirement" relations="CGNOR" />
         <target concept="Resource" relations="CGOR" />
-        <target concept="Stakeholder" relations="inOR" />
+        <target concept="Stakeholder" relations="inOr" />
         <target concept="SystemSoftware" relations="CGOR" />
         <target concept="TechnologyCollaboration" relations="CGOR" />
         <target concept="TechnologyEvent" relations="CGOR" />
@@ -2771,7 +2771,7 @@
         <target concept="TechnologyService" relations="CGOR" />
         <target concept="Value" relations="nO" />
         <target concept="ValueStream" relations="CGOR" />
-        <target concept="WorkPackage" relations="FOt" />
+        <target concept="WorkPackage" relations="fOt" />
     </source>
 
     <source concept="Principle">
@@ -2809,7 +2809,7 @@
         <target concept="Facility" relations="O" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="NOr" />
-        <target concept="Grouping" relations="CGNORS" />
+        <target concept="Grouping" relations="cgnOrs" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="O" />
         <target concept="Material" relations="O" />
@@ -2818,7 +2818,7 @@
         <target concept="Outcome" relations="NOR" />
         <target concept="Path" relations="O" />
         <target concept="Plateau" relations="O" />
-        <target concept="Principle" relations="CGnOS" />
+        <target concept="Principle" relations="CGNOS" />
         <target concept="Product" relations="O" />
         <target concept="Relationship" relations="O" />
         <target concept="Representation" relations="O" />
@@ -2873,7 +2873,7 @@
         <target concept="Facility" relations="fOtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGNORSTV" />
+        <target concept="Grouping" relations="acfgnOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aCGO" />
@@ -3001,7 +3001,7 @@
         <target concept="Facility" relations="O" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="CGNORS" />
+        <target concept="Grouping" relations="cgnOrs" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="O" />
         <target concept="Material" relations="O" />
@@ -3053,7 +3053,7 @@
         <target concept="BusinessService" relations="O" />
         <target concept="Capability" relations="O" />
         <target concept="CommunicationNetwork" relations="O" />
-        <target concept="Constraint" relations="cgNOs" />
+        <target concept="Constraint" relations="CGNOS" />
         <target concept="Contract" relations="O" />
         <target concept="CourseOfAction" relations="O" />
         <target concept="DataObject" relations="O" />
@@ -3065,7 +3065,7 @@
         <target concept="Facility" relations="O" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="NOr" />
-        <target concept="Grouping" relations="CGNORS" />
+        <target concept="Grouping" relations="cgnOrs" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="O" />
         <target concept="Material" relations="O" />
@@ -3078,7 +3078,7 @@
         <target concept="Product" relations="O" />
         <target concept="Relationship" relations="O" />
         <target concept="Representation" relations="O" />
-        <target concept="Requirement" relations="CGnOS" />
+        <target concept="Requirement" relations="CGNOS" />
         <target concept="Resource" relations="O" />
         <target concept="Stakeholder" relations="NO" />
         <target concept="SystemSoftware" relations="O" />
@@ -3119,7 +3119,7 @@
         <target concept="CommunicationNetwork" relations="O" />
         <target concept="Constraint" relations="NOR" />
         <target concept="Contract" relations="O" />
-        <target concept="CourseOfAction" relations="fOrtV" />
+        <target concept="CourseOfAction" relations="fOrtv" />
         <target concept="DataObject" relations="O" />
         <target concept="Deliverable" relations="O" />
         <target concept="Device" relations="O" />
@@ -3129,7 +3129,7 @@
         <target concept="Facility" relations="O" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="CFGINORSTV" />
+        <target concept="Grouping" relations="cfginOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="O" />
         <target concept="Material" relations="O" />
@@ -3193,7 +3193,7 @@
         <target concept="Facility" relations="O" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="NO" />
-        <target concept="Grouping" relations="CGNOS" />
+        <target concept="Grouping" relations="cgnOs" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="O" />
         <target concept="Material" relations="O" />
@@ -3208,7 +3208,7 @@
         <target concept="Representation" relations="O" />
         <target concept="Requirement" relations="NO" />
         <target concept="Resource" relations="O" />
-        <target concept="Stakeholder" relations="CGnOS" />
+        <target concept="Stakeholder" relations="CGNOS" />
         <target concept="SystemSoftware" relations="O" />
         <target concept="TechnologyCollaboration" relations="O" />
         <target concept="TechnologyEvent" relations="O" />
@@ -3257,7 +3257,7 @@
         <target concept="Facility" relations="fOtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGINORSTV" />
+        <target concept="Grouping" relations="acfginOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aO" />
@@ -3280,7 +3280,7 @@
         <target concept="TechnologyInteraction" relations="fIOrtv" />
         <target concept="TechnologyInterface" relations="CfgiOrtv" />
         <target concept="TechnologyProcess" relations="fIOrtv" />
-        <target concept="TechnologyService" relations="fIOrtv" />
+        <target concept="TechnologyService" relations="fiOrtv" />
         <target concept="Value" relations="nO" />
         <target concept="ValueStream" relations="Or" />
         <target concept="WorkPackage" relations="O" />
@@ -3321,7 +3321,7 @@
         <target concept="Facility" relations="fGiOtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGINORSTV" />
+        <target concept="Grouping" relations="acfginOrstv" />
         <target concept="ImplementationEvent" relations="iO" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aiO" />
@@ -3385,10 +3385,10 @@
         <target concept="Facility" relations="fOtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGNORSTV" />
+        <target concept="Grouping" relations="acfgnOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="fOtv" />
-        <target concept="Material" relations="aO" />
+        <target concept="Material" relations="AO" />
         <target concept="Meaning" relations="nO" />
         <target concept="Node" relations="fOtv" />
         <target concept="Outcome" relations="nOr" />
@@ -3449,10 +3449,10 @@
         <target concept="Facility" relations="fOtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGNORSTV" />
+        <target concept="Grouping" relations="acfgnOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="fOtv" />
-        <target concept="Material" relations="aO" />
+        <target concept="Material" relations="AO" />
         <target concept="Meaning" relations="nO" />
         <target concept="Node" relations="fOtv" />
         <target concept="Outcome" relations="nOr" />
@@ -3513,10 +3513,10 @@
         <target concept="Facility" relations="fOtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGNORSTV" />
+        <target concept="Grouping" relations="acfgnOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="fOtv" />
-        <target concept="Material" relations="aO" />
+        <target concept="Material" relations="AO" />
         <target concept="Meaning" relations="nO" />
         <target concept="Node" relations="fOtv" />
         <target concept="Outcome" relations="nOr" />
@@ -3573,11 +3573,11 @@
         <target concept="Device" relations="fOtV" />
         <target concept="DistributionNetwork" relations="fOtv" />
         <target concept="Driver" relations="nO" />
-        <target concept="Equipment" relations="fOtv" />
-        <target concept="Facility" relations="fOtv" />
+        <target concept="Equipment" relations="fOtV" />
+        <target concept="Facility" relations="fOtV" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGINORSTV" />
+        <target concept="Grouping" relations="acfginOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="fOtv" />
         <target concept="Material" relations="aO" />
@@ -3591,10 +3591,10 @@
         <target concept="Relationship" relations="O" />
         <target concept="Representation" relations="aO" />
         <target concept="Requirement" relations="NOR" />
-        <target concept="Resource" relations="Or" />
+        <target concept="Resource" relations="OR" />
         <target concept="Stakeholder" relations="nO" />
-        <target concept="SystemSoftware" relations="fOtv" />
-        <target concept="TechnologyCollaboration" relations="fOtv" />
+        <target concept="SystemSoftware" relations="fOtV" />
+        <target concept="TechnologyCollaboration" relations="fOtV" />
         <target concept="TechnologyEvent" relations="fOtv" />
         <target concept="TechnologyFunction" relations="fOtv" />
         <target concept="TechnologyInteraction" relations="fOtv" />
@@ -3641,10 +3641,10 @@
         <target concept="Facility" relations="fOtv" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGNORSTV" />
+        <target concept="Grouping" relations="acfgnOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="fOtv" />
-        <target concept="Material" relations="aO" />
+        <target concept="Material" relations="AO" />
         <target concept="Meaning" relations="nO" />
         <target concept="Node" relations="fOtv" />
         <target concept="Outcome" relations="nOr" />
@@ -3690,7 +3690,7 @@
         <target concept="BusinessObject" relations="aO" />
         <target concept="BusinessProcess" relations="fOtV" />
         <target concept="BusinessRole" relations="fOtV" />
-        <target concept="BusinessService" relations="fOrtv" />
+        <target concept="BusinessService" relations="fORtv" />
         <target concept="Capability" relations="OR" />
         <target concept="CommunicationNetwork" relations="fOtv" />
         <target concept="Constraint" relations="NOR" />
@@ -3705,10 +3705,10 @@
         <target concept="Facility" relations="fOtV" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="ACFGNORSTV" />
+        <target concept="Grouping" relations="acfgnOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="fOtv" />
-        <target concept="Material" relations="aO" />
+        <target concept="Material" relations="AO" />
         <target concept="Meaning" relations="nO" />
         <target concept="Node" relations="fOtV" />
         <target concept="Outcome" relations="nOr" />
@@ -3769,7 +3769,7 @@
         <target concept="Facility" relations="O" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="NO" />
-        <target concept="Grouping" relations="CGNOS" />
+        <target concept="Grouping" relations="cgnOs" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="O" />
         <target concept="Material" relations="O" />
@@ -3793,7 +3793,7 @@
         <target concept="TechnologyInterface" relations="O" />
         <target concept="TechnologyProcess" relations="O" />
         <target concept="TechnologyService" relations="O" />
-        <target concept="Value" relations="CGnOS" />
+        <target concept="Value" relations="CGNOS" />
         <target concept="ValueStream" relations="O" />
         <target concept="WorkPackage" relations="O" />
     </source>
@@ -3823,7 +3823,7 @@
         <target concept="CommunicationNetwork" relations="O" />
         <target concept="Constraint" relations="NOR" />
         <target concept="Contract" relations="O" />
-        <target concept="CourseOfAction" relations="fOrtv" />
+        <target concept="CourseOfAction" relations="fORtV" />
         <target concept="DataObject" relations="O" />
         <target concept="Deliverable" relations="O" />
         <target concept="Device" relations="O" />
@@ -3833,7 +3833,7 @@
         <target concept="Facility" relations="O" />
         <target concept="Gap" relations="O" />
         <target concept="Goal" relations="nOr" />
-        <target concept="Grouping" relations="CFGNORSTV" />
+        <target concept="Grouping" relations="cfgnOrstv" />
         <target concept="ImplementationEvent" relations="O" />
         <target concept="Location" relations="O" />
         <target concept="Material" relations="O" />
@@ -3885,7 +3885,7 @@
         <target concept="BusinessService" relations="OR" />
         <target concept="Capability" relations="OR" />
         <target concept="CommunicationNetwork" relations="OR" />
-        <target concept="Constraint" relations="NOR" />
+        <target concept="Constraint" relations="nOr" />
         <target concept="Contract" relations="OR" />
         <target concept="CourseOfAction" relations="OR" />
         <target concept="DataObject" relations="OR" />
@@ -3896,23 +3896,23 @@
         <target concept="Equipment" relations="OR" />
         <target concept="Facility" relations="OR" />
         <target concept="Gap" relations="O" />
-        <target concept="Goal" relations="nOR" />
-        <target concept="Grouping" relations="ACFGNORST" />
+        <target concept="Goal" relations="nOr" />
+        <target concept="Grouping" relations="acfgnOrst" />
         <target concept="ImplementationEvent" relations="FOT" />
         <target concept="Location" relations="OR" />
         <target concept="Material" relations="OR" />
         <target concept="Meaning" relations="nO" />
         <target concept="Node" relations="OR" />
-        <target concept="Outcome" relations="nOR" />
+        <target concept="Outcome" relations="nOr" />
         <target concept="Path" relations="OR" />
         <target concept="Plateau" relations="fOrt" />
-        <target concept="Principle" relations="nOR" />
+        <target concept="Principle" relations="nOr" />
         <target concept="Product" relations="OR" />
         <target concept="Relationship" relations="O" />
         <target concept="Representation" relations="OR" />
-        <target concept="Requirement" relations="NOR" />
+        <target concept="Requirement" relations="nOr" />
         <target concept="Resource" relations="OR" />
-        <target concept="Stakeholder" relations="nOR" />
+        <target concept="Stakeholder" relations="nOr" />
         <target concept="SystemSoftware" relations="OR" />
         <target concept="TechnologyCollaboration" relations="OR" />
         <target concept="TechnologyEvent" relations="OR" />
