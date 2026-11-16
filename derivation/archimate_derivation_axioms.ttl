@@ -11069,6 +11069,7 @@ archi:ApplicationInteraction archi:permitsDirectRealization archi:BusinessIntera
 archi:ApplicationInteraction archi:permitsDirectAssociation archi:BusinessInterface .
 archi:ApplicationInteraction archi:permitsDirectAssociation archi:BusinessObject .
 archi:ApplicationInteraction archi:permitsDirectAssociation archi:BusinessProcess .
+archi:ApplicationInteraction archi:permitsDirectRealization archi:BusinessProcess .
 archi:ApplicationInteraction archi:permitsDirectAssociation archi:BusinessRole .
 archi:ApplicationInteraction archi:permitsDirectAssociation archi:BusinessService .
 archi:ApplicationInteraction archi:permitsDirectAssociation archi:Capability .
@@ -11444,6 +11445,7 @@ archi:Artifact archi:permitsDirectAssociation archi:Constraint .
 archi:Artifact archi:permitsDirectInfluence archi:Constraint .
 archi:Artifact archi:permitsDirectRealization archi:Constraint .
 archi:Artifact archi:permitsDirectAssociation archi:Contract .
+archi:Artifact archi:permitsDirectRealization archi:Contract .
 archi:Artifact archi:permitsDirectAssociation archi:CourseOfAction .
 archi:Artifact archi:permitsDirectAssociation archi:DataObject .
 archi:Artifact archi:permitsDirectRealization archi:DataObject .
@@ -11590,7 +11592,7 @@ archi:BusinessActor archi:permitsDirectAssociation archi:BusinessFunction .
 archi:BusinessActor archi:permitsDirectAssignment archi:BusinessInteraction .
 archi:BusinessActor archi:permitsDirectAssociation archi:BusinessInteraction .
 archi:BusinessActor archi:permitsDirectAssociation archi:BusinessInterface .
-archi:BusinessActor archi:permitsDirectServing archi:BusinessInterface .
+archi:BusinessActor archi:permitsDirectComposition archi:BusinessInterface .
 archi:BusinessActor archi:permitsDirectAssociation archi:BusinessObject .
 archi:BusinessActor archi:permitsDirectAssignment archi:BusinessProcess .
 archi:BusinessActor archi:permitsDirectAssociation archi:BusinessProcess .
@@ -11859,6 +11861,7 @@ archi:BusinessFunction archi:permitsDirectComposition archi:BusinessInteraction 
 archi:BusinessFunction archi:permitsDirectFlow archi:BusinessInteraction .
 archi:BusinessFunction archi:permitsDirectTriggering archi:BusinessInteraction .
 archi:BusinessFunction archi:permitsDirectAssociation archi:BusinessInterface .
+archi:BusinessFunction archi:permitsDirectAccess archi:BusinessObject .
 archi:BusinessFunction archi:permitsDirectAssociation archi:BusinessObject .
 archi:BusinessFunction archi:permitsDirectAggregation archi:BusinessProcess .
 archi:BusinessFunction archi:permitsDirectAssociation archi:BusinessProcess .
@@ -11874,6 +11877,7 @@ archi:BusinessFunction archi:permitsDirectAssociation archi:CommunicationNetwork
 archi:BusinessFunction archi:permitsDirectAssociation archi:Constraint .
 archi:BusinessFunction archi:permitsDirectInfluence archi:Constraint .
 archi:BusinessFunction archi:permitsDirectRealization archi:Constraint .
+archi:BusinessFunction archi:permitsDirectAccess archi:Contract .
 archi:BusinessFunction archi:permitsDirectAssociation archi:Contract .
 archi:BusinessFunction archi:permitsDirectAssociation archi:CourseOfAction .
 archi:BusinessFunction archi:permitsDirectAssociation archi:DataObject .
@@ -11906,6 +11910,7 @@ archi:BusinessFunction archi:permitsDirectAssociation archi:Plateau .
 archi:BusinessFunction archi:permitsDirectAssociation archi:Principle .
 archi:BusinessFunction archi:permitsDirectAssociation archi:Product .
 archi:BusinessFunction archi:permitsDirectAssociation archi:Relationship .
+archi:BusinessFunction archi:permitsDirectAccess archi:Representation .
 archi:BusinessFunction archi:permitsDirectAssociation archi:Representation .
 archi:BusinessFunction archi:permitsDirectAssociation archi:Requirement .
 archi:BusinessFunction archi:permitsDirectInfluence archi:Requirement .
@@ -11951,6 +11956,7 @@ archi:BusinessInteraction archi:permitsDirectFlow archi:BusinessInteraction .
 archi:BusinessInteraction archi:permitsDirectSpecialization archi:BusinessInteraction .
 archi:BusinessInteraction archi:permitsDirectTriggering archi:BusinessInteraction .
 archi:BusinessInteraction archi:permitsDirectAssociation archi:BusinessInterface .
+archi:BusinessInteraction archi:permitsDirectAccess archi:BusinessObject .
 archi:BusinessInteraction archi:permitsDirectAssociation archi:BusinessObject .
 archi:BusinessInteraction archi:permitsDirectAggregation archi:BusinessProcess .
 archi:BusinessInteraction archi:permitsDirectAssociation archi:BusinessProcess .
@@ -11966,6 +11972,7 @@ archi:BusinessInteraction archi:permitsDirectAssociation archi:CommunicationNetw
 archi:BusinessInteraction archi:permitsDirectAssociation archi:Constraint .
 archi:BusinessInteraction archi:permitsDirectInfluence archi:Constraint .
 archi:BusinessInteraction archi:permitsDirectRealization archi:Constraint .
+archi:BusinessInteraction archi:permitsDirectAccess archi:Contract .
 archi:BusinessInteraction archi:permitsDirectAssociation archi:Contract .
 archi:BusinessInteraction archi:permitsDirectAssociation archi:CourseOfAction .
 archi:BusinessInteraction archi:permitsDirectAssociation archi:DataObject .
@@ -11998,6 +12005,7 @@ archi:BusinessInteraction archi:permitsDirectAssociation archi:Plateau .
 archi:BusinessInteraction archi:permitsDirectAssociation archi:Principle .
 archi:BusinessInteraction archi:permitsDirectAssociation archi:Product .
 archi:BusinessInteraction archi:permitsDirectAssociation archi:Relationship .
+archi:BusinessInteraction archi:permitsDirectAccess archi:Representation .
 archi:BusinessInteraction archi:permitsDirectAssociation archi:Representation .
 archi:BusinessInteraction archi:permitsDirectAssociation archi:Requirement .
 archi:BusinessInteraction archi:permitsDirectInfluence archi:Requirement .
@@ -15907,6 +15915,7 @@ archi:TechnologyInteraction archi:permitsDirectAssociation archi:ApplicationInte
 archi:TechnologyInteraction archi:permitsDirectRealization archi:ApplicationInteraction .
 archi:TechnologyInteraction archi:permitsDirectAssociation archi:ApplicationInterface .
 archi:TechnologyInteraction archi:permitsDirectAssociation archi:ApplicationProcess .
+archi:TechnologyInteraction archi:permitsDirectRealization archi:ApplicationProcess .
 archi:TechnologyInteraction archi:permitsDirectAssociation archi:ApplicationService .
 archi:TechnologyInteraction archi:permitsDirectAccess archi:Artifact .
 archi:TechnologyInteraction archi:permitsDirectAssociation archi:Artifact .

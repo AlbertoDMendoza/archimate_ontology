@@ -296,7 +296,7 @@
         <target concept="BusinessInteraction" relations="fORtv" />
         <target concept="BusinessInterface" relations="fOtv" />
         <target concept="BusinessObject" relations="aO" />
-        <target concept="BusinessProcess" relations="fOrtv" />
+        <target concept="BusinessProcess" relations="fORtv" />
         <target concept="BusinessRole" relations="fOtv" />
         <target concept="BusinessService" relations="fOrtv" />
         <target concept="Capability" relations="OR" />
@@ -558,7 +558,7 @@
         <target concept="Capability" relations="Or" />
         <target concept="CommunicationNetwork" relations="O" />
         <target concept="Constraint" relations="NOR" />
-        <target concept="Contract" relations="Or" />
+        <target concept="Contract" relations="OR" />
         <target concept="CourseOfAction" relations="Or" />
         <target concept="DataObject" relations="OR" />
         <target concept="Deliverable" relations="O" />
@@ -678,7 +678,7 @@
         <target concept="BusinessEvent" relations="fIOtv" />
         <target concept="BusinessFunction" relations="fIOtv" />
         <target concept="BusinessInteraction" relations="fIOtv" />
-        <target concept="BusinessInterface" relations="cfgiOtV" />
+        <target concept="BusinessInterface" relations="CfgiOtv" />
         <target concept="BusinessObject" relations="aO" />
         <target concept="BusinessProcess" relations="fIOtv" />
         <target concept="BusinessRole" relations="fIOtv" />
@@ -871,14 +871,14 @@
         <target concept="BusinessFunction" relations="CFGOSTv" />
         <target concept="BusinessInteraction" relations="CFGOTv" />
         <target concept="BusinessInterface" relations="fOtv" />
-        <target concept="BusinessObject" relations="aO" />
+        <target concept="BusinessObject" relations="AO" />
         <target concept="BusinessProcess" relations="CFGOTv" />
         <target concept="BusinessRole" relations="fOtv" />
         <target concept="BusinessService" relations="fORtv" />
         <target concept="Capability" relations="OR" />
         <target concept="CommunicationNetwork" relations="fOtv" />
         <target concept="Constraint" relations="NOR" />
-        <target concept="Contract" relations="aO" />
+        <target concept="Contract" relations="AO" />
         <target concept="CourseOfAction" relations="Or" />
         <target concept="DataObject" relations="aO" />
         <target concept="Deliverable" relations="O" />
@@ -901,7 +901,7 @@
         <target concept="Principle" relations="nOr" />
         <target concept="Product" relations="fOtv" />
         <target concept="Relationship" relations="O" />
-        <target concept="Representation" relations="aO" />
+        <target concept="Representation" relations="AO" />
         <target concept="Requirement" relations="NOR" />
         <target concept="Resource" relations="O" />
         <target concept="Stakeholder" relations="nO" />
@@ -935,14 +935,14 @@
         <target concept="BusinessFunction" relations="CFGOTv" />
         <target concept="BusinessInteraction" relations="CFGOSTv" />
         <target concept="BusinessInterface" relations="fOtv" />
-        <target concept="BusinessObject" relations="aO" />
+        <target concept="BusinessObject" relations="AO" />
         <target concept="BusinessProcess" relations="CFGOTv" />
         <target concept="BusinessRole" relations="fOtv" />
         <target concept="BusinessService" relations="fORtv" />
         <target concept="Capability" relations="OR" />
         <target concept="CommunicationNetwork" relations="fOtv" />
         <target concept="Constraint" relations="NOR" />
-        <target concept="Contract" relations="aO" />
+        <target concept="Contract" relations="AO" />
         <target concept="CourseOfAction" relations="Or" />
         <target concept="DataObject" relations="aO" />
         <target concept="Deliverable" relations="O" />
@@ -965,7 +965,7 @@
         <target concept="Principle" relations="nOr" />
         <target concept="Product" relations="fOtv" />
         <target concept="Relationship" relations="O" />
-        <target concept="Representation" relations="aO" />
+        <target concept="Representation" relations="AO" />
         <target concept="Requirement" relations="NOR" />
         <target concept="Resource" relations="O" />
         <target concept="Stakeholder" relations="nO" />
@@ -3485,7 +3485,7 @@
         <target concept="ApplicationFunction" relations="fORtv" />
         <target concept="ApplicationInteraction" relations="fORtv" />
         <target concept="ApplicationInterface" relations="fOtv" />
-        <target concept="ApplicationProcess" relations="fOrtv" />
+        <target concept="ApplicationProcess" relations="fORtv" />
         <target concept="ApplicationService" relations="fOrtv" />
         <target concept="Artifact" relations="AO" />
         <target concept="Assessment" relations="nO" />

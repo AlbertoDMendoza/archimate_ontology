@@ -538,7 +538,6 @@ archi:ApplicationInteraction archi:serving archi:BusinessInterface .
 archi:ApplicationInteraction archi:triggering archi:BusinessInterface .
 archi:ApplicationInteraction archi:access archi:BusinessObject .
 archi:ApplicationInteraction archi:flow archi:BusinessProcess .
-archi:ApplicationInteraction archi:realization archi:BusinessProcess .
 archi:ApplicationInteraction archi:serving archi:BusinessProcess .
 archi:ApplicationInteraction archi:triggering archi:BusinessProcess .
 archi:ApplicationInteraction archi:flow archi:BusinessRole .
@@ -956,7 +955,6 @@ archi:Artifact archi:realization archi:BusinessInterface .
 archi:Artifact archi:realization archi:BusinessProcess .
 archi:Artifact archi:realization archi:BusinessService .
 archi:Artifact archi:realization archi:Capability .
-archi:Artifact archi:realization archi:Contract .
 archi:Artifact archi:realization archi:CourseOfAction .
 archi:Artifact archi:influence archi:Driver .
 archi:Artifact archi:influence archi:Goal .
@@ -1019,8 +1017,8 @@ archi:BusinessActor archi:serving archi:BusinessInteraction .
 archi:BusinessActor archi:triggering archi:BusinessInteraction .
 archi:BusinessActor archi:aggregation archi:BusinessInterface .
 archi:BusinessActor archi:assignment archi:BusinessInterface .
-archi:BusinessActor archi:composition archi:BusinessInterface .
 archi:BusinessActor archi:flow archi:BusinessInterface .
+archi:BusinessActor archi:serving archi:BusinessInterface .
 archi:BusinessActor archi:triggering archi:BusinessInterface .
 archi:BusinessActor archi:access archi:BusinessObject .
 archi:BusinessActor archi:flow archi:BusinessProcess .
@@ -1376,7 +1374,6 @@ archi:BusinessFunction archi:serving archi:BusinessInteraction .
 archi:BusinessFunction archi:flow archi:BusinessInterface .
 archi:BusinessFunction archi:serving archi:BusinessInterface .
 archi:BusinessFunction archi:triggering archi:BusinessInterface .
-archi:BusinessFunction archi:access archi:BusinessObject .
 archi:BusinessFunction archi:serving archi:BusinessProcess .
 archi:BusinessFunction archi:flow archi:BusinessRole .
 archi:BusinessFunction archi:serving archi:BusinessRole .
@@ -1387,7 +1384,6 @@ archi:BusinessFunction archi:triggering archi:BusinessService .
 archi:BusinessFunction archi:flow archi:CommunicationNetwork .
 archi:BusinessFunction archi:serving archi:CommunicationNetwork .
 archi:BusinessFunction archi:triggering archi:CommunicationNetwork .
-archi:BusinessFunction archi:access archi:Contract .
 archi:BusinessFunction archi:realization archi:CourseOfAction .
 archi:BusinessFunction archi:access archi:DataObject .
 archi:BusinessFunction archi:flow archi:Device .
@@ -1423,7 +1419,6 @@ archi:BusinessFunction archi:realization archi:Principle .
 archi:BusinessFunction archi:flow archi:Product .
 archi:BusinessFunction archi:serving archi:Product .
 archi:BusinessFunction archi:triggering archi:Product .
-archi:BusinessFunction archi:access archi:Representation .
 archi:BusinessFunction archi:influence archi:Stakeholder .
 archi:BusinessFunction archi:flow archi:SystemSoftware .
 archi:BusinessFunction archi:serving archi:SystemSoftware .
@@ -1488,7 +1483,6 @@ archi:BusinessInteraction archi:serving archi:BusinessInteraction .
 archi:BusinessInteraction archi:flow archi:BusinessInterface .
 archi:BusinessInteraction archi:serving archi:BusinessInterface .
 archi:BusinessInteraction archi:triggering archi:BusinessInterface .
-archi:BusinessInteraction archi:access archi:BusinessObject .
 archi:BusinessInteraction archi:serving archi:BusinessProcess .
 archi:BusinessInteraction archi:flow archi:BusinessRole .
 archi:BusinessInteraction archi:serving archi:BusinessRole .
@@ -1499,7 +1493,6 @@ archi:BusinessInteraction archi:triggering archi:BusinessService .
 archi:BusinessInteraction archi:flow archi:CommunicationNetwork .
 archi:BusinessInteraction archi:serving archi:CommunicationNetwork .
 archi:BusinessInteraction archi:triggering archi:CommunicationNetwork .
-archi:BusinessInteraction archi:access archi:Contract .
 archi:BusinessInteraction archi:realization archi:CourseOfAction .
 archi:BusinessInteraction archi:access archi:DataObject .
 archi:BusinessInteraction archi:flow archi:Device .
@@ -1535,7 +1528,6 @@ archi:BusinessInteraction archi:realization archi:Principle .
 archi:BusinessInteraction archi:flow archi:Product .
 archi:BusinessInteraction archi:serving archi:Product .
 archi:BusinessInteraction archi:triggering archi:Product .
-archi:BusinessInteraction archi:access archi:Representation .
 archi:BusinessInteraction archi:influence archi:Stakeholder .
 archi:BusinessInteraction archi:flow archi:SystemSoftware .
 archi:BusinessInteraction archi:serving archi:SystemSoftware .
@@ -4266,7 +4258,6 @@ archi:TechnologyInteraction archi:flow archi:ApplicationInterface .
 archi:TechnologyInteraction archi:serving archi:ApplicationInterface .
 archi:TechnologyInteraction archi:triggering archi:ApplicationInterface .
 archi:TechnologyInteraction archi:flow archi:ApplicationProcess .
-archi:TechnologyInteraction archi:realization archi:ApplicationProcess .
 archi:TechnologyInteraction archi:serving archi:ApplicationProcess .
 archi:TechnologyInteraction archi:triggering archi:ApplicationProcess .
 archi:TechnologyInteraction archi:flow archi:ApplicationService .

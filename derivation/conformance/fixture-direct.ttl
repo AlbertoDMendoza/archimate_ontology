@@ -460,6 +460,7 @@ archi:ApplicationInteraction archi:realization archi:BusinessInteraction .
 archi:ApplicationInteraction archi:association archi:BusinessInterface .
 archi:ApplicationInteraction archi:association archi:BusinessObject .
 archi:ApplicationInteraction archi:association archi:BusinessProcess .
+archi:ApplicationInteraction archi:realization archi:BusinessProcess .
 archi:ApplicationInteraction archi:association archi:BusinessRole .
 archi:ApplicationInteraction archi:association archi:BusinessService .
 archi:ApplicationInteraction archi:association archi:Capability .
@@ -835,6 +836,7 @@ archi:Artifact archi:association archi:Constraint .
 archi:Artifact archi:influence archi:Constraint .
 archi:Artifact archi:realization archi:Constraint .
 archi:Artifact archi:association archi:Contract .
+archi:Artifact archi:realization archi:Contract .
 archi:Artifact archi:association archi:CourseOfAction .
 archi:Artifact archi:association archi:DataObject .
 archi:Artifact archi:realization archi:DataObject .
@@ -981,7 +983,7 @@ archi:BusinessActor archi:association archi:BusinessFunction .
 archi:BusinessActor archi:assignment archi:BusinessInteraction .
 archi:BusinessActor archi:association archi:BusinessInteraction .
 archi:BusinessActor archi:association archi:BusinessInterface .
-archi:BusinessActor archi:serving archi:BusinessInterface .
+archi:BusinessActor archi:composition archi:BusinessInterface .
 archi:BusinessActor archi:association archi:BusinessObject .
 archi:BusinessActor archi:assignment archi:BusinessProcess .
 archi:BusinessActor archi:association archi:BusinessProcess .
@@ -1250,6 +1252,7 @@ archi:BusinessFunction archi:composition archi:BusinessInteraction .
 archi:BusinessFunction archi:flow archi:BusinessInteraction .
 archi:BusinessFunction archi:triggering archi:BusinessInteraction .
 archi:BusinessFunction archi:association archi:BusinessInterface .
+archi:BusinessFunction archi:access archi:BusinessObject .
 archi:BusinessFunction archi:association archi:BusinessObject .
 archi:BusinessFunction archi:aggregation archi:BusinessProcess .
 archi:BusinessFunction archi:association archi:BusinessProcess .
@@ -1265,6 +1268,7 @@ archi:BusinessFunction archi:association archi:CommunicationNetwork .
 archi:BusinessFunction archi:association archi:Constraint .
 archi:BusinessFunction archi:influence archi:Constraint .
 archi:BusinessFunction archi:realization archi:Constraint .
+archi:BusinessFunction archi:access archi:Contract .
 archi:BusinessFunction archi:association archi:Contract .
 archi:BusinessFunction archi:association archi:CourseOfAction .
 archi:BusinessFunction archi:association archi:DataObject .
@@ -1297,6 +1301,7 @@ archi:BusinessFunction archi:association archi:Plateau .
 archi:BusinessFunction archi:association archi:Principle .
 archi:BusinessFunction archi:association archi:Product .
 archi:BusinessFunction archi:association archi:Relationship .
+archi:BusinessFunction archi:access archi:Representation .
 archi:BusinessFunction archi:association archi:Representation .
 archi:BusinessFunction archi:association archi:Requirement .
 archi:BusinessFunction archi:influence archi:Requirement .
@@ -1342,6 +1347,7 @@ archi:BusinessInteraction archi:flow archi:BusinessInteraction .
 archi:BusinessInteraction archi:specialization archi:BusinessInteraction .
 archi:BusinessInteraction archi:triggering archi:BusinessInteraction .
 archi:BusinessInteraction archi:association archi:BusinessInterface .
+archi:BusinessInteraction archi:access archi:BusinessObject .
 archi:BusinessInteraction archi:association archi:BusinessObject .
 archi:BusinessInteraction archi:aggregation archi:BusinessProcess .
 archi:BusinessInteraction archi:association archi:BusinessProcess .
@@ -1357,6 +1363,7 @@ archi:BusinessInteraction archi:association archi:CommunicationNetwork .
 archi:BusinessInteraction archi:association archi:Constraint .
 archi:BusinessInteraction archi:influence archi:Constraint .
 archi:BusinessInteraction archi:realization archi:Constraint .
+archi:BusinessInteraction archi:access archi:Contract .
 archi:BusinessInteraction archi:association archi:Contract .
 archi:BusinessInteraction archi:association archi:CourseOfAction .
 archi:BusinessInteraction archi:association archi:DataObject .
@@ -1389,6 +1396,7 @@ archi:BusinessInteraction archi:association archi:Plateau .
 archi:BusinessInteraction archi:association archi:Principle .
 archi:BusinessInteraction archi:association archi:Product .
 archi:BusinessInteraction archi:association archi:Relationship .
+archi:BusinessInteraction archi:access archi:Representation .
 archi:BusinessInteraction archi:association archi:Representation .
 archi:BusinessInteraction archi:association archi:Requirement .
 archi:BusinessInteraction archi:influence archi:Requirement .
@@ -5298,6 +5306,7 @@ archi:TechnologyInteraction archi:association archi:ApplicationInteraction .
 archi:TechnologyInteraction archi:realization archi:ApplicationInteraction .
 archi:TechnologyInteraction archi:association archi:ApplicationInterface .
 archi:TechnologyInteraction archi:association archi:ApplicationProcess .
+archi:TechnologyInteraction archi:realization archi:ApplicationProcess .
 archi:TechnologyInteraction archi:association archi:ApplicationService .
 archi:TechnologyInteraction archi:access archi:Artifact .
 archi:TechnologyInteraction archi:association archi:Artifact .
