@@ -83,6 +83,7 @@ avrel:BusinessActorRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Artifact ] [ sh:class archimate:Contract ] [ sh:class archimate:BusinessObject ]
             [ sh:class archimate:DataObject ] [ sh:class archimate:Grouping ] [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "BusinessActor: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -95,6 +96,7 @@ avrel:BusinessActorRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:CourseOfAction ] [ sh:class archimate:Goal ] [ sh:class archimate:Grouping ]
             [ sh:class archimate:Outcome ] [ sh:class archimate:Principle ] [ sh:class archimate:Requirement ]
             [ sh:class archimate:Resource ] [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "BusinessActor: realization target is not valid per ArchiMate 3.2."
     ] ;
@@ -129,6 +131,7 @@ avrel:BusinessRoleRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Artifact ] [ sh:class archimate:Contract ] [ sh:class archimate:BusinessObject ]
             [ sh:class archimate:DataObject ] [ sh:class archimate:Grouping ] [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "BusinessRole: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -141,6 +144,7 @@ avrel:BusinessRoleRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:CourseOfAction ] [ sh:class archimate:Goal ] [ sh:class archimate:Grouping ]
             [ sh:class archimate:Outcome ] [ sh:class archimate:Principle ] [ sh:class archimate:Requirement ]
             [ sh:class archimate:Resource ] [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "BusinessRole: realization target is not valid per ArchiMate 3.2."
     ] ;
@@ -188,6 +192,7 @@ avrel:BusinessCollaborationRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Artifact ] [ sh:class archimate:Contract ] [ sh:class archimate:BusinessObject ]
             [ sh:class archimate:DataObject ] [ sh:class archimate:Grouping ] [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "BusinessCollaboration: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -200,6 +205,7 @@ avrel:BusinessCollaborationRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:CourseOfAction ] [ sh:class archimate:Goal ] [ sh:class archimate:Grouping ]
             [ sh:class archimate:Outcome ] [ sh:class archimate:Principle ] [ sh:class archimate:Requirement ]
             [ sh:class archimate:Resource ] [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "BusinessCollaboration: realization target is not valid per ArchiMate 3.2."
     ] ;
@@ -234,6 +240,7 @@ avrel:BusinessInterfaceRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Artifact ] [ sh:class archimate:Contract ] [ sh:class archimate:BusinessObject ]
             [ sh:class archimate:DataObject ] [ sh:class archimate:Grouping ] [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "BusinessInterface: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -247,6 +254,7 @@ avrel:BusinessInterfaceRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Goal ] [ sh:class archimate:Grouping ] [ sh:class archimate:Outcome ]
             [ sh:class archimate:Principle ] [ sh:class archimate:Requirement ] [ sh:class archimate:Resource ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "BusinessInterface: realization target is not valid per ArchiMate 3.2."
     ] ;
@@ -291,6 +299,7 @@ avrel:BusinessProcessRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Artifact ] [ sh:class archimate:Contract ] [ sh:class archimate:BusinessObject ]
             [ sh:class archimate:DataObject ] [ sh:class archimate:Grouping ] [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "BusinessProcess: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -343,6 +352,7 @@ avrel:BusinessFunctionRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Artifact ] [ sh:class archimate:Contract ] [ sh:class archimate:BusinessObject ]
             [ sh:class archimate:DataObject ] [ sh:class archimate:Grouping ] [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "BusinessFunction: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -389,6 +399,7 @@ avrel:BusinessServiceRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Artifact ] [ sh:class archimate:Contract ] [ sh:class archimate:BusinessObject ]
             [ sh:class archimate:DataObject ] [ sh:class archimate:Grouping ] [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "BusinessService: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -400,6 +411,7 @@ avrel:BusinessServiceRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Capability ] [ sh:class archimate:Constraint ] [ sh:class archimate:CourseOfAction ]
             [ sh:class archimate:Goal ] [ sh:class archimate:Grouping ] [ sh:class archimate:Outcome ]
             [ sh:class archimate:Principle ] [ sh:class archimate:Requirement ] [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "BusinessService: realization target is not valid per ArchiMate 3.2."
     ] ;
@@ -440,6 +452,7 @@ avrel:BusinessInteractionRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Artifact ] [ sh:class archimate:Contract ] [ sh:class archimate:BusinessObject ]
             [ sh:class archimate:DataObject ] [ sh:class archimate:Grouping ] [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "BusinessInteraction: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -452,6 +465,7 @@ avrel:BusinessInteractionRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:CourseOfAction ] [ sh:class archimate:Goal ] [ sh:class archimate:Grouping ]
             [ sh:class archimate:Outcome ] [ sh:class archimate:Principle ] [ sh:class archimate:Requirement ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "BusinessInteraction: realization target is not valid per ArchiMate 3.2."
     ] ;
@@ -486,6 +500,7 @@ avrel:BusinessEventRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Artifact ] [ sh:class archimate:Contract ] [ sh:class archimate:BusinessObject ]
             [ sh:class archimate:DataObject ] [ sh:class archimate:Grouping ] [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "BusinessEvent: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -497,6 +512,7 @@ avrel:BusinessEventRelationships rdf:type sh:NodeShape ;
         sh:or (
             [ sh:class archimate:Constraint ] [ sh:class archimate:Goal ] [ sh:class archimate:Grouping ]
             [ sh:class archimate:Outcome ] [ sh:class archimate:Principle ] [ sh:class archimate:Requirement ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "BusinessEvent: realization target is not valid per ArchiMate 3.2."
     ] ;
@@ -536,6 +552,7 @@ avrel:BusinessObjectRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Goal ] [ sh:class archimate:Grouping ] [ sh:class archimate:Outcome ]
             [ sh:class archimate:Principle ] [ sh:class archimate:Requirement ] [ sh:class archimate:Resource ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "BusinessObject: realization target is not valid per ArchiMate 3.2."
     ] ;
@@ -571,6 +588,7 @@ avrel:ContractRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Goal ] [ sh:class archimate:Grouping ] [ sh:class archimate:Outcome ]
             [ sh:class archimate:Principle ] [ sh:class archimate:Requirement ] [ sh:class archimate:Resource ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "Contract: realization target is not valid per ArchiMate 3.2."
     ] ;
@@ -606,6 +624,7 @@ avrel:RepresentationRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Constraint ] [ sh:class archimate:CourseOfAction ] [ sh:class archimate:Goal ]
             [ sh:class archimate:Grouping ] [ sh:class archimate:Outcome ] [ sh:class archimate:Principle ]
             [ sh:class archimate:Requirement ] [ sh:class archimate:Resource ] [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "Representation: realization target is not valid per ArchiMate 3.2."
     ] ;
@@ -658,6 +677,7 @@ avrel:ProductRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Artifact ] [ sh:class archimate:Contract ] [ sh:class archimate:BusinessObject ]
             [ sh:class archimate:DataObject ] [ sh:class archimate:Grouping ] [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "Product: access target is not valid per ArchiMate 3.2."
     ] ;
@@ -688,6 +708,7 @@ avrel:ProductRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:TechnologyInteraction ] [ sh:class archimate:TechnologyInterface ]
             [ sh:class archimate:TechnologyProcess ] [ sh:class archimate:TechnologyService ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "Product: realization target is not valid per ArchiMate 3.2."
     ] ;
@@ -729,6 +750,7 @@ avrel:ApplicationCollaborationRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Artifact ] [ sh:class archimate:Contract ] [ sh:class archimate:BusinessObject ]
             [ sh:class archimate:DataObject ] [ sh:class archimate:Grouping ] [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "ApplicationCollaboration: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -753,6 +775,7 @@ avrel:ApplicationCollaborationRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:CourseOfAction ] [ sh:class archimate:Goal ] [ sh:class archimate:Grouping ]
             [ sh:class archimate:Outcome ] [ sh:class archimate:Principle ] [ sh:class archimate:Requirement ]
             [ sh:class archimate:Resource ] [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "ApplicationCollaboration: realization target is not valid per ArchiMate 3.2."
     ] ;
@@ -787,6 +810,7 @@ avrel:ApplicationComponentRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Artifact ] [ sh:class archimate:Contract ] [ sh:class archimate:BusinessObject ]
             [ sh:class archimate:DataObject ] [ sh:class archimate:Grouping ] [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "ApplicationComponent: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -811,6 +835,7 @@ avrel:ApplicationComponentRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:CourseOfAction ] [ sh:class archimate:Goal ] [ sh:class archimate:Grouping ]
             [ sh:class archimate:Outcome ] [ sh:class archimate:Principle ] [ sh:class archimate:Requirement ]
             [ sh:class archimate:Resource ] [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "ApplicationComponent: realization target is not valid per ArchiMate 3.2."
     ] ;
@@ -845,6 +870,7 @@ avrel:ApplicationInterfaceRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Artifact ] [ sh:class archimate:Contract ] [ sh:class archimate:BusinessObject ]
             [ sh:class archimate:DataObject ] [ sh:class archimate:Grouping ] [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "ApplicationInterface: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -860,6 +886,7 @@ avrel:ApplicationInterfaceRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Goal ] [ sh:class archimate:Grouping ] [ sh:class archimate:Outcome ]
             [ sh:class archimate:Principle ] [ sh:class archimate:Requirement ] [ sh:class archimate:Resource ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "ApplicationInterface: realization target is not valid per ArchiMate 3.2."
     ] ;
@@ -904,6 +931,7 @@ avrel:ApplicationFunctionRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Artifact ] [ sh:class archimate:Contract ] [ sh:class archimate:BusinessObject ]
             [ sh:class archimate:DataObject ] [ sh:class archimate:Grouping ] [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "ApplicationFunction: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -920,6 +948,7 @@ avrel:ApplicationFunctionRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Constraint ] [ sh:class archimate:CourseOfAction ] [ sh:class archimate:Goal ]
             [ sh:class archimate:Grouping ] [ sh:class archimate:Outcome ] [ sh:class archimate:Principle ]
             [ sh:class archimate:Requirement ] [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "ApplicationFunction: realization target is not valid per ArchiMate 3.2."
     ] ;
@@ -960,6 +989,7 @@ avrel:ApplicationProcessRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Artifact ] [ sh:class archimate:Contract ] [ sh:class archimate:BusinessObject ]
             [ sh:class archimate:DataObject ] [ sh:class archimate:Grouping ] [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "ApplicationProcess: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -976,6 +1006,7 @@ avrel:ApplicationProcessRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Constraint ] [ sh:class archimate:CourseOfAction ] [ sh:class archimate:Goal ]
             [ sh:class archimate:Grouping ] [ sh:class archimate:Outcome ] [ sh:class archimate:Principle ]
             [ sh:class archimate:Requirement ] [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "ApplicationProcess: realization target is not valid per ArchiMate 3.2."
     ] ;
@@ -1016,6 +1047,7 @@ avrel:ApplicationInteractionRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Artifact ] [ sh:class archimate:Contract ] [ sh:class archimate:BusinessObject ]
             [ sh:class archimate:DataObject ] [ sh:class archimate:Grouping ] [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "ApplicationInteraction: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -1032,6 +1064,7 @@ avrel:ApplicationInteractionRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Constraint ] [ sh:class archimate:CourseOfAction ] [ sh:class archimate:Goal ]
             [ sh:class archimate:Grouping ] [ sh:class archimate:Outcome ] [ sh:class archimate:Principle ]
             [ sh:class archimate:Requirement ] [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "ApplicationInteraction: realization target is not valid per ArchiMate 3.2."
     ] ;
@@ -1066,6 +1099,7 @@ avrel:ApplicationServiceRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Artifact ] [ sh:class archimate:Contract ] [ sh:class archimate:BusinessObject ]
             [ sh:class archimate:DataObject ] [ sh:class archimate:Grouping ] [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "ApplicationService: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -1079,6 +1113,7 @@ avrel:ApplicationServiceRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Constraint ] [ sh:class archimate:CourseOfAction ] [ sh:class archimate:Goal ]
             [ sh:class archimate:Grouping ] [ sh:class archimate:Outcome ] [ sh:class archimate:Principle ]
             [ sh:class archimate:Requirement ] [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "ApplicationService: realization target is not valid per ArchiMate 3.2."
     ] ;
@@ -1113,6 +1148,7 @@ avrel:ApplicationEventRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Artifact ] [ sh:class archimate:Contract ] [ sh:class archimate:BusinessObject ]
             [ sh:class archimate:DataObject ] [ sh:class archimate:Grouping ] [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "ApplicationEvent: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -1125,6 +1161,7 @@ avrel:ApplicationEventRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:BusinessEvent ] [ sh:class archimate:Constraint ] [ sh:class archimate:Goal ]
             [ sh:class archimate:Grouping ] [ sh:class archimate:Outcome ] [ sh:class archimate:Principle ]
             [ sh:class archimate:Requirement ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "ApplicationEvent: realization target is not valid per ArchiMate 3.2."
     ] ;
@@ -1166,6 +1203,7 @@ avrel:DataObjectRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Goal ] [ sh:class archimate:Grouping ] [ sh:class archimate:Outcome ]
             [ sh:class archimate:Principle ] [ sh:class archimate:Requirement ] [ sh:class archimate:Resource ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "DataObject: realization target is not valid per ArchiMate 3.2."
     ] ;
@@ -1224,6 +1262,7 @@ avrel:NodeRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Grouping ]
             [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "Node: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -1265,6 +1304,7 @@ avrel:NodeRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:TechnologyProcess ]
             [ sh:class archimate:TechnologyService ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "Node: realization target not permitted per ArchiMate 3.2 Appendix B."
     ] ;
@@ -1313,6 +1353,7 @@ avrel:DeviceRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Grouping ]
             [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "Device: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -1399,6 +1440,7 @@ avrel:SystemSoftwareRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Grouping ]
             [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "SystemSoftware: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -1438,6 +1480,7 @@ avrel:SystemSoftwareRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:TechnologyProcess ]
             [ sh:class archimate:TechnologyService ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "SystemSoftware: realization target not permitted per ArchiMate 3.2 Appendix B."
     ] ;
@@ -1489,6 +1532,7 @@ avrel:TechnologyCollaborationRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Grouping ]
             [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "TechnologyCollaboration: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -1530,6 +1574,7 @@ avrel:TechnologyCollaborationRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:TechnologyProcess ]
             [ sh:class archimate:TechnologyService ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "TechnologyCollaboration: realization target not permitted per ArchiMate 3.2 Appendix B."
     ] ;
@@ -1574,6 +1619,7 @@ avrel:TechnologyInterfaceRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Grouping ]
             [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "TechnologyInterface: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -1596,6 +1642,7 @@ avrel:TechnologyInterfaceRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Requirement ]
             [ sh:class archimate:Resource ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "TechnologyInterface: realization target not permitted per ArchiMate 3.2 Appendix B."
     ] ;
@@ -1647,6 +1694,7 @@ avrel:PathRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Grouping ]
             [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "Path: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -1688,6 +1736,7 @@ avrel:PathRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:TechnologyProcess ]
             [ sh:class archimate:TechnologyService ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "Path: realization target not permitted per ArchiMate 3.2 Appendix B."
     ] ;
@@ -1735,6 +1784,7 @@ avrel:CommunicationNetworkRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Grouping ]
             [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "CommunicationNetwork: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -1784,6 +1834,7 @@ avrel:CommunicationNetworkRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:TechnologyProcess ]
             [ sh:class archimate:TechnologyService ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "CommunicationNetwork: realization target not permitted per ArchiMate 3.2 Appendix B."
     ] ;
@@ -1836,6 +1887,7 @@ avrel:TechnologyFunctionRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Grouping ]
             [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "TechnologyFunction: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -1862,6 +1914,7 @@ avrel:TechnologyFunctionRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Requirement ]
             [ sh:class archimate:TechnologyService ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "TechnologyFunction: realization target not permitted per ArchiMate 3.2 Appendix B."
     ] ;
@@ -1910,6 +1963,7 @@ avrel:TechnologyProcessRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Grouping ]
             [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "TechnologyProcess: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -1936,6 +1990,7 @@ avrel:TechnologyProcessRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Requirement ]
             [ sh:class archimate:TechnologyService ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "TechnologyProcess: realization target not permitted per ArchiMate 3.2 Appendix B."
     ] ;
@@ -1984,6 +2039,7 @@ avrel:TechnologyInteractionRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Grouping ]
             [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "TechnologyInteraction: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -2010,6 +2066,7 @@ avrel:TechnologyInteractionRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Requirement ]
             [ sh:class archimate:TechnologyService ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "TechnologyInteraction: realization target not permitted per ArchiMate 3.2 Appendix B."
     ] ;
@@ -2054,6 +2111,7 @@ avrel:TechnologyServiceRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Grouping ]
             [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "TechnologyService: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -2073,6 +2131,7 @@ avrel:TechnologyServiceRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Principle ]
             [ sh:class archimate:Requirement ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "TechnologyService: realization target not permitted per ArchiMate 3.2 Appendix B."
     ] ;
@@ -2117,6 +2176,7 @@ avrel:TechnologyEventRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Grouping ]
             [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "TechnologyEvent: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -2133,6 +2193,7 @@ avrel:TechnologyEventRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Outcome ]
             [ sh:class archimate:Principle ]
             [ sh:class archimate:Requirement ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "TechnologyEvent: realization target not permitted per ArchiMate 3.2 Appendix B."
     ] ;
@@ -2209,6 +2270,7 @@ avrel:ArtifactRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:TechnologyProcess ]
             [ sh:class archimate:TechnologyService ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "Artifact: realization target not permitted per ArchiMate 3.2 Appendix B."
     ] ;
@@ -2239,7 +2301,7 @@ avrel:WorkPackageRelationships rdf:type sh:NodeShape ;
     # access (a): Deliverable, Grouping
     sh:property [
         sh:path archimate:access ;
-        sh:or ( [ sh:class archimate:Deliverable ] [ sh:class archimate:Grouping ] ) ;
+        sh:or ( [ sh:class archimate:Deliverable ] [ sh:class archimate:Grouping ] [ sh:class archimate:Junction ] ) ;
         sh:message "WorkPackage: access is only valid to Deliverable, Grouping."
     ] ;
 
@@ -2332,7 +2394,7 @@ avrel:ImplementationEventRelationships rdf:type sh:NodeShape ;
     # access (a): Deliverable, Grouping
     sh:property [
         sh:path archimate:access ;
-        sh:or ( [ sh:class archimate:Deliverable ] [ sh:class archimate:Grouping ] ) ;
+        sh:or ( [ sh:class archimate:Deliverable ] [ sh:class archimate:Grouping ] [ sh:class archimate:Junction ] ) ;
         sh:message "ImplementationEvent: access is only valid to Deliverable, Grouping."
     ] ;
 
@@ -2416,6 +2478,7 @@ avrel:DeliverableRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:TechnologyProcess ]
             [ sh:class archimate:TechnologyService ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "Deliverable: realization target not permitted per ArchiMate 3.2 Appendix B."
     ] ;
@@ -2575,7 +2638,7 @@ avrel:PlateauRelationships rdf:type sh:NodeShape ;
     # access (a): Deliverable, Grouping
     sh:property [
         sh:path archimate:access ;
-        sh:or ( [ sh:class archimate:Deliverable ] [ sh:class archimate:Grouping ] ) ;
+        sh:or ( [ sh:class archimate:Deliverable ] [ sh:class archimate:Grouping ] [ sh:class archimate:Junction ] ) ;
         sh:message "Plateau: access is only valid to Deliverable, Grouping."
     ] ;
 
@@ -2634,6 +2697,7 @@ avrel:PlateauRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:TechnologyProcess ]
             [ sh:class archimate:TechnologyService ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "Plateau: realization target not permitted per ArchiMate 3.2 Appendix B."
     ] ;
@@ -2672,6 +2736,7 @@ avrel:ResourceRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Outcome ]
             [ sh:class archimate:Principle ]
             [ sh:class archimate:Requirement ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "Resource: realization is only valid to Constraint, CourseOfAction, Goal, Grouping, Outcome, Principle, Requirement."
     ] ;
@@ -2749,6 +2814,7 @@ avrel:ValueStreamRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Outcome ]
             [ sh:class archimate:Principle ]
             [ sh:class archimate:Requirement ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "ValueStream: realization is only valid to Constraint, CourseOfAction, Goal, Grouping, Outcome, Principle, Requirement."
     ] ;
@@ -2786,6 +2852,7 @@ avrel:CourseOfActionRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Outcome ]
             [ sh:class archimate:Principle ]
             [ sh:class archimate:Requirement ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "CourseOfAction: realization is only valid to Constraint, Goal, Grouping, Outcome, Principle, Requirement."
     ] ;
@@ -2840,6 +2907,7 @@ avrel:EquipmentRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Grouping ]
             [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "Equipment: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -2881,6 +2949,7 @@ avrel:EquipmentRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:TechnologyProcess ]
             [ sh:class archimate:TechnologyService ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "Equipment: realization target not permitted per ArchiMate 3.2 Appendix B."
     ] ;
@@ -2935,6 +3004,7 @@ avrel:FacilityRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Grouping ]
             [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "Facility: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -2976,6 +3046,7 @@ avrel:FacilityRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:TechnologyProcess ]
             [ sh:class archimate:TechnologyService ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "Facility: realization target not permitted per ArchiMate 3.2 Appendix B."
     ] ;
@@ -3026,6 +3097,7 @@ avrel:DistributionNetworkRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Grouping ]
             [ sh:class archimate:Material ]
             [ sh:class archimate:Representation ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "DistributionNetwork: access is only valid to Artifact, Contract, BusinessObject, DataObject, Grouping, Material, Representation."
     ] ;
@@ -3075,6 +3147,7 @@ avrel:DistributionNetworkRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:TechnologyProcess ]
             [ sh:class archimate:TechnologyService ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "DistributionNetwork: realization target not permitted per ArchiMate 3.2 Appendix B."
     ] ;
@@ -3154,6 +3227,7 @@ avrel:MaterialRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:TechnologyProcess ]
             [ sh:class archimate:TechnologyService ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "Material: realization target not permitted per ArchiMate 3.2 Appendix B."
     ] ;
@@ -3276,7 +3350,7 @@ avrel:OutcomeRelationships rdf:type sh:NodeShape ;
     # realization (r): Goal, Grouping
     sh:property [
         sh:path archimate:realization ;
-        sh:or ( [ sh:class archimate:Goal ] [ sh:class archimate:Grouping ] ) ;
+        sh:or ( [ sh:class archimate:Goal ] [ sh:class archimate:Grouping ] [ sh:class archimate:Junction ] ) ;
         sh:message "Outcome: realization is only valid to Goal, Grouping."
     ] ;
 
@@ -3310,6 +3384,7 @@ avrel:PrincipleRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Goal ]
             [ sh:class archimate:Grouping ]
             [ sh:class archimate:Outcome ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "Principle: realization is only valid to Goal, Grouping, Outcome."
     ] ;
@@ -3353,6 +3428,7 @@ avrel:RequirementRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Grouping ]
             [ sh:class archimate:Outcome ]
             [ sh:class archimate:Principle ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "Requirement: realization is only valid to Goal, Grouping, Outcome, Principle."
     ] ;
@@ -3396,6 +3472,7 @@ avrel:ConstraintRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:Grouping ]
             [ sh:class archimate:Outcome ]
             [ sh:class archimate:Principle ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "Constraint: realization is only valid to Goal, Grouping, Outcome, Principle."
     ] ;
@@ -3447,3 +3524,60 @@ avrel:ValueRelationships rdf:type sh:NodeShape ;
     ] ;
 
     .
+
+###############################################################################
+### Paths through junctions (Section 5.5.1)
+###############################################################################
+#
+# "A path with junctions that connect relationships of a specific type is only allowed between two
+# concepts if a direct relationship of that type between these concepts is also permitted. Simply put,
+# you cannot use junctions to create relationships between concepts that would otherwise not be
+# allowed." The property shapes above accept a Junction as a target of access and realization; whether
+# the PATH through it is allowed is judged here, end to end, for the eight relationship types a junction
+# connects. Allowed means anywhere in the permitted matrix (archimate:permits<Relation>, reached through
+# archimate:permittedBy), direct or derived, the same test the property shapes apply to a relationship
+# drawn without a junction.
+#
+# The focus node is the junction a path enters first, so the rule costs nothing where there are none.
+# Paths through one junction or two contiguous junctions are checked; a longer chain is not followed.
+#
+# Reads the permitted matrix from the derivation axioms, which must be in the DEFAULT graph; stands
+# aside where they are not loaded, and for end concepts the matrix does not cover.
+
+avrel:JunctionPathPermitted rdf:type sh:NodeShape ;
+    sh:targetClass archimate:Junction ;
+    rdfs:label "Junction Path Permitted" ;
+    rdfs:comment "A relationship path through one or two junctions must be one Appendix B allows between its two end concepts." ;
+    sh:sparql [
+        sh:prefixes <https://purl.org/archimate/validation/relationships> ;
+        sh:message "A path through a junction is only allowed if a relationship of that type between its end concepts is permitted (Section 5.5.1)" ;
+        sh:select """
+            SELECT DISTINCT $this ?path ?value WHERE {
+                ?source ?path $this .
+                ?path archimate:permittedBy ?permits .
+                FILTER(?path NOT IN (archimate:composition, archimate:aggregation, archimate:specialization))
+                FILTER NOT EXISTS { ?source rdf:type/rdfs:subClassOf* archimate:Junction }
+                {
+                    $this ?path ?value .
+                } UNION {
+                    $this ?path ?j2 .
+                    ?j2 rdf:type/rdfs:subClassOf* archimate:Junction .
+                    ?j2 ?path ?value .
+                }
+                FILTER NOT EXISTS { ?value rdf:type/rdfs:subClassOf* archimate:Junction }
+
+                # Judge only end concepts the matrix covers
+                FILTER EXISTS { ?source rdf:type/rdfs:subClassOf* ?anySource .
+                                ?anySource archimate:permitsAssociation ?anyTarget }
+                FILTER EXISTS { ?value rdf:type/rdfs:subClassOf* ?anyTarget2 .
+                                ?anySource2 archimate:permitsAssociation ?anyTarget2 }
+
+                # No pair of their types is permitted
+                FILTER NOT EXISTS {
+                    ?source rdf:type/rdfs:subClassOf* ?st .
+                    ?value rdf:type/rdfs:subClassOf* ?tt .
+                    ?st ?permits ?tt .
+                }
+            }
+        """
+    ] .
