@@ -180,6 +180,33 @@ avcore:ConceptKindsDisjoint rdf:type sh:NodeShape ;
     ] ;
     sh:message "A concept cannot be both an element and a relationship or relationship connector" .
 
+# Property definitions (Exchange Format propertyDefinition)
+avcore:PropertyDefinitionShape rdf:type sh:NodeShape ;
+    sh:targetClass archimate:PropertyDefinition ;
+    rdfs:label "Property Definition Requirements" ;
+    rdfs:comment "A property definition has one identifier, at least one name (at most one per language) and one of the six Exchange Format data types." ;
+    sh:property [
+        sh:path archimate:propertyDefinitionIdentifier ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A property definition must have exactly one identifier"
+    ] ;
+    sh:property [
+        sh:path archimate:propertyDefinitionName ;
+        sh:minCount 1 ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+        sh:uniqueLang true ;
+        sh:message "A property definition must have at least one name (plain xsd:string, or one rdf:langString per xml:lang)"
+    ] ;
+    sh:property [
+        sh:path archimate:propertyDataType ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "string" "boolean" "currency" "date" "time" "number" ) ;
+        sh:message "A property definition's data type must be one of: string, boolean, currency, date, time, number"
+    ] .
+
 ### 2. Specialization Relationship Validation
 # Specialization is purely a relationship (spec Section 5.4), not a concept property.
 # It connects two elements/concepts of the same type (e.g., specialized process → generic process).

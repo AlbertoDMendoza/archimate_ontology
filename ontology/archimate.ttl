@@ -301,9 +301,46 @@ archimate:propertyKey rdf:type owl:DatatypeProperty ;
 archimate:propertyValue rdf:type owl:DatatypeProperty ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
     rdfs:label "Property Value" ;
-    rdfs:comment "The string value of a user-defined concept property." ;
+    rdfs:comment "A value of a user-defined concept property, in its lexical form. Not functional: the Exchange Format repeats a property's value, one per xml:lang, so a Property may hold several, each a plain string or an rdf:langString." ;
     rdfs:domain archimate:Property ;
-    rdfs:range xsd:string .
+    rdfs:range rdfs:Literal .
+
+archimate:PropertyDefinition rdf:type owl:Class ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Property Definition" ;
+    rdfs:comment "The declaration of a user-defined property: its identifier, its name and the data type of its values. Corresponds to the propertyDefinition of the ArchiMate Model Exchange File Format. One definition serves every Property that follows it, and may exist without any. It is not an ArchiMate concept, so it has its own identifier and name properties rather than archimate:identifier and archimate:name, whose domain is Concept." ;
+    rdfs:subClassOf archimate:Attribute .
+
+archimate:hasPropertyDefinition rdf:type owl:ObjectProperty ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "has Property Definition" ;
+    rdfs:comment "The definition a user-defined concept property follows. Optional: a Property without one is an untyped string named by its propertyKey." ;
+    rdfs:domain archimate:Property ;
+    rdfs:range archimate:PropertyDefinition ;
+    rdf:type owl:FunctionalProperty .
+
+archimate:propertyDefinitionIdentifier rdf:type owl:DatatypeProperty ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Property Definition Identifier" ;
+    rdfs:comment "The identifier of a property definition, unique within its model." ;
+    rdfs:domain archimate:PropertyDefinition ;
+    rdfs:range xsd:string ;
+    rdf:type owl:FunctionalProperty .
+
+archimate:propertyDefinitionName rdf:type owl:DatatypeProperty ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Property Definition Name" ;
+    rdfs:comment "The name of a property definition. Supports multiple languages: one rdf:langString value per distinct xml:lang." ;
+    rdfs:domain archimate:PropertyDefinition ;
+    rdfs:range rdfs:Literal .
+
+archimate:propertyDataType rdf:type owl:DatatypeProperty ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Property Data Type" ;
+    rdfs:comment "The data type of a property definition's values, one of the six of the ArchiMate Model Exchange File Format: string, boolean, currency, date, time, number. It describes the values; propertyValue keeps them in their lexical form." ;
+    rdfs:domain archimate:PropertyDefinition ;
+    rdfs:range xsd:string ;
+    rdf:type owl:FunctionalProperty .
 
 archimate:hasProperty rdf:type owl:ObjectProperty ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
