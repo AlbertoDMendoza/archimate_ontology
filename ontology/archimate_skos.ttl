@@ -22,7 +22,7 @@
         foaf:weblog <https://albertodmendoza.net>
     ] ;
     dct:created "2024-06-14"^^xsd:date ;
-    dct:modified "2026-10-20"^^xsd:date ;
+    dct:modified "2026-11-29"^^xsd:date ;
     dct:license <http://www.apache.org/licenses/LICENSE-2.0> ;
     dct:rights "Concept definitions are derived from the ArchiMate(R) 3.2 Specification, Copyright (C) 2012-2023 The Open Group. ArchiMate is a registered trademark of The Open Group. This vocabulary is a derivative work and is not the official ArchiMate documentation. Latin American Spanish translations sourced from the ArchiMate 3.2 Translation Glossary (C23A), Copyright (C) 2023 The Open Group."@en ;
     owl:versionInfo "Beta" ;
@@ -36,6 +36,7 @@
     skos:editorialNote "Concepts in this vocabulary are maintained in parallel with the OWL ontology. Changes to concept definitions, scope, or structure should be coordinated between both representations."@en .
 
 ### Change Notes for Version Control
+<https://purl.org/archimate/skos> skos:changeNote "2026-11-29: RDF 1.2 release. Relationship properties aligned with the ontology and the specification: influenceModifier and isDirected added; influenceSign, influenceStrength and flowType removed (not ArchiMate attributes). Confidence redefined for derivation provenance. Added Role and PropertyDefinition. The generic concepts (Process, Function, Interaction, Event, Collaboration, Service, Interface, Role) now note their ArchiMate 4 status and match the ontology's ArchiMate 4 compatibility classes."@en .
 <https://purl.org/archimate/skos> skos:changeNote "2026-07-01: Added Latin American Spanish labels and definitions from official ArchiMate 3.2 Translation Glossary (C23A). Added new concepts for viewpoints, generic element types, framework terms, and profile concepts."@en .
 <https://purl.org/archimate/skos> skos:changeNote "2026-05-05: Renamed ConceptAttributes to ConceptProperties; added Identifier, Name, Documentation under ConceptProperties; added RelationshipProperties grouping with AccessType, InfluenceSign, InfluenceStrength, FlowType, JunctionType, Confidence."@en .
 <https://purl.org/archimate/skos> skos:changeNote "2026-02-10: Added missing 11 elements (Junction, TechnologyCollaboration, TechnologyInterface, TechnologyInteraction, TechnologyEvent, CommunicationNetwork, Path, Location, AndJunction, OrJunction, Grouping), corrected all class names to match OWL ontology exactly, added CoreFramework and CoreLanguage as SKOS concepts."@en .
@@ -376,6 +377,8 @@ archimate-skos:Collaboration_ rdf:type skos:Concept ;
     skos:definition "Representa un agregado de dos o más elementos de estructura activos internos, que trabajan juntos para ejecutar un comportamiento colectivo."@es ;
     skos:scopeNote "ArchiMate 3.2 §4.2"@en ;
     skos:broader archimate-skos:ActiveStructureElement ;
+    skos:scopeNote "A concrete element in ArchiMate 4, which drops the layer variants; in 3.2 it is specialized by the layer elements."@en ;
+    skos:exactMatch <https://purl.org/archimate#Collaboration> ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:Interface_ rdf:type skos:Concept ;
@@ -386,6 +389,8 @@ archimate-skos:Interface_ rdf:type skos:Concept ;
     skos:definition "Un elemento estructural activo externo que representa un punto de acceso en donde uno o más servicios son proveidos al entorno."@es ;
     skos:scopeNote "ArchiMate 3.2 §4.1.1"@en ;
     skos:broader archimate-skos:ExternalActiveStructureElement ;
+    skos:scopeNote "A concrete element in ArchiMate 4, which drops the layer variants; in 3.2 it is specialized by the layer elements."@en ;
+    skos:exactMatch <https://purl.org/archimate#Interface> ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:Process_ rdf:type skos:Concept ;
@@ -396,6 +401,8 @@ archimate-skos:Process_ rdf:type skos:Concept ;
     skos:definition "Representa una secuencia de comportamientos que logran un resultado específico."@es ;
     skos:scopeNote "ArchiMate 3.2 §4.2"@en ;
     skos:broader archimate-skos:InternalBehaviorElement ;
+    skos:scopeNote "A concrete element in ArchiMate 4, which drops the layer variants; in 3.2 it is specialized by the layer elements."@en ;
+    skos:exactMatch <https://purl.org/archimate#Process> ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:Function_ rdf:type skos:Concept ;
@@ -406,6 +413,8 @@ archimate-skos:Function_ rdf:type skos:Concept ;
     skos:definition "Representa un conjunto de comportamientos basados en criterios específicos, tales como recursos requeridos, capacidades, o localizaciones."@es ;
     skos:scopeNote "ArchiMate 3.2 §4.2"@en ;
     skos:broader archimate-skos:InternalBehaviorElement ;
+    skos:scopeNote "A concrete element in ArchiMate 4, which drops the layer variants; in 3.2 it is specialized by the layer elements."@en ;
+    skos:exactMatch <https://purl.org/archimate#Function> ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:Interaction_ rdf:type skos:Concept ;
@@ -416,6 +425,8 @@ archimate-skos:Interaction_ rdf:type skos:Concept ;
     skos:definition "Representa una unidad de comportamiento colectivo que debe ser ejecutada por dos o más elementos estructurales activos internos."@es ;
     skos:scopeNote "ArchiMate 3.2 §4.2"@en ;
     skos:broader archimate-skos:InternalBehaviorElement ;
+    skos:scopeNote "A concrete element in ArchiMate 4, which drops the layer variants. Interactions are an exception: ArchiMate 4 has no interaction element."@en ;
+    skos:exactMatch <https://purl.org/archimate#Interaction> ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:Event_ rdf:type skos:Concept ;
@@ -426,6 +437,20 @@ archimate-skos:Event_ rdf:type skos:Concept ;
     skos:definition "Representa un cambio de estado."@es ;
     skos:scopeNote "ArchiMate 3.2 §4.1.2"@en ;
     skos:broader archimate-skos:BehaviorElement ;
+    skos:scopeNote "A concrete element in ArchiMate 4, which drops the layer variants; in 3.2 it is specialized by the layer elements."@en ;
+    skos:exactMatch <https://purl.org/archimate#Event> ;
+    skos:inScheme <https://purl.org/archimate/skos> .
+
+archimate-skos:Role_ rdf:type skos:Concept ;
+    rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
+    skos:prefLabel "Role"@en ;
+    skos:prefLabel "Rol"@es ;
+    skos:definition "The responsibility for performing specific behavior, to which an actor can be assigned."@en ;
+    skos:definition "La responsabilidad de ejecutar un comportamiento específico, que se le puede asignar a un actor."@es ;
+    skos:scopeNote "Generic across the layers in ArchiMate 4; in ArchiMate 3.2 only the business role specializes it."@en ;
+    skos:broader archimate-skos:InternalActiveStructureElement ;
+    skos:narrower archimate-skos:BusinessRole ;
+    skos:exactMatch <https://purl.org/archimate#Role> ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:Service_ rdf:type skos:Concept ;
@@ -436,6 +461,8 @@ archimate-skos:Service_ rdf:type skos:Concept ;
     skos:definition "Un elemento de comportamiento externo que representa a un comportamiento definido explícitamente y expuesto a su entorno."@es ;
     skos:scopeNote "ArchiMate 3.2 §4.1.2"@en ;
     skos:broader archimate-skos:ExternalBehaviorElement ;
+    skos:scopeNote "A concrete element in ArchiMate 4, which drops the layer variants; in 3.2 it is specialized by the layer elements."@en ;
+    skos:exactMatch <https://purl.org/archimate#Service> ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 ### Motivation Elements
@@ -1212,6 +1239,15 @@ archimate-skos:abstract rdf:type skos:Concept ;
     skos:broader archimate-skos:ConceptProperties ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
+archimate-skos:PropertyDefinition rdf:type skos:Concept ;
+    rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
+    skos:prefLabel "Property Definition"@en ;
+    skos:definition "The declaration of a user-defined property: its identifier, its name and the data type of its values (string, boolean, currency, date, time or number)."@en ;
+    skos:scopeNote "Corresponds to the propertyDefinition of the ArchiMate Model Exchange File Format. A Property may follow a definition; one without is an untyped string."@en ;
+    skos:broader archimate-skos:ConceptProperties ;
+    skos:related archimate-skos:Property ;
+    skos:inScheme <https://purl.org/archimate/skos> .
+
 ### Composite Elements
 
 archimate-skos:CompositeElement rdf:type skos:Concept ;
@@ -1250,7 +1286,8 @@ archimate-skos:Relationship rdf:type skos:Concept ;
     rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
     skos:prefLabel "Relationships"@en ;
     skos:prefLabel "Relación"@es ;
-    skos:definition "Connections between ArchiMate elements."@en ;
+    skos:definition "Connects a predefined set of source and target concepts: in most cases elements, and in a few cases other relationships or relationship connectors."@en ;
+    skos:scopeNote "In the OWL ontology a relationship's type is a property and each relationship is an RDF 1.2 reifier of the triple it connects, carrying its identifier, name and attributes."@en ;
     skos:definition "Conecta un conjunto predefinido de conceptos origen y destino."@es ;
     skos:broader archimate-skos:ArchiMate ;
     skos:inScheme <https://purl.org/archimate/skos> .
@@ -1523,28 +1560,21 @@ archimate-skos:accessType rdf:type skos:Concept ;
     skos:related archimate-skos:access ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
-archimate-skos:influenceSign rdf:type skos:Concept ;
+archimate-skos:influenceModifier rdf:type skos:Concept ;
     rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
-    skos:prefLabel "Influence Sign"@en ;
-    skos:definition "The direction of an Influence relationship: positive (+), negative (-), or unspecified."@en ;
+    skos:prefLabel "Influence Modifier"@en ;
+    skos:definition "The modifier of an Influence relationship, held exactly as the model states it, such as '+', '++', '-', '--' or '0' to '10'."@en ;
+    skos:scopeNote "The ArchiMate Model Exchange File Format suggests these values and accepts any other string, so the modifier has no closed vocabulary."@en ;
     skos:broader archimate-skos:RelationshipProperties ;
     skos:related archimate-skos:influence ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
-archimate-skos:influenceStrength rdf:type skos:Concept ;
+archimate-skos:isDirected rdf:type skos:Concept ;
     rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
-    skos:prefLabel "Influence Strength"@en ;
-    skos:definition "The strength of an Influence relationship: weak, moderate, strong, or unspecified."@en ;
+    skos:prefLabel "Is Directed"@en ;
+    skos:definition "Whether an Association relationship is directed. Undirected unless stated."@en ;
     skos:broader archimate-skos:RelationshipProperties ;
-    skos:related archimate-skos:influence ;
-    skos:inScheme <https://purl.org/archimate/skos> .
-
-archimate-skos:flowType rdf:type skos:Concept ;
-    rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
-    skos:prefLabel "Flow Type"@en ;
-    skos:definition "The type of transfer in a Flow relationship: information, material, energy, or unspecified."@en ;
-    skos:broader archimate-skos:RelationshipProperties ;
-    skos:related archimate-skos:flow ;
+    skos:related archimate-skos:association ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:junctionType rdf:type skos:Concept ;
@@ -1558,12 +1588,21 @@ archimate-skos:junctionType rdf:type skos:Concept ;
 archimate-skos:confidence rdf:type skos:Concept ;
     rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
     skos:prefLabel "Confidence"@en ;
-    skos:definition "The confidence level of a relationship, used for derived relationships: valid, potential, or unspecified."@en ;
-    skos:scopeNote "Applied to relationships produced by derivation inference rules rather than explicitly modeled. Indicates certainty of the derived relationship."@en ;
+    skos:definition "How far a derived relationship is to be trusted: a valid derivation (Appendix B.2, rules DR1-DR8) or a potential derivation (Appendix B.3, rules PDR1-PDR12)."@en ;
+    skos:scopeNote "Stated on a derived relationship's reifier, with the rule that produced it and the relationships it was derived from. A potential derivation is recorded without being asserted, since Appendix B.3 leaves it to the modeler."@en ;
     skos:broader archimate-skos:RelationshipProperties ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 ### Collections for Easier Navigation
+
+archimate-skos:ArchiMate4Elements rdf:type skos:Collection ;
+    rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
+    skos:prefLabel "ArchiMate 4 Elements"@en ;
+    skos:prefLabel "Elementos de ArchiMate 4"@es ;
+    skos:definition "The generic concepts of the ArchiMate 3.2 metamodel that ArchiMate 4 makes its concrete elements, dropping their layer variants. The OWL ontology declares each as an abstract class above the 3.2 layer elements, under the same name, so that queries written for ArchiMate 4 run on 3.2 models."@en ;
+    skos:scopeNote "ArchiMate 4 has no interaction element; Interaction is included because it is the 3.2 generic concept the layer interactions specialize."@en ;
+    skos:member archimate-skos:Process_, archimate-skos:Function_, archimate-skos:Interaction_, archimate-skos:Event_,
+                archimate-skos:Collaboration_, archimate-skos:Role_, archimate-skos:Service_, archimate-skos:Interface_ .
 
 archimate-skos:CoreElements rdf:type skos:Collection ;
     rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
