@@ -197,11 +197,32 @@ archimate:ArchiMate rdf:type owl:Class ;
     rdfs:subClassOf owl:Thing ;
     skos:exactMatch archimate-skos:ArchiMate .
 
+# DESIGN NOTE: Referenceable, Concept, Model, View, Viewpoint
+#
+# Identifier, name, documentation and user-defined properties are not peculiar to concepts. The
+# ArchiMate Model Exchange File Format gives them to everything it can reference: its ReferenceableType
+# is the base of ConceptType (elements, relationships, relationship connectors -- name optional) and its
+# NamedReferenceableType of the model, views, viewpoints and property definitions (name required).
+# archimate:Referenceable is that common base. archimate:Concept stays what the specification calls a
+# concept (Chapter 5, Appendix B.6): an element, a relationship or a relationship connector -- the things
+# the metamodel, the relationship tables and derivation reason over. A model, a view or a viewpoint is
+# referenceable but is not a concept, so archimate:hasConcept never admits one.
+
+archimate:Referenceable rdf:type owl:Class ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Referenceable" ;
+    rdfs:comment "Anything an ArchiMate model can reference by identifier: a concept, the model itself, a view, a viewpoint or a property definition. Carries the identifier, name and documentation that the ArchiMate Model Exchange File Format gives its ReferenceableType. Concepts, the model, views and viewpoints also carry user-defined properties; property definitions do not." ;
+    archimate:abstract true ;
+    rdfs:subClassOf archimate:ArchiMate .
+
+[] rdf:type owl:AllDisjointClasses ;
+    owl:members ( archimate:Concept archimate:Model archimate:ArchiMateView archimate:ArchiMateViewpoint archimate:PropertyDefinition ) .
+
 archimate:Model rdf:type owl:Class ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
     rdfs:label "Model" ;
     rdfs:comment "A model contains elements and relationships within an architecture." ;
-    rdfs:subClassOf archimate:Concept .
+    rdfs:subClassOf archimate:Referenceable .
 
 archimate:hasConcept rdf:type owl:ObjectProperty ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
@@ -213,21 +234,21 @@ archimate:hasConcept rdf:type owl:ObjectProperty ;
 archimate:Concept rdf:type owl:Class ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
     rdfs:label "Concept" ;
-    rdfs:comment "A conceptual entity within the ArchiMate modeling language." ;
+    rdfs:comment "A concept of the ArchiMate language: an element, a relationship or a relationship connector (Chapter 5; Appendix B.6)." ;
     archimate:abstract true ;
-    rdfs:subClassOf archimate:ArchiMate .
+    rdfs:subClassOf archimate:Referenceable .
 
 archimate:ArchiMateView rdf:type owl:Class ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
     rdfs:label "Architecture View";
     rdfs:comment "A representation of a system from the perspective of a related set of concerns.";
-    rdfs:subClassOf archimate:Concept .
+    rdfs:subClassOf archimate:Referenceable .
 
 archimate:ArchiMateViewpoint rdf:type owl:Class ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
     rdfs:label "Architecture Viewpoint";
-    rdfs:comment "A specification of the conventions for a particular kind of architecture view.";
-    rdfs:subClassOf archimate:Concept .
+    rdfs:comment "A specification of the conventions for a particular kind of architecture view. Referenceable when a model defines it; the specification's standard viewpoints are named by a view rather than identified.";
+    rdfs:subClassOf archimate:Referenceable .
 
 archimate:Attribute rdf:type owl:Class ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
@@ -235,30 +256,31 @@ archimate:Attribute rdf:type owl:Class ;
     rdfs:comment "A property associated with an ArchiMate language element or relationship.";
     rdfs:subClassOf archimate:ArchiMate .
 
-# Universal Properties for All ArchiMate Concepts
-# Domain is archimate:Concept, so these apply to Elements, Relationships, Views, Viewpoints,
-# and Model (every subclass of Concept), not just Elements and Relationships.
+# Properties of everything referenceable
+# Domain is archimate:Referenceable: concepts (elements, relationships, relationship connectors), the
+# model, views, viewpoints and property definitions. Name is required on all but concepts; that is
+# validation's business, not the domain's.
 
 archimate:identifier rdf:type owl:DatatypeProperty ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
     rdfs:label "Identifier" ;
-    rdfs:comment "Unique identifier for any ArchiMate concept (element or relationship)." ;
-    rdfs:domain archimate:Concept ;
+    rdfs:comment "The identifier of anything referenceable -- a concept, the model, a view, a viewpoint or a property definition -- unique within its model." ;
+    rdfs:domain archimate:Referenceable ;
     rdfs:range xsd:string ;
     rdf:type owl:FunctionalProperty .
 
 archimate:name rdf:type owl:DatatypeProperty ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
     rdfs:label "Name" ;
-    rdfs:comment "Human-readable name for any ArchiMate concept (element or relationship). Supports multiple languages: one rdf:langString value per distinct xml:lang for multi-language exchange models." ;
-    rdfs:domain archimate:Concept ;
+    rdfs:comment "Human-readable name of anything referenceable. Supports multiple languages: one rdf:langString value per distinct xml:lang for multi-language exchange models." ;
+    rdfs:domain archimate:Referenceable ;
     rdfs:range xsd:string .
 
 archimate:documentation rdf:type owl:DatatypeProperty ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
     rdfs:label "Documentation" ;
-    rdfs:comment "Textual description of any ArchiMate concept (element or relationship). Supports multiple languages: one rdf:langString value per distinct xml:lang for multi-language exchange models." ;
-    rdfs:domain archimate:Concept ;
+    rdfs:comment "Textual description of anything referenceable. Supports multiple languages: one rdf:langString value per distinct xml:lang for multi-language exchange models." ;
+    rdfs:domain archimate:Referenceable ;
     rdfs:range xsd:string .
 
 # DESIGN NOTE: Three-tier property extension model
@@ -287,7 +309,7 @@ archimate:documentation rdf:type owl:DatatypeProperty ;
 archimate:Property rdf:type owl:Class ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
     rdfs:label "Property" ;
-    rdfs:comment "A user-defined key-value pair that can be attached to any ArchiMate concept (element or relationship), per spec Section 2.2. Intended for unschematized metadata and exchange-format round-tripping. For typed, validated attributes use profile owl:DatatypeProperty declarations instead." ;
+    rdfs:comment "A user-defined key-value pair that can be attached to a concept (element, relationship or relationship connector), the model, a view or a viewpoint, per spec Section 2.2 and the Exchange Format. Intended for unschematized metadata and exchange-format round-tripping. For typed, validated attributes use profile owl:DatatypeProperty declarations instead." ;
     rdfs:subClassOf archimate:Attribute .
 
 archimate:propertyKey rdf:type owl:DatatypeProperty ;
@@ -308,8 +330,8 @@ archimate:propertyValue rdf:type owl:DatatypeProperty ;
 archimate:PropertyDefinition rdf:type owl:Class ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
     rdfs:label "Property Definition" ;
-    rdfs:comment "The declaration of a user-defined property: its identifier, its name and the data type of its values. Corresponds to the propertyDefinition of the ArchiMate Model Exchange File Format. One definition serves every Property that follows it, and may exist without any. It is not an ArchiMate concept, so it has its own identifier and name properties rather than archimate:identifier and archimate:name, whose domain is Concept." ;
-    rdfs:subClassOf archimate:Attribute .
+    rdfs:comment "The declaration of a user-defined property: its identifier and name (archimate:identifier, archimate:name) and the data type of its values. Corresponds to the propertyDefinition of the ArchiMate Model Exchange File Format, a NamedReferenceableType. One definition serves every Property that follows it, and may exist without any. Referenceable but not a concept, and it carries no properties of its own." ;
+    rdfs:subClassOf archimate:Referenceable .
 
 archimate:hasPropertyDefinition rdf:type owl:ObjectProperty ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
@@ -318,21 +340,6 @@ archimate:hasPropertyDefinition rdf:type owl:ObjectProperty ;
     rdfs:domain archimate:Property ;
     rdfs:range archimate:PropertyDefinition ;
     rdf:type owl:FunctionalProperty .
-
-archimate:propertyDefinitionIdentifier rdf:type owl:DatatypeProperty ;
-    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
-    rdfs:label "Property Definition Identifier" ;
-    rdfs:comment "The identifier of a property definition, unique within its model." ;
-    rdfs:domain archimate:PropertyDefinition ;
-    rdfs:range xsd:string ;
-    rdf:type owl:FunctionalProperty .
-
-archimate:propertyDefinitionName rdf:type owl:DatatypeProperty ;
-    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
-    rdfs:label "Property Definition Name" ;
-    rdfs:comment "The name of a property definition. Supports multiple languages: one rdf:langString value per distinct xml:lang." ;
-    rdfs:domain archimate:PropertyDefinition ;
-    rdfs:range rdfs:Literal .
 
 archimate:propertyDataType rdf:type owl:DatatypeProperty ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
@@ -345,8 +352,8 @@ archimate:propertyDataType rdf:type owl:DatatypeProperty ;
 archimate:hasProperty rdf:type owl:ObjectProperty ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
     rdfs:label "has Property" ;
-    rdfs:comment "Attaches one or more user-defined key-value properties to any ArchiMate concept. Domain is Concept, so this applies to both elements (directly) and relationships (on the relationship's reifier)." ;
-    rdfs:domain archimate:Concept ;
+    rdfs:comment "Attaches one or more user-defined key-value properties to a concept (an element directly, a relationship on its reifier), the model, a view or a viewpoint. Not to a property definition, which the Exchange Format gives no properties." ;
+    rdfs:domain archimate:Referenceable ;
     rdfs:range archimate:Property .
 
 archimate:Element rdf:type owl:Class ;

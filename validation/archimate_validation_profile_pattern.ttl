@@ -317,7 +317,7 @@ avpat:ProfileRelationshipType rdf:type sh:NodeShape ;
                 FILTER(?type IN (archimate:assignment, archimate:aggregation, archimate:composition, archimate:realization, archimate:serving, archimate:access, archimate:influence, archimate:association, archimate:triggering, archimate:flow, archimate:specialization))
                 $this rdfs:subClassOf ?value .
                 FILTER(STRSTARTS(STR(?value), "https://purl.org/archimate#"))
-                FILTER(?value NOT IN (archimate:Relationship, archimate:Concept, archimate:ArchiMate))
+                FILTER(?value NOT IN (archimate:Relationship, archimate:Concept, archimate:Referenceable, archimate:ArchiMate))
             }
         """
     ] .

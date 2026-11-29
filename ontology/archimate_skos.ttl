@@ -36,7 +36,7 @@
     skos:editorialNote "Concepts in this vocabulary are maintained in parallel with the OWL ontology. Changes to concept definitions, scope, or structure should be coordinated between both representations."@en .
 
 ### Change Notes for Version Control
-<https://purl.org/archimate/skos> skos:changeNote "2026-11-29: RDF 1.2 release. Relationship properties aligned with the ontology and the specification: influenceModifier and isDirected added; influenceSign, influenceStrength and flowType removed (not ArchiMate attributes). Confidence redefined for derivation provenance. Added Role and PropertyDefinition. The generic concepts (Process, Function, Interaction, Event, Collaboration, Service, Interface, Role) now note their ArchiMate 4 status and match the ontology's ArchiMate 4 compatibility classes."@en .
+<https://purl.org/archimate/skos> skos:changeNote "2026-11-29: Identifier, name, documentation and properties belong to anything referenceable (concepts, the model, views, viewpoints, property definitions), not only to concepts; added Referenceable. RDF 1.2 release. Relationship properties aligned with the ontology and the specification: influenceModifier and isDirected added; influenceSign, influenceStrength and flowType removed (not ArchiMate attributes). Confidence redefined for derivation provenance. Added Role and PropertyDefinition. The generic concepts (Process, Function, Interaction, Event, Collaboration, Service, Interface, Role) now note their ArchiMate 4 status and match the ontology's ArchiMate 4 compatibility classes."@en .
 <https://purl.org/archimate/skos> skos:changeNote "2026-07-01: Added Latin American Spanish labels and definitions from official ArchiMate 3.2 Translation Glossary (C23A). Added new concepts for viewpoints, generic element types, framework terms, and profile concepts."@en .
 <https://purl.org/archimate/skos> skos:changeNote "2026-05-05: Renamed ConceptAttributes to ConceptProperties; added Identifier, Name, Documentation under ConceptProperties; added RelationshipProperties grouping with AccessType, InfluenceSign, InfluenceStrength, FlowType, JunctionType, Confidence."@en .
 <https://purl.org/archimate/skos> skos:changeNote "2026-02-10: Added missing 11 elements (Junction, TechnologyCollaboration, TechnologyInterface, TechnologyInteraction, TechnologyEvent, CommunicationNetwork, Path, Location, AndJunction, OrJunction, Grouping), corrected all class names to match OWL ontology exactly, added CoreFramework and CoreLanguage as SKOS concepts."@en .
@@ -1195,22 +1195,32 @@ archimate-skos:Plateau rdf:type skos:Concept ;
 archimate-skos:ConceptProperties rdf:type skos:Concept ;
     rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
     skos:prefLabel "Concept Properties"@en ;
-    skos:definition "Properties that can be attached to any ArchiMate concept (element or relationship), as defined in spec Section 2.2: identifier, name, documentation, and the open-ended property extension mechanism."@en ;
+    skos:definition "Properties of anything referenceable -- a concept (element, relationship or relationship connector), the model, a view, a viewpoint or a property definition: identifier, name, documentation, and the open-ended property extension mechanism (spec Section 2.2; the Exchange Format's ReferenceableType)."@en ;
     skos:broader archimate-skos:ArchiMate ;
+    skos:inScheme <https://purl.org/archimate/skos> .
+
+archimate-skos:Referenceable rdf:type skos:Concept ;
+    rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
+    skos:prefLabel "Referenceable"@en ;
+    skos:prefLabel "Referenciable"@es ;
+    skos:definition "Anything an ArchiMate model can reference by identifier: a concept (element, relationship or relationship connector), the model itself, a view, a viewpoint or a property definition."@en ;
+    skos:scopeNote "The ArchiMate Model Exchange File Format's ReferenceableType. A model, a view or a viewpoint is referenceable but is not a concept: concepts are what the metamodel and the relationship tables reason over."@en ;
+    skos:exactMatch <https://purl.org/archimate#Referenceable> ;
+    skos:broader archimate-skos:ConceptProperties ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:identifier rdf:type skos:Concept ;
     rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
     skos:prefLabel "Identifier"@en ;
-    skos:definition "A unique identifier for any ArchiMate concept (element or relationship)."@en ;
-    skos:scopeNote "Mandatory per spec Section 2.2. Modeled as a functional owl:DatatypeProperty (xsd:string) with domain archimate:Concept."@en ;
+    skos:definition "The identifier of anything referenceable -- a concept, the model, a view, a viewpoint or a property definition -- unique within its model."@en ;
+    skos:scopeNote "Mandatory per spec Section 2.2. Modeled as a functional owl:DatatypeProperty (xsd:string) with domain archimate:Referenceable."@en ;
     skos:broader archimate-skos:ConceptProperties ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:name rdf:type skos:Concept ;
     rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
     skos:prefLabel "Name"@en ;
-    skos:definition "A human-readable name for any ArchiMate concept (element or relationship)."@en ;
+    skos:definition "A human-readable name of anything referenceable; required on all but concepts."@en ;
     skos:broader archimate-skos:ConceptProperties ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
@@ -1218,7 +1228,7 @@ archimate-skos:documentation rdf:type skos:Concept ;
     rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
     skos:prefLabel "Documentation"@en ;
     skos:altLabel "Description"@en ;
-    skos:definition "A textual description of any ArchiMate concept (element or relationship)."@en ;
+    skos:definition "A textual description of anything referenceable."@en ;
     skos:broader archimate-skos:ConceptProperties ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
@@ -1226,7 +1236,7 @@ archimate-skos:Property rdf:type skos:Concept ;
     rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
     skos:prefLabel "Property"@en ;
     skos:altLabel "Concept Property"@en ;
-    skos:definition "A user-defined key-value pair that can be attached to any ArchiMate concept (element or relationship), per spec Section 2.2. Provides an open-ended extension mechanism for unschematized metadata."@en ;
+    skos:definition "A user-defined key-value pair that can be attached to a concept (element, relationship or relationship connector), the model, a view or a viewpoint, per spec Section 2.2. Provides an open-ended extension mechanism for unschematized metadata."@en ;
     skos:scopeNote "Use for arbitrary, untyped metadata — especially when importing from or exporting to ArchiMate exchange format files. For typed, validated properties, use profile definitions instead. Corresponds to the OWL hasProperty/Property pattern in the ontology."@en ;
     skos:broader archimate-skos:ConceptProperties ;
     skos:inScheme <https://purl.org/archimate/skos> .

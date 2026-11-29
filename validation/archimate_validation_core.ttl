@@ -128,9 +128,10 @@
 # this shape covers every other kind of concept and requires a name as well. Targeted by class, so it
 # depends on the subclass axioms being visible -- see the ENGINE REQUIREMENT note above.
 avcore:RealizedConceptShape rdf:type sh:NodeShape ;
-    sh:targetClass archimate:Element , archimate:RelationshipConnector , archimate:Model ;
+    sh:targetClass archimate:Element , archimate:RelationshipConnector , archimate:Model ,
+        archimate:ArchiMateView , archimate:ArchiMateViewpoint ;
     rdfs:label "Realized Concept Requirements" ;
-    rdfs:comment "Enforces that every element, relationship connector and model has exactly one identifier, at least one name, and any number of documentation values -- name/documentation may repeat as rdf:langString with distinct xml:lang tags for multi-language exchange models, but at most one per language. Relationships carry the same identifier requirement in avcore:RelationshipConceptShape. Previously targeted owl:NamedIndividual, which no model in this repository declares, so the requirement never applied." ;
+    rdfs:comment "Enforces that every element, relationship connector, model, view and viewpoint has exactly one identifier, at least one name, and any number of documentation values -- name/documentation may repeat as rdf:langString with distinct xml:lang tags for multi-language exchange models, but at most one per language. Relationships carry the same identifier requirement in avcore:RelationshipConceptShape. Previously targeted owl:NamedIndividual, which no model in this repository declares, so the requirement never applied." ;
     sh:property [
         sh:path archimate:identifier ;
         sh:minCount 1 ;
@@ -153,14 +154,14 @@ avcore:RealizedConceptShape rdf:type sh:NodeShape ;
         sh:message "documentation values must be plain xsd:string, or one rdf:langString per xml:lang for multi-language exchange models"
     ] .
 
-# Unique identifier constraint across all concepts
+# Unique identifier constraint across everything referenceable
 avcore:UniqueConceptIdentifier rdf:type sh:NodeShape ;
-    sh:targetClass archimate:Concept ;
-    rdfs:label "Unique Concept Identifier Constraint" ;
-    rdfs:comment "Ensures each concept identifier is unique across the model." ;
+    sh:targetClass archimate:Referenceable ;
+    rdfs:label "Unique Identifier Constraint" ;
+    rdfs:comment "Ensures each identifier is unique across the model: concepts, the model, views, viewpoints and property definitions share one identifier space, as they do in the Exchange Format (xs:ID). The shape keeps its earlier IRI." ;
     sh:sparql [
         sh:prefixes <https://purl.org/archimate/validation> ;
-        sh:message "Concept identifiers must be unique across the model" ;
+        sh:message "Identifiers must be unique across the model (concepts, model, views, viewpoints, property definitions)" ;
         sh:select """
             SELECT $this WHERE {
                 $this archimate:identifier ?id .
@@ -180,20 +181,44 @@ avcore:ConceptKindsDisjoint rdf:type sh:NodeShape ;
     ] ;
     sh:message "A concept cannot be both an element and a relationship or relationship connector" .
 
+# Referenceable kinds are disjoint: a concept, the model, a view, a viewpoint and a property definition
+avcore:ReferenceableKindsDisjoint rdf:type sh:NodeShape ;
+    sh:targetClass archimate:Referenceable ;
+    rdfs:label "Referenceable Kinds Disjoint" ;
+    rdfs:comment "Nothing is more than one of: a concept, the model, a view, a viewpoint, a property definition. The ontology states the same with owl:AllDisjointClasses, which only an OWL reasoner acts on; this shape reports it without one." ;
+    sh:sparql [
+        sh:prefixes <https://purl.org/archimate/validation> ;
+        sh:message "A concept, a model, a view, a viewpoint and a property definition are different kinds; nothing may be two of them" ;
+        sh:select """
+            SELECT $this WHERE {
+                $this rdf:type/rdfs:subClassOf* ?kind .
+                FILTER(?kind IN (archimate:Concept, archimate:Model, archimate:ArchiMateView, archimate:ArchiMateViewpoint, archimate:PropertyDefinition))
+            }
+            GROUP BY $this
+            HAVING (COUNT(DISTINCT ?kind) > 1)
+        """
+    ] .
+
 # Property definitions (Exchange Format propertyDefinition)
 avcore:PropertyDefinitionShape rdf:type sh:NodeShape ;
     sh:targetClass archimate:PropertyDefinition ;
     rdfs:label "Property Definition Requirements" ;
-    rdfs:comment "A property definition has one identifier, at least one name (at most one per language) and one of the six Exchange Format data types." ;
+    rdfs:comment "A property definition has one identifier, at least one name (at most one per language), one of the six Exchange Format data types, and no user-defined properties of its own." ;
     sh:property [
-        sh:path archimate:propertyDefinitionIdentifier ;
+        sh:path archimate:identifier ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:datatype xsd:string ;
-        sh:message "A property definition must have exactly one identifier"
+        sh:pattern "^[a-zA-Z_][a-zA-Z0-9_-]*$" ;
+        sh:message "A property definition must have exactly one valid identifier"
     ] ;
     sh:property [
-        sh:path archimate:propertyDefinitionName ;
+        sh:path archimate:hasProperty ;
+        sh:maxCount 0 ;
+        sh:message "A property definition carries no user-defined properties"
+    ] ;
+    sh:property [
+        sh:path archimate:name ;
         sh:minCount 1 ;
         sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
         sh:uniqueLang true ;

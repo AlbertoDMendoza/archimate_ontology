@@ -103,6 +103,9 @@
 	<h3><a name="ArchiMate"></a>ArchiMate</h3>
 	<p>ArchiMate Enterprise Architecture modeling language, a visual language with a set of default iconography for describing, analyzing, and communicating many concerns of Enterprise Architectures as they change over time. The standard provides a set of entities and relationships with their corresponding iconography for the representation of Architecture Descriptions.</p>
 
+	<h3><a name="Referenceable"></a>Referenceable</h3>
+	<p>Anything an ArchiMate model can reference by identifier: a concept, the model itself, a view, a viewpoint or a property definition. Carries the identifier, name and documentation that the ArchiMate Model Exchange File Format gives its ReferenceableType. Concepts, the model, views and viewpoints also carry user-defined properties; property definitions do not.</p>
+
 	<h3><a name="Model"></a>Model</h3>
 	<p>A model contains elements and relationships within an architecture.</p>
 
@@ -110,28 +113,28 @@
 	<p>Links a Model to an element or relationship it contains. A relationship is named by its reifier IRI (see the RDF 1.2 design note above), e.g. :model1 archimate:hasConcept :rel_001 .</p>
 
 	<h3><a name="Concept"></a>Concept</h3>
-	<p>A conceptual entity within the ArchiMate modeling language.</p>
+	<p>A concept of the ArchiMate language: an element, a relationship or a relationship connector (Chapter 5; Appendix B.6).</p>
 
 	<h3><a name="ArchiMateView"></a><a name="ArchitectureView"></a>Architecture View</h3>
 	<p>A representation of a system from the perspective of a related set of concerns.</p>
 
 	<h3><a name="ArchiMateViewpoint"></a><a name="ArchitectureViewpoint"></a>Architecture Viewpoint</h3>
-	<p>A specification of the conventions for a particular kind of architecture view.</p>
+	<p>A specification of the conventions for a particular kind of architecture view. Referenceable when a model defines it; the specification's standard viewpoints are named by a view rather than identified.</p>
 
 	<h3><a name="Attribute"></a>Attribute</h3>
 	<p>A property associated with an ArchiMate language element or relationship.</p>
 
 	<h3><a name="identifier"></a>Identifier</h3>
-	<p>Unique identifier for any ArchiMate concept (element or relationship).</p>
+	<p>The identifier of anything referenceable -- a concept, the model, a view, a viewpoint or a property definition -- unique within its model.</p>
 
 	<h3><a name="name"></a>Name</h3>
-	<p>Human-readable name for any ArchiMate concept (element or relationship). Supports multiple languages: one rdf:langString value per distinct xml:lang for multi-language exchange models.</p>
+	<p>Human-readable name of anything referenceable. Supports multiple languages: one rdf:langString value per distinct xml:lang for multi-language exchange models.</p>
 
 	<h3><a name="documentation"></a>Documentation</h3>
-	<p>Textual description of any ArchiMate concept (element or relationship). Supports multiple languages: one rdf:langString value per distinct xml:lang for multi-language exchange models.</p>
+	<p>Textual description of anything referenceable. Supports multiple languages: one rdf:langString value per distinct xml:lang for multi-language exchange models.</p>
 
 	<h3><a name="Property"></a>Property</h3>
-	<p>A user-defined key-value pair that can be attached to any ArchiMate concept (element or relationship), per spec Section 2.2. Intended for unschematized metadata and exchange-format round-tripping. For typed, validated attributes use profile owl:DatatypeProperty declarations instead.</p>
+	<p>A user-defined key-value pair that can be attached to a concept (element, relationship or relationship connector), the model, a view or a viewpoint, per spec Section 2.2 and the Exchange Format. Intended for unschematized metadata and exchange-format round-tripping. For typed, validated attributes use profile owl:DatatypeProperty declarations instead.</p>
 
 	<h3><a name="propertyKey"></a>Property Key</h3>
 	<p>The name of a user-defined concept property (e.g., 'CostCenter', 'Owner').</p>
@@ -140,22 +143,16 @@
 	<p>A value of a user-defined concept property, in its lexical form. Not functional: the Exchange Format repeats a property's value, one per xml:lang, so a Property may hold several, each a plain string or an rdf:langString.</p>
 
 	<h3><a name="PropertyDefinition"></a>Property Definition</h3>
-	<p>The declaration of a user-defined property: its identifier, its name and the data type of its values. Corresponds to the propertyDefinition of the ArchiMate Model Exchange File Format. One definition serves every Property that follows it, and may exist without any. It is not an ArchiMate concept, so it has its own identifier and name properties rather than archimate:identifier and archimate:name, whose domain is Concept.</p>
+	<p>The declaration of a user-defined property: its identifier and name (archimate:identifier, archimate:name) and the data type of its values. Corresponds to the propertyDefinition of the ArchiMate Model Exchange File Format, a NamedReferenceableType. One definition serves every Property that follows it, and may exist without any. Referenceable but not a concept, and it carries no properties of its own.</p>
 
 	<h3><a name="hasPropertyDefinition"></a>has Property Definition</h3>
 	<p>The definition a user-defined concept property follows. Optional: a Property without one is an untyped string named by its propertyKey.</p>
-
-	<h3><a name="propertyDefinitionIdentifier"></a>Property Definition Identifier</h3>
-	<p>The identifier of a property definition, unique within its model.</p>
-
-	<h3><a name="propertyDefinitionName"></a>Property Definition Name</h3>
-	<p>The name of a property definition. Supports multiple languages: one rdf:langString value per distinct xml:lang.</p>
 
 	<h3><a name="propertyDataType"></a>Property Data Type</h3>
 	<p>The data type of a property definition's values, one of the six of the ArchiMate Model Exchange File Format: string, boolean, currency, date, time, number. It describes the values; propertyValue keeps them in their lexical form.</p>
 
 	<h3><a name="hasProperty"></a>has Property</h3>
-	<p>Attaches one or more user-defined key-value properties to any ArchiMate concept. Domain is Concept, so this applies to both elements (directly) and relationships (on the relationship's reifier).</p>
+	<p>Attaches one or more user-defined key-value properties to a concept (an element directly, a relationship on its reifier), the model, a view or a viewpoint. Not to a property definition, which the Exchange Format gives no properties.</p>
 
 	<h3><a name="Element"></a>Element</h3>
 	<p>A fundamental building block within an architecture model.</p>
