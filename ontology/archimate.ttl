@@ -1404,7 +1404,7 @@ archimate:specialization rdf:type owl:ObjectProperty ;
 archimate:Junction rdf:type owl:Class ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
     rdfs:label "Junction" ;
-    rdfs:comment "Used to connect relationships of the same type. Junctions model logical AND or OR operations when combining or splitting relationships in an ArchiMate model." ;
+    rdfs:comment "A relationship connector that connects relationships of the same type, expressing that all connected elements participate together (and junction) or at least one does (or junction). A path through junctions is allowed between two concepts only if a direct relationship of that type between them is permitted, so a junction cannot create a relationship that would otherwise not be allowed. It connects access, flow, assignment, influence, association, realization, triggering and serving relationships; a plateau, grouping or location may also compose or aggregate it, which states containment and is not one of the relationships it connects (ArchiMate 3.2 Section 5.5.1; Appendix B.6, Table 21)." ;
     rdfs:subClassOf archimate:RelationshipConnector .
 
 archimate:junctionType rdf:type owl:DatatypeProperty ;

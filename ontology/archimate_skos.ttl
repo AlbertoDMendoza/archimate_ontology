@@ -1524,6 +1524,7 @@ archimate-skos:Junction rdf:type skos:Concept ;
     skos:prefLabel "Unión"@es ;
     skos:definition "Used to connect relationships of the same type. Junctions model logical AND or OR operations when combining or splitting relationships."@en ;
     skos:definition "Usada para conectar relaciones del mismo tipo."@es ;
+    skos:scopeNote "A path through junctions is allowed between two concepts only if a direct relationship of that type between them is permitted. A junction connects access, flow, assignment, influence, association, realization, triggering and serving relationships, with at least one incoming and one outgoing; a plateau, grouping or location may also contain it (ArchiMate 3.2 Section 5.5.1; Appendix B.6, Table 21)."@en ;
     skos:broader archimate-skos:RelationshipConnectors ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
