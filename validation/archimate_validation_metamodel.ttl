@@ -114,7 +114,6 @@
 #     9.1 Junction type (and/or)
 #     9.2 Junction relationship homogeneity (same relationship type, containment excluded)
 #     9.3 Relationship types a junction may connect (Table 21: afinortv)
-#     9.4 Junction has an incoming and an outgoing relationship
 #
 # - Section 10: Relationship Attribute Constraints (on the relationship's reifier)
 #     10.1 Access type (read/write/readwrite/unspecified), only on access
@@ -129,11 +128,7 @@
 # - archimate_validation_profiles.ttl (profile-specific shapes)
 #
 # Validation severity levels:
-# - sh:Violation (default): every rule a single write can break and fix. Validation on write blocks on these.
-# - sh:Warning: completeness rules that every intermediate state of a correct drawing breaks, so they cannot
-#   gate a write -- avmeta:JunctionConnected. They are for reviewing a finished model. An engine that blocks a
-#   write on any severity (RDF4J's transactional SHACL does) must leave them out of the write-time shapes.
-# Note that SHACL sets sh:conforms false for a Warning too: read sh:resultSeverity, not sh:conforms.
+# - sh:Violation (default): every shape in this file. There are no Warning or Info shapes.
 #
 # owl:imports note:
 # The ontology declares @base <https://purl.org/archimate#> so its IRI is
@@ -882,7 +877,11 @@ avmeta:JunctionTypeValidation rdf:type sh:NodeShape ;
 # relationships, and may not meet at one junction). Section 5.5.1: a junction may also be aggregated or
 # composed in a plateau, grouping or location, and is then "interpreted without the aggregation or
 # composition to this containing element", so that containment is not one of the connected relationships.
-# The same exclusion applies in 9.3 and 9.4.
+# The same exclusion applies in 9.3.
+#
+# Section 5.5.1 also requires a junction to have at least one incoming and one outgoing relationship.
+# That is not validated: a junction is drawn one relationship at a time, and every intermediate state of
+# a correct drawing would break it.
 
 avmeta:JunctionRelationshipHomogeneity rdf:type sh:NodeShape ;
     sh:targetClass archimate:Junction ;
@@ -928,45 +927,6 @@ avmeta:JunctionRelationshipTypes rdf:type sh:NodeShape ;
                     ?value rdf:type/rdfs:subClassOf* ?container .
                     FILTER(?container IN (archimate:Plateau, archimate:Grouping, archimate:Location))
                 }
-            }
-        """
-    ] .
-
-## 9.4 A junction connects something to something
-#
-# Section 5.5.1: without its containment, a junction "must fulfill the same conditions as above: it
-# connects relationships of the same type, with at least one incoming and one outgoing relationship".
-#
-# Severity Warning, not Violation. This is the one junction rule about a model being COMPLETE rather than
-# CONSISTENT: a junction is drawn one relationship at a time, so every intermediate state of a correct
-# drawing breaks it. Validation on write blocks on sh:Violation; this rule is for reviewing a finished model.
-
-avmeta:JunctionConnected rdf:type sh:NodeShape ;
-    sh:targetClass archimate:Junction ;
-    rdfs:label "Junction Connected" ;
-    rdfs:comment "A completeness rule, so a Warning: a junction is drawn one relationship at a time, and validation on write must not reject the intermediate states. A finished model with a dangling junction still reports it." ;
-    sh:severity sh:Warning ;
-    sh:sparql [
-        sh:prefixes <https://purl.org/archimate/validation/metamodel> ;
-        sh:severity sh:Warning ;
-        sh:message "A junction must have at least one incoming and one outgoing relationship, not counting its containment by a plateau, grouping or location" ;
-        sh:select """
-            SELECT $this WHERE {
-                FILTER (
-                    NOT EXISTS {
-                        ?a ?rel $this .
-                        FILTER(?rel IN (archimate:assignment, archimate:aggregation, archimate:composition, archimate:realization, archimate:serving, archimate:access, archimate:influence, archimate:association, archimate:triggering, archimate:flow, archimate:specialization))
-                        FILTER NOT EXISTS {
-                            FILTER(?rel IN (archimate:aggregation, archimate:composition))
-                            ?a rdf:type/rdfs:subClassOf* ?container .
-                            FILTER(?container IN (archimate:Plateau, archimate:Grouping, archimate:Location))
-                        }
-                    }
-                    || NOT EXISTS {
-                        $this ?rel2 ?b .
-                        FILTER(?rel2 IN (archimate:assignment, archimate:aggregation, archimate:composition, archimate:realization, archimate:serving, archimate:access, archimate:influence, archimate:association, archimate:triggering, archimate:flow, archimate:specialization))
-                    }
-                )
             }
         """
     ] .

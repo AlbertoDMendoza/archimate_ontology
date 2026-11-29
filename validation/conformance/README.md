@@ -123,6 +123,6 @@ sparql --data=/tmp/junctions-report.ttl --results=csv "PREFIX sh: <http://www.w3
   FILTER isIRI(?shape) }"
 ```
 
-Expect exactly the nine rows in `fixture-junctions-expected.ttl`. A missing row means a junction or
+Expect exactly the eight rows in `fixture-junctions-expected.ttl`. A missing row means a junction or
 relationship-endpoint rule went inert; an extra row on `fixj:jOK`, `fixj:jTrig`, `fixj:jAcc`, `fixj:grp`
-or `fixj:f1` means a false violation has come back.
+`fixj:f1` or `fixj:jDangle` means a false violation has come back.

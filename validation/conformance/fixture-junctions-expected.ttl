@@ -10,12 +10,12 @@
 # anonymous property shapes (the Level 3 per-element constraints) carry a blank-node source shape and are
 # not matched; T12 also produces one of those.
 #
-# fixj:jDangle (JunctionConnected) is reported at sh:Warning; every other row is sh:Violation.
+# fixj:jDangle (a junction with an incoming relationship only) must report nothing: Section 5.5.1's
+# connectedness condition is not validated, because junctions are drawn one relationship at a time.
 
 [] a sh:ValidationResult ; sh:focusNode fixj:jMix ;    sh:sourceShape avmeta:JunctionRelationshipHomogeneity .
 [] a sh:ValidationResult ; sh:focusNode fixj:jA ;      sh:sourceShape avmeta:JunctionRelationshipHomogeneity .
 [] a sh:ValidationResult ; sh:focusNode fixj:jA ;      sh:sourceShape avmeta:JunctionRelationshipTypes .
-[] a sh:ValidationResult ; sh:focusNode fixj:jDangle ; sh:sourceShape avmeta:JunctionConnected .
 [] a sh:ValidationResult ; sh:focusNode fixj:obj ;     sh:sourceShape avmeta:TriggeringSourceConstraint .
 [] a sh:ValidationResult ; sh:focusNode fixj:obj ;     sh:sourceShape avrel:JunctionPathPermitted .
 [] a sh:ValidationResult ; sh:focusNode fixj:p2 ;      sh:sourceShape avrel:JunctionPathPermitted .

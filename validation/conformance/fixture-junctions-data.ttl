@@ -12,7 +12,7 @@
 #   T2  grouping aggregates a triggering junction           -> nothing (containment is not connected)
 #   T3  business object triggers through a junction         -> JunctionPathPermitted (and Level 2)
 #   T3b each hop valid, path not permitted directly         -> JunctionPathPermitted
-#   T4  junction with an incoming relationship only         -> JunctionConnected
+#   T4  junction with an incoming relationship only         -> nothing (connectedness is not validated)
 #   T5  process accesses an object through a junction       -> nothing
 #   T6  grouping aggregates a relationship                  -> nothing
 #   T7  service serves a relationship                       -> RelationshipEndpoints
