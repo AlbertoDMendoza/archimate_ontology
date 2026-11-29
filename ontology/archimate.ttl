@@ -654,6 +654,99 @@ archimate:ImplementationAndMigrationLayer rdf:type owl:Class ;
 
 ### 2. ArchiMate Elements
 
+#### 2.0 Generic Metamodel Concepts (ArchiMate 4 compatibility)
+#
+# ArchiMate 3.2 defines generic behaviour and structure elements (Figures 4 and 12) that each layer
+# specializes (the note at Figure 5): a business, application and technology process are all processes.
+# ArchiMate 4 makes these generic concepts its concrete elements and drops the layer variants. They are
+# declared here as abstract classes above the 3.2 layer elements, under the names ArchiMate 4 gives its
+# elements, so a query written against ArchiMate 4 --
+#     ?x rdf:type/rdfs:subClassOf* archimate:Process
+# -- returns every 3.2 process, profile instances included, from a 3.2 model.
+#
+# A 3.2 model never instantiates them: each is marked archimate:abstract. They have no row in the
+# Appendix B tables (derivation/relationships.xml), so no validation result changes.
+#
+# Where this ontology already names a generic concept (archimate:CollectiveBehavior for interaction,
+# archimate:ExternalBehavior for service, archimate:ExternalActiveStructure for interface), the
+# specification's name is declared equivalent by subclassing in both directions.
+#
+# The 3.2 elements ArchiMate 4 drops or reclassifies (the interactions, Contract, Representation,
+# Constraint, Gap) keep their 3.2 definitions and are not remapped here.
+
+archimate:Process rdf:type owl:Class ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Process" ;
+    rdfs:comment "Generic process of the ArchiMate 3.2 metamodel (Figure 12): a sequence of behaviours that achieves a specific result. Abstract in 3.2, specialized by the business, application and technology processes; a concrete element in ArchiMate 4." ;
+    archimate:abstract true ;
+    rdfs:subClassOf archimate:InternalBehavior .
+archimate:BusinessProcess rdfs:subClassOf archimate:Process .
+archimate:ApplicationProcess rdfs:subClassOf archimate:Process .
+archimate:TechnologyProcess rdfs:subClassOf archimate:Process .
+
+archimate:Function rdf:type owl:Class ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Function" ;
+    rdfs:comment "Generic function of the ArchiMate 3.2 metamodel (Figure 12): a collection of behaviour based on a chosen set of criteria, such as required resources or competencies. Abstract in 3.2; a concrete element in ArchiMate 4." ;
+    archimate:abstract true ;
+    rdfs:subClassOf archimate:InternalBehavior .
+archimate:BusinessFunction rdfs:subClassOf archimate:Function .
+archimate:ApplicationFunction rdfs:subClassOf archimate:Function .
+archimate:TechnologyFunction rdfs:subClassOf archimate:Function .
+
+archimate:Interaction rdf:type owl:Class ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Interaction" ;
+    rdfs:comment "Generic interaction of the ArchiMate 3.2 metamodel (Figure 12): a unit of collective behaviour performed by two or more internal active structure elements. The specification's name for archimate:CollectiveBehavior. ArchiMate 4 has no interaction element." ;
+    archimate:abstract true ;
+    rdfs:subClassOf archimate:CollectiveBehavior .
+archimate:CollectiveBehavior rdfs:subClassOf archimate:Interaction .
+
+archimate:Event rdf:type owl:Class ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Event" ;
+    rdfs:comment "Generic event of the ArchiMate 3.2 metamodel (Figure 4): a state change. Abstract in 3.2, specialized by the business, application, technology and implementation events; a concrete element in ArchiMate 4." ;
+    archimate:abstract true ;
+    rdfs:subClassOf archimate:BehaviorAspect .
+archimate:BusinessEvent rdfs:subClassOf archimate:Event .
+archimate:ApplicationEvent rdfs:subClassOf archimate:Event .
+archimate:TechnologyEvent rdfs:subClassOf archimate:Event .
+archimate:ImplementationEvent rdfs:subClassOf archimate:Event .
+
+archimate:Collaboration rdf:type owl:Class ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Collaboration" ;
+    rdfs:comment "Generic collaboration of the ArchiMate 3.2 metamodel (Figure 12): an aggregate of two or more internal active structure elements that work together to perform collective behaviour. Abstract in 3.2; a concrete element in ArchiMate 4." ;
+    archimate:abstract true ;
+    rdfs:subClassOf archimate:InternalActiveStructure .
+archimate:BusinessCollaboration rdfs:subClassOf archimate:Collaboration .
+archimate:ApplicationCollaboration rdfs:subClassOf archimate:Collaboration .
+archimate:TechnologyCollaboration rdfs:subClassOf archimate:Collaboration .
+
+archimate:Service rdf:type owl:Class ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Service" ;
+    rdfs:comment "Generic service of the ArchiMate 3.2 metamodel (Figure 4): an explicitly defined exposed behaviour. The specification's name for archimate:ExternalBehavior; a concrete element in ArchiMate 4." ;
+    archimate:abstract true ;
+    rdfs:subClassOf archimate:ExternalBehavior .
+archimate:ExternalBehavior rdfs:subClassOf archimate:Service .
+
+archimate:Interface rdf:type owl:Class ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Interface" ;
+    rdfs:comment "Generic interface of the ArchiMate 3.2 metamodel (Figure 4): a point of access where one or more services are made available to the environment. The specification's name for archimate:ExternalActiveStructure; a concrete element in ArchiMate 4." ;
+    archimate:abstract true ;
+    rdfs:subClassOf archimate:ExternalActiveStructure .
+archimate:ExternalActiveStructure rdfs:subClassOf archimate:Interface .
+
+archimate:Role rdf:type owl:Class ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Role" ;
+    rdfs:comment "The responsibility for performing specific behaviour, to which an actor can be assigned. Generic across the layers in ArchiMate 4; in 3.2 only archimate:BusinessRole specializes it." ;
+    archimate:abstract true ;
+    rdfs:subClassOf archimate:InternalActiveStructure .
+archimate:BusinessRole rdfs:subClassOf archimate:Role .
+
 #### 2.1 Motivation Elements
 
 archimate:Stakeholder rdf:type owl:Class ;
