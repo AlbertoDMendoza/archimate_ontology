@@ -1,0 +1,78 @@
+# Conformance fixture -- junctions and relationships as endpoints
+# Test data -- never load into a working repository.
+#
+# One case per normative rule of Chapter 5 (Section 5.5.1 for junctions) and Appendix B.6 Table 21.
+# Validated with ontology/archimate.ttl and derivation/archimate_derivation_axioms.ttl in the data graph,
+# after RDFS entailment, against the core, metamodel and relationships shapes. The named-shape results
+# must be exactly those in fixture-junctions-expected.ttl; see README.md.
+#
+# Cases:
+#   T9  valid AND junction (spec Example 15)               -> nothing
+#   T1  serving in, access out on one junction              -> JunctionRelationshipHomogeneity
+#   T2  grouping aggregates a triggering junction           -> nothing (containment is not connected)
+#   T3  business object triggers through a junction         -> JunctionPathPermitted (and Level 2)
+#   T3b each hop valid, path not permitted directly         -> JunctionPathPermitted
+#   T4  junction with an incoming relationship only         -> nothing (connectedness is not validated)
+#   T5  process accesses an object through a junction       -> nothing
+#   T6  grouping aggregates a relationship                  -> nothing
+#   T7  service serves a relationship                       -> RelationshipEndpoints
+#   T8  relationship associated with a relationship         -> RelationshipEndpoints
+#   T10 relationship associated with an element             -> nothing
+#   T11 realization through two contiguous junctions        -> nothing
+#   T12 business actor composes a junction                  -> JunctionRelationshipTypes, and Level 3
+@prefix archimate: <https://purl.org/archimate#> .
+@prefix fixj: <https://purl.org/archimate/validation/conformance/fixture-junctions#> .
+fixj:f1 a archimate:BusinessFunction ; archimate:identifier "fixj-f1" ; archimate:name "f1" .
+fixj:f2 a archimate:BusinessFunction ; archimate:identifier "fixj-f2" ; archimate:name "f2" .
+fixj:svc a archimate:BusinessService ; archimate:identifier "fixj-svc" ; archimate:name "svc" .
+fixj:p1 a archimate:BusinessProcess ; archimate:identifier "fixj-p1" ; archimate:name "p1" .
+fixj:p2 a archimate:BusinessProcess ; archimate:identifier "fixj-p2" ; archimate:name "p2" .
+fixj:obj a archimate:BusinessObject ; archimate:identifier "fixj-obj" ; archimate:name "obj" .
+fixj:act a archimate:BusinessActor ; archimate:identifier "fixj-act" ; archimate:name "act" .
+fixj:grp a archimate:Grouping ; archimate:identifier "fixj-grp" ; archimate:name "grp" .
+# T9 valid AND junction (spec Example 15): two functions realize a service
+fixj:jOK a archimate:Junction ; archimate:identifier "fixj-jOK" ; archimate:name "jOK" ; archimate:junctionType "and" .
+fixj:f1 archimate:realization fixj:jOK ~ fixj:r1 {| a archimate:Relationship ; archimate:identifier "fixj-r1" |} .
+fixj:f2 archimate:realization fixj:jOK ~ fixj:r2 {| a archimate:Relationship ; archimate:identifier "fixj-r2" |} .
+fixj:jOK archimate:realization fixj:svc ~ fixj:r3 {| a archimate:Relationship ; archimate:identifier "fixj-r3" |} .
+# T1 mixed types on one junction (serving in, access out): rule 2
+fixj:jMix a archimate:Junction ; archimate:identifier "fixj-jMix" ; archimate:name "jMix" .
+fixj:svc archimate:serving fixj:jMix ~ fixj:r4 {| a archimate:Relationship ; archimate:identifier "fixj-r4" |} .
+fixj:jMix archimate:access fixj:obj ~ fixj:r5 {| a archimate:Relationship ; archimate:identifier "fixj-r5" |} .
+# T2 grouping aggregates a triggering junction: must NOT count against rule 2
+fixj:jTrig a archimate:Junction ; archimate:identifier "fixj-jTrig" ; archimate:name "jTrig" .
+fixj:p1 archimate:triggering fixj:jTrig ~ fixj:r6 {| a archimate:Relationship ; archimate:identifier "fixj-r6" |} .
+fixj:jTrig archimate:triggering fixj:p2 ~ fixj:r7 {| a archimate:Relationship ; archimate:identifier "fixj-r7" |} .
+fixj:grp archimate:aggregation fixj:jTrig ~ fixj:r8 {| a archimate:Relationship ; archimate:identifier "fixj-r8" |} .
+# T3 impermissible path through junction: BusinessObject triggers a process via junction (rule 3)
+fixj:jBad a archimate:Junction ; archimate:identifier "fixj-jBad" ; archimate:name "jBad" .
+fixj:obj archimate:triggering fixj:jBad ~ fixj:r9 {| a archimate:Relationship ; archimate:identifier "fixj-r9" |} .
+fixj:jBad archimate:triggering fixj:p1 ~ fixj:r10 {| a archimate:Relationship ; archimate:identifier "fixj-r10" |} .
+# T4 dangling junction: incoming only (rule 4)
+fixj:jDangle a archimate:Junction ; archimate:identifier "fixj-jDangle" ; archimate:name "jDangle" .
+fixj:p1 archimate:triggering fixj:jDangle ~ fixj:r11 {| a archimate:Relationship ; archimate:identifier "fixj-r11" |} .
+# T5 valid access through junction
+fixj:jAcc a archimate:Junction ; archimate:identifier "fixj-jAcc" ; archimate:name "jAcc" .
+fixj:p1 archimate:access fixj:jAcc ~ fixj:r12 {| a archimate:Relationship ; archimate:identifier "fixj-r12" |} .
+fixj:jAcc archimate:access fixj:obj ~ fixj:r13 {| a archimate:Relationship ; archimate:identifier "fixj-r13" |} .
+# T6 grouping aggregates a relationship: allowed (rule 5 / B.6)
+fixj:grp archimate:aggregation fixj:r1 ~ fixj:r14 {| a archimate:Relationship ; archimate:identifier "fixj-r14" |} .
+# T7 element serves a relationship: NOT allowed (rule 5)
+fixj:svc archimate:serving fixj:r1 ~ fixj:r15 {| a archimate:Relationship ; archimate:identifier "fixj-r15" |} .
+# T8 relationship associated with a relationship: NOT allowed (rule 1)
+fixj:r1 archimate:association fixj:r3 ~ fixj:r16 {| a archimate:Relationship ; archimate:identifier "fixj-r16" |} .
+# T10 relationship associated with an element: allowed
+fixj:r1 archimate:association fixj:act ~ fixj:r17 {| a archimate:Relationship ; archimate:identifier "fixj-r17" |} .
+# T3b each hop passes Level 2, but BusinessProcess -> ApplicationProcess triggering is derived-only (rule 3)
+fixj:ap a archimate:ApplicationProcess ; archimate:identifier "fixj-ap" ; archimate:name "ap" .
+fixj:jPath a archimate:Junction ; archimate:identifier "fixj-jPath" ; archimate:name "jPath" .
+fixj:p2 archimate:triggering fixj:jPath ~ fixj:r18 {| a archimate:Relationship ; archimate:identifier "fixj-r18" |} .
+fixj:jPath archimate:triggering fixj:ap ~ fixj:r19 {| a archimate:Relationship ; archimate:identifier "fixj-r19" |} .
+# T11 two contiguous junctions, valid realization path
+fixj:jA a archimate:Junction ; archimate:identifier "fixj-jA" ; archimate:name "jA" .
+fixj:jB a archimate:Junction ; archimate:identifier "fixj-jB" ; archimate:name "jB" .
+fixj:f1 archimate:realization fixj:jA ~ fixj:r20 {| a archimate:Relationship ; archimate:identifier "fixj-r20" |} .
+fixj:jA archimate:realization fixj:jB ~ fixj:r21 {| a archimate:Relationship ; archimate:identifier "fixj-r21" |} .
+fixj:jB archimate:realization fixj:svc ~ fixj:r22 {| a archimate:Relationship ; archimate:identifier "fixj-r22" |} .
+# T12 junction composed by a non-composite element: not allowed (Table 21)
+fixj:act archimate:composition fixj:jA ~ fixj:r23 {| a archimate:Relationship ; archimate:identifier "fixj-r23" |} .

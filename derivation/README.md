@@ -11,8 +11,8 @@ and SPARQL rules that consume what it produces. Everything needed to use this is
 | `../tools/relationships2axioms.py` | generator; reads the tables, writes everything marked generated below. |
 | `archimate_derivation_axioms.ttl` | *generated.* **Load this.** Relationship letters, categories, and the permitted matrix in both forms. |
 | `archimate_derivation_strengths.ttl` | the B.2.2 / B.3.3 strength orderings as integers. Load this — the weakest-link rules compare them. |
-| `archimate_derivation_provenance.ttl` | terms recording where a derived relationship came from. Load if you want that recorded. |
-| `archimate_derivation_rules.ttl` | DR1–DR8 and PDR1–PDR12 as SPARQL CONSTRUCT rules. |
+| `archimate_derivation_provenance.ttl` | terms recording where a derived relationship came from. Load this — every rule writes them. |
+| `archimate_derivation_rules.ttl` | DR1–DR8 and PDR1–PDR12 as SPARQL 1.2 CONSTRUCT rules writing RDF 1.2 reifiers. |
 | `conformance/fixture-direct.ttl` | *generated.* The direct relationships as type-level instance data. **Test data — never load into a working repository.** |
 | `conformance/fixture-derived.ttl` | *generated.* The derived relationships, same shape. Test data. |
 
@@ -29,7 +29,7 @@ python3 tools/relationships2axioms.py derivation/relationships.xml derivation/co
    permitted matrix the rules match against.
 3. `derivation/archimate_derivation_strengths.ttl` — **required.** Without it the weakest-link
    premises never bind and DR2/PDR7 derive nothing, with no error.
-4. `derivation/archimate_derivation_provenance.ttl` — optional; needed only to record provenance.
+4. `derivation/archimate_derivation_provenance.ttl` — declares the provenance terms every rule writes.
 5. `derivation/archimate_derivation_rules.ttl`
 6. your model data
 
@@ -55,7 +55,9 @@ ASK { archi:ApplicationComponent archi:permitsRealization archi:ApplicationProce
 ```
 
 `archi:permittedBy` maps a relation to the predicate carrying its permissions, so one generic query can
-look up permission for whatever relation it is handling.
+look up permission for whatever relation it is handling. `archi:permittedDirectlyBy` does the same for the direct
+half; `validation/archimate_validation_relationships.ttl` uses it to hold every drawn relationship to
+`permitsDirect`.
 
 ## Valid and potential derivations
 
@@ -64,33 +66,56 @@ asserting what they produce. **PDR1–PDR12** are potential — B.3 says a poten
 relevant but may also be wrong… it is up to the modeler to decide". Asserting a PDR result without a
 modeller's judgement asserts something the specification does not sanction.
 
+The rules respect that difference in what they write. A valid rule **asserts** the derived triple and
+reifies it; a potential rule only **reifies** it, so the suggestion is recorded without entering the
+model. A modeller accepts a suggestion by asserting the triple its reifier reifies. Unasserted
+suggestions also never chain into further derivations.
+
 `archimate:confidence` records which a given derived relationship was:
 `archimate:ValidDerivation` or `archimate:PotentialDerivation`.
 
 ## What a rule records about what it derived
 
-Every rule annotates the derived relationship's quoted triple with four things, so a derivation can
-be explained and undone without re-running anything:
+The rules are SPARQL 1.2 and need an RDF 1.2 engine (Apache Jena 6). Every derived relationship is a
+named **RDF 1.2 reifier** of its triple, typed `archimate:Relationship` with an `archimate:identifier`
+like any drawn relationship, and carries four provenance terms, so a derivation can be explained and
+undone without re-running anything:
 
 | term | value |
 |---|---|
 | `archimate:confidence` | `archimate:ValidDerivation` or `archimate:PotentialDerivation` |
 | `archimate:derivationRule` | the rule's own IRI, e.g. `deriv:DR2_StructuralChain` |
-| `archimate:derivedFrom` | the **quoted source triples** the rule matched — one per premise |
+| `archimate:derivedFrom` | the **reifiers of the premise relationships** the rule matched — one per premise |
 | `archimate:description` | a human-readable note |
 
 The first three are IRIs rather than strings, which is what makes them useful. `derivationRule` can
 be matched exactly instead of by substring — `"PDR1"` is a prefix of `PDR10`, `PDR11` and `PDR12` —
 and it joins to the rule's own label and comment. `derivedFrom` names the specific relationships the
-derivation consumed, not their types, so a modeller reviewing a suggestion can be shown exactly why
-it was proposed:
+derivation consumed, by their own IRIs, so a modeller reviewing a suggestion can be shown exactly why
+it was proposed — even where two relationships share one triple:
 
 ```sparql
-# Which edges justified this derived relationship?
-SELECT ?ss ?pp ?oo WHERE {
-  << ?s ?p ?o >> archimate:derivedFrom << ?ss ?pp ?oo >> .
+# Which relationships justified this derived relationship?
+SELECT ?premise ?ss ?pp ?oo WHERE {
+  ?derived rdf:reifies <<( ?s ?p ?o )>> ;
+           archimate:derivedFrom ?premise .
+  ?premise rdf:reifies <<( ?ss ?pp ?oo )>> .
 }
 ```
+
+Reifier IRIs are deterministic, `urn:archimate:derived:<sha1>` over the conclusion, the rule and the
+premises, with identifier `derived_<sha1>`. Re-running a rule writes nothing new, and two chains that
+reach the same conclusion are two reifiers of one triple, each with its own `derivedFrom`.
+
+**Scope.** The rules are whole-graph: run to a fixpoint over a large model, chained derivations grow
+quadratically. Run them over a bounded subgraph, or search from a given source to a given target.
+
+## Direct and derived relationships in validation
+
+Level 2 (`validation/archimate_validation_metamodel.ttl`) is the **direct** metamodel — what a modeller
+may draw — so it judges only drawn relationships. A relationship Appendix B permits only as a derivation
+(lowercase in `relationships.xml`) would otherwise be rejected for not being drawable. Derived
+relationships face core (Level 1) and the Appendix B matrix (Level 3).
 
 ## Restrictions as positive premises
 
@@ -108,7 +133,10 @@ are permitted — so requiring the permission is enough:
 ## Using the fixtures as a conformance oracle
 
 Load `archimate_derivation_axioms.ttl` plus `conformance/fixture-direct.ttl`, run the rules, and diff
-the inferred relationships against `conformance/fixture-derived.ttl`:
+the inferred relationships against `conformance/fixture-derived.ttl`. "Inferred" means the asserted
+triples the valid rules add **plus** the triples the potential rules only reify
+(`?r rdf:reifies <<( ?s ?p ?o )>>` with `archimate:confidence archimate:PotentialDerivation`), since
+potential derivations are no longer asserted:
 
 | outcome | meaning |
 |---|---|

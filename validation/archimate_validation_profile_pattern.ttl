@@ -71,6 +71,9 @@
 ### 1. Three-Declaration Coherence
 
 ## 1.1 The marker and the subclass axiom must name the same parent.
+# For a relationship profile the marker names the relationship TYPE (a
+# property, e.g. archimate:flow), and the subclass axiom names
+# archimate:Relationship — see section 5.
 # archimate:profileSpecialization carries no OWL semantics — rdfs:subClassOf
 # does the inferential work. A marker without the matching direct subclass
 # axiom is a profile that LOOKS discoverable but inherits nothing.
@@ -79,11 +82,17 @@ avpat:ProfileDeclarationCoherence rdf:type sh:NodeShape ;
     rdfs:label "Profile marker and rdfs:subClassOf must agree" ;
     sh:sparql [
         sh:prefixes <https://purl.org/archimate/validation/profile-pattern> ;
-        sh:message "A class carrying archimate:profileSpecialization must also declare rdfs:subClassOf to the same parent — the marker is annotation-only and inherits nothing by itself" ;
+        sh:message "A class carrying archimate:profileSpecialization must also declare rdfs:subClassOf to the same parent (or, for a relationship profile whose marker names a relationship type, rdfs:subClassOf archimate:Relationship) — the marker is annotation-only and inherits nothing by itself" ;
         sh:select """
             SELECT $this ?value WHERE {
                 $this archimate:profileSpecialization ?value .
                 FILTER NOT EXISTS { $this rdfs:subClassOf ?value }
+                # A relationship profile's marker names a property, which cannot be a superclass;
+                # its subclass axiom names archimate:Relationship instead (see section 5).
+                FILTER NOT EXISTS {
+                    FILTER(?value IN (archimate:assignment, archimate:aggregation, archimate:composition, archimate:realization, archimate:serving, archimate:access, archimate:influence, archimate:association, archimate:triggering, archimate:flow, archimate:specialization))
+                    $this rdfs:subClassOf archimate:Relationship .
+                }
             }
         """
     ] .
@@ -256,6 +265,59 @@ avpat:ProfileAspectTargetsProfileClass rdf:type sh:NodeShape ;
                 ?aspect rdfs:subPropertyOf archimate:profileAspect .
                 $this ?aspect ?value .
                 FILTER NOT EXISTS { ?value archimate:profileSpecialization ?parent }
+            }
+        """
+    ] .
+
+
+### 5. Relationship Profiles
+
+## 5.1 A relationship profile names exactly the kind of concept it profiles.
+# A relationship's ArchiMate type is the predicate of the triple its reifier
+# reifies, not a class, so a relationship profile is declared as
+#
+#   ex:DataTransfer rdf:type owl:Class , sh:NodeShape ;
+#       rdfs:subClassOf archimate:Relationship ;
+#       archimate:profileSpecialization archimate:flow .
+#
+# and a sub-profile names its parent profile in the marker, as elements do.
+# Two ways to get this wrong, one sh:sparql each:
+# - subclassing archimate:Relationship without the marker chain reaching one
+#   of the eleven concrete relationship types: a profile of "any
+#   relationship", which ArchiMate does not have, and which the instance check
+#   in archimate_validation_core.ttl (4.5) cannot type-check;
+# - a marker chain reaching a relationship type on a class that also
+#   subclasses an ArchiMate class other than Relationship (or its
+#   superclasses), e.g. an element class: its instances would be both an
+#   element and a relationship.
+# The eleven types are listed inline (FILTER IN; SHACL forbids VALUES in a
+# SPARQL constraint) because the data graph of a
+# meta-validation run holds the profile TBox, not the ontology.
+avpat:ProfileRelationshipType rdf:type sh:NodeShape ;
+    sh:targetSubjectsOf archimate:profileSpecialization ;
+    rdfs:label "Relationship profile must name one relationship type" ;
+    sh:sparql [
+        sh:prefixes <https://purl.org/archimate/validation/profile-pattern> ;
+        sh:message "A relationship profile (rdfs:subClassOf archimate:Relationship) must name the relationship type it specializes — archimate:profileSpecialization pointing at one of the eleven concrete relationship properties, directly or through its parent profile" ;
+        sh:select """
+            SELECT $this WHERE {
+                $this rdfs:subClassOf archimate:Relationship .
+                FILTER NOT EXISTS {
+                    $this archimate:profileSpecialization+ ?type .
+                    FILTER(?type IN (archimate:assignment, archimate:aggregation, archimate:composition, archimate:realization, archimate:serving, archimate:access, archimate:influence, archimate:association, archimate:triggering, archimate:flow, archimate:specialization))
+                }
+            }
+        """
+    ] , [
+        sh:prefixes <https://purl.org/archimate/validation/profile-pattern> ;
+        sh:message "A relationship profile must not also subclass an element or other ArchiMate class — its instances would be both a relationship and something else" ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this archimate:profileSpecialization+ ?type .
+                FILTER(?type IN (archimate:assignment, archimate:aggregation, archimate:composition, archimate:realization, archimate:serving, archimate:access, archimate:influence, archimate:association, archimate:triggering, archimate:flow, archimate:specialization))
+                $this rdfs:subClassOf ?value .
+                FILTER(STRSTARTS(STR(?value), "https://purl.org/archimate#"))
+                FILTER(?value NOT IN (archimate:Relationship, archimate:Concept, archimate:ArchiMate))
             }
         """
     ] .

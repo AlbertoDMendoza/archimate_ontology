@@ -125,3 +125,39 @@ fixbad:AspectToNonProfile rdf:type owl:Class ;
     archimate:profileSpecialization archimate:BusinessActor ;
     fixbad:badAspect fixbad:PlainClass ;
     rdfs:label "bad: aspect pointer at a non-profile class" .
+
+## Relationship profiles. The marker names a relationship TYPE (a property);
+## the subclass axiom names archimate:Relationship.
+
+## Well-formed relationship profile and sub-profile: must report nothing.
+fixbad:RelGood rdf:type owl:Class ;
+    rdfs:subClassOf archimate:Relationship ;
+    archimate:profileSpecialization archimate:flow ;
+    rdfs:label "good: relationship profile of flow" .
+fixbad:RelGoodChild rdf:type owl:Class ;
+    rdfs:subClassOf fixbad:RelGood , archimate:Relationship ;
+    archimate:profileSpecialization fixbad:RelGood ;
+    rdfs:label "good: relationship sub-profile" .
+
+## Must violate avpat:ProfileRelationshipType (no type): subclasses
+## Relationship, but the marker names Relationship itself rather than one of
+## the eleven relationship types.
+fixbad:RelNoType rdf:type owl:Class ;
+    rdfs:subClassOf archimate:Relationship ;
+    archimate:profileSpecialization archimate:Relationship ;
+    rdfs:label "bad: relationship profile without a type" .
+
+## Must violate avpat:ProfileRelationshipType (mixed kind): a flow profile
+## that is also a BusinessActor.
+fixbad:RelAlsoElement rdf:type owl:Class ;
+    rdfs:subClassOf archimate:Relationship , archimate:BusinessActor ;
+    archimate:profileSpecialization archimate:flow ;
+    rdfs:label "bad: relationship profile that is also an element" .
+
+## Must violate avpat:ProfileDeclarationCoherence: marker names flow, but
+## the class subclasses Concept rather than Relationship. (Concept still
+## names an ArchiMate primitive, so ProfileNamesItsPrimitive stays quiet.)
+fixbad:RelNoRelationshipBase rdf:type owl:Class ;
+    rdfs:subClassOf archimate:Concept ;
+    archimate:profileSpecialization archimate:flow ;
+    rdfs:label "bad: flow profile not under Relationship" .

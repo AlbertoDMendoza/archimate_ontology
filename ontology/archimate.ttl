@@ -16,10 +16,10 @@
 # Validation files import this ontology via: owl:imports <https://purl.org/archimate/owl> .
 <https://purl.org/archimate/owl> rdf:type owl:Ontology ;
     owl:versionInfo "Beta" ;
-    rdfs:label "ArchiMate Ontology - RDF-Star Edition" ;
-    rdfs:comment "An RDF-Star compliant ontology for the ArchiMate modeling language with relationship metadata support." ;
+    rdfs:label "ArchiMate Ontology - RDF 1.2 Edition" ;
+    rdfs:comment "An RDF 1.2 ontology for the ArchiMate modeling language. Each relationship is a named reifier of the triple it describes, so it carries its own identity and metadata." ;
     dct:title "ArchiMate Ontology" ;
-    dct:description "An RDF-Star based ontology for the ArchiMate modeling language supporting relationship attributes." ;
+    dct:description "An RDF 1.2 based ontology for the ArchiMate modeling language, using triple terms and reifiers for relationship identity and attributes." ;
     dct:creator "Alberto D. Mendoza" ;
     dct:publisher <https://purl.org/archimate> ;
     dct:contributor [
@@ -28,15 +28,15 @@
         foaf:weblog <https://albertodmendoza.net>
     ] ;
     dct:created "2024-06-14"^^xsd:date ;
-    dct:modified "2026-10-20"^^xsd:date ;
+    dct:modified "2026-11-29"^^xsd:date ;
     dct:license <http://www.apache.org/licenses/LICENSE-2.0> ;
     dct:source <https://pubs.opengroup.org/architecture/archimate3-doc/> ;
-    dct:rights "Class and property definitions are derived from the ArchiMate(R) 3.2 Specification, Copyright (C) 2012-2023 The Open Group. ArchiMate is a registered trademark of The Open Group. This ontology is an independent formalization, is a derivative work, and is not the official ArchiMate documentation. The Apache 2.0 license applies to the formalization itself -- the class and property structure, IRIs, RDF-Star design, and the axioms and shapes distributed alongside it -- and not to the underlying specification text."@en .
+    dct:rights "Class and property definitions are derived from the ArchiMate(R) 3.2 Specification, Copyright (C) 2012-2023 The Open Group. ArchiMate is a registered trademark of The Open Group. This ontology is an independent formalization, is a derivative work, and is not the official ArchiMate documentation. The Apache 2.0 license applies to the formalization itself -- the class and property structure, IRIs, RDF 1.2 reifier design, and the axioms and shapes distributed alongside it -- and not to the underlying specification text."@en .
 
 # NOTES 
 # Ontology file now 100% complete with ArchiMate 3.2 spec --61 elements, 11 relationships, relationship connectors (junctions). 
 # SKOS file contains definitions only (no framework structure).
-# ArchiMate Relationships leverage RDF-Star which supports relationship attributes.
+# ArchiMate relationships are RDF 1.2 reifiers, which carry relationship identity and attributes.
 # Element Specializations are separate classes created via specialization relationships.
 # Profiles are user-defined element subtypes modeled as OWL subclasses; SHACL shapes for profile-specific constraints are in archimate_validation_profiles.ttl.
 # SHACL validation is separated into its own files (see validation/ directory).
@@ -57,57 +57,81 @@
 # Labels (rdfs:label): Title Case or Natural Language
 #	Example: "Business Actor", "Assignment"
 #
-# 2) RDF-STAR FOR RELATIONSHIP METADATA
-# ArchiMate relationships can have metadata attributes (e.g., accessType for Access,
-# influenceModifier for Influence). In traditional RDF, this requires reification which creates
-# verbose, complex models. RDF-Star solves this elegantly using quoted triples.
+# 2) RDF 1.2 REIFIERS FOR RELATIONSHIPS
+# An ArchiMate relationship is more than an edge: it has its own identifier, name and documentation,
+# it can carry attributes (accessType on Access, influenceModifier on Influence, isDirected on
+# Association), and it can itself be the source or target of another relationship (Appendix B.6).
+# A plain triple has none of that. RDF 1.2 gives the triple a reifier: a resource that stands for one
+# occurrence of the statement and can be described like any other resource.
 #
 # Design pattern:
-# - Elements (BusinessActor, Node, etc.) → OWL Classes → can be instantiated
-# - Relationships (assignment, composition, etc.) → OWL Properties → connect instances  
-# - Relationship metadata → RDF-Star annotations → describe relationship instances
+# - Elements (BusinessActor, Node, etc.)        → OWL classes → instances are IRIs
+# - Relationship types (assignment, access, ...) → OWL object properties → the asserted triple
+# - Relationship instances                       → named reifiers, typed archimate:Relationship,
+#                                                   linked to the triple by rdf:reifies
 #
 # Example usage:
-#   # Define elements as class instances
 #   :Actor1 a archimate:BusinessActor ;
 #       archimate:identifier "actor_001" ;
-#       archimate:name "Sales Department" ;
-#       archimate:documentation "Primary sales organization responsible for order processing" .
-#   
+#       archimate:name "Sales Department" .
+#
 #   :Process1 a archimate:BusinessProcess ;
 #       archimate:identifier "proc_001" ;
-#       archimate:name "Handle Order" ;
-#       archimate:documentation "End-to-end order processing workflow" .
-#   
+#       archimate:name "Handle Order" .
+#
 #   :CustomerData a archimate:BusinessObject ;
 #       archimate:identifier "obj_001" ;
-#       archimate:name "Customer Data" ;
-#       archimate:documentation "Customer information repository" .
-#   
-#   # Create a simple relationship (property)
-#   :Actor1 archimate:assignment :Process1 .
-#   
-#   # Add metadata to the relationship using RDF-Star quoted triples
-#   <<:Actor1 archimate:assignment :Process1>>
+#       archimate:name "Customer Data" .
+#
+#   # Assert the relationship and name its reifier in one statement (annotation syntax)
+#   :Actor1 archimate:assignment :Process1 ~ :rel_001 {|
+#       a archimate:Relationship ;
 #       archimate:identifier "rel_001" ;
-#       archimate:name "Sales Assignment" ;
-#       archimate:documentation "Primary assignment for order processing" .
-#   
-#   # Example with access relationship metadata
-#   :Process1 archimate:access :CustomerData .
-#   
-#   <<:Process1 archimate:access :CustomerData>>
+#       archimate:name "Sales Assignment" |} .
+#
+#   :Process1 archimate:access :CustomerData ~ :rel_002 {|
+#       a archimate:Relationship ;
 #       archimate:identifier "rel_002" ;
 #       archimate:name "Customer Data Access" ;
-#       archimate:documentation "Process reads customer information" ;
-#       archimate:accessType "read" .
+#       archimate:accessType "read" |} .
+#
+# The annotation syntax is shorthand. It produces exactly these triples:
+#   :Process1 archimate:access :CustomerData .
+#   :rel_002 rdf:reifies <<( :Process1 archimate:access :CustomerData )>> ;
+#       a archimate:Relationship ;
+#       archimate:identifier "rel_002" ; ...
+#
+# Rules of the pattern:
+# - ALWAYS NAME THE REIFIER. Write `~ :rel_id`. In RDF 1.2, `<< s p o >>` with no name mints a fresh
+#   blank node every time it appears, so two separate `<< s p o >>` blocks describe two different
+#   relationships, not one. (Under RDF-star, which v2-beta used, `<< s p o >>` named the triple itself.
+#   The syntax looks the same and means something different.)
+# - THE REIFIER IS THE RELATIONSHIP. Its IRI is what other statements point at: a Model's
+#   archimate:hasConcept, a Grouping that aggregates the relationship, an association whose target is a
+#   relationship, and derivation provenance.
+# - THE PROPERTY IS THE TYPE. A relationship's ArchiMate type is the predicate of the triple it
+#   reifies. There are no Assignment/Serving/... classes to keep in step with the properties.
+# - ONE TRIPLE, MANY RELATIONSHIPS. Two flows between the same pair of elements are two reifiers of one
+#   triple, each with its own identifier and name. RDF-star collapsed them into one.
+# - REIFYING IS NOT ASSERTING. `:r rdf:reifies <<( s p o )>>` on its own does not put `s p o` in the
+#   graph. A relationship drawn in a model is asserted as well, which is what the annotation syntax
+#   does. A reifier whose triple is not asserted describes a relationship that is proposed but not in
+#   the model (the derivation tooling uses this for potential derivations).
+# - DELETING A RELATIONSHIP deletes its reifier's statements. Retract the triple only when no other
+#   reifier still reifies it.
 #
 # Why this works:
-# - Relationships remain clean OWL properties (no reification overhead)
-# - Metadata is attached directly to relationship instances via <<...>> syntax
-# - Supports all ArchiMate relationship attributes (accessType, influenceModifier, etc.).
-# - Compatible with standard SPARQL queries and OWL reasoning
-# - Junction elements can reference relationships using the same pattern
+# - Relationship types stay plain OWL properties: the subproperty hierarchy, SPARQL paths and the
+#   derivation rules all keep reading the asserted triples.
+# - Relationship instances get real identity, so ArchiMate's relationships-on-relationships, multiple
+#   relationships of one type between one pair, and exchange-format identifiers all round-trip.
+# - rdf:reifies is the formal link between the two representations, replacing the convention RDF-star
+#   relied on (see the dual-representation note under archimate:Relationship).
+# - Junctions are elements of the graph like any other: a relationship to or from a junction is an
+#   ordinary reified triple whose subject or object is the junction.
+#
+# Tooling: RDF 1.2 Turtle and SPARQL 1.2 are required. Apache Jena 6 parses and queries them.
+# RDF-star-only stores (RDF4J 4.x, GraphDB 10.x) and rdflib 7.x reject the syntax.
 #
 #
 # 3) SPECIALIZATION vs PROFILE SPECIALIZATION
@@ -123,7 +147,9 @@
 #   archimate:profileSpecialization (owl:AnnotationProperty)
 #       Class-level declaration for the profile pattern.
 #       Links a profile CLASS to the ArchiMate element CLASS it specializes
-#       (e.g., rdbs:Table profileSpecialization archimate:DataObject).
+#       (e.g., rdbs:Table profileSpecialization archimate:DataObject), or to the
+#       relationship PROPERTY a relationship profile specializes
+#       (e.g., ex:DataTransfer profileSpecialization archimate:flow).
 #       Not an ArchiMate relationship — it is a meta-ontology annotation
 #       that marks a class as a domain-specific profile. Ignored by OWL
 #       reasoners and derivation rules; OWL inference is handled by
@@ -144,6 +170,8 @@
 # - The profile class IS the shape (implicit target pattern) — no separate shape needed
 # - Profile shapes can define domain-specific properties (e.g. dateOfBirth, email)
 # - Profiles nest naturally: Employee → Person → BusinessActor
+# - Relationships take profiles too: a profile class subclasses archimate:Relationship and its
+#   marker names the relationship type (archimate:flow); instances are reifiers typed with it
 #
 # See ontology/archimate_profile.ttl for the property definition.
 # See ontology/archimate_profile_examples.ttl for example profile definitions.
@@ -178,7 +206,7 @@ archimate:Model rdf:type owl:Class ;
 archimate:hasConcept rdf:type owl:ObjectProperty ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
     rdfs:label "has concept" ;
-    rdfs:comment "Links a Model to an element or relationship it contains. For relationships (which are RDF-star quoted-triple subjects, not plain IRI subjects -- see the RDF-Star design note above), the object is the quoted triple, e.g. :model1 archimate:hasConcept <<:s archimate:realization :o>> ." ;
+    rdfs:comment "Links a Model to an element or relationship it contains. A relationship is named by its reifier IRI (see the RDF 1.2 design note above), e.g. :model1 archimate:hasConcept :rel_001 ." ;
     rdfs:domain archimate:Model ;
     rdfs:range archimate:Concept .
 
@@ -247,7 +275,7 @@ archimate:documentation rdf:type owl:DatatypeProperty ;
 #
 #   2. Relationship properties (Section 3.4) — spec-defined, constrained-vocabulary
 #      properties (accessType, influenceModifier, isDirected). These are
-#      typed owl:DatatypeProperty used as RDF-Star annotations on quoted triples.
+#      typed owl:DatatypeProperty stated on the relationship's reifier.
 #      They must NOT be routed through hasProperty: doing so loses SHACL enforcement
 #      of allowed values and makes SPARQL queries fragile.
 #
@@ -273,14 +301,51 @@ archimate:propertyKey rdf:type owl:DatatypeProperty ;
 archimate:propertyValue rdf:type owl:DatatypeProperty ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
     rdfs:label "Property Value" ;
-    rdfs:comment "The string value of a user-defined concept property." ;
+    rdfs:comment "A value of a user-defined concept property, in its lexical form. Not functional: the Exchange Format repeats a property's value, one per xml:lang, so a Property may hold several, each a plain string or an rdf:langString." ;
     rdfs:domain archimate:Property ;
-    rdfs:range xsd:string .
+    rdfs:range rdfs:Literal .
+
+archimate:PropertyDefinition rdf:type owl:Class ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Property Definition" ;
+    rdfs:comment "The declaration of a user-defined property: its identifier, its name and the data type of its values. Corresponds to the propertyDefinition of the ArchiMate Model Exchange File Format. One definition serves every Property that follows it, and may exist without any. It is not an ArchiMate concept, so it has its own identifier and name properties rather than archimate:identifier and archimate:name, whose domain is Concept." ;
+    rdfs:subClassOf archimate:Attribute .
+
+archimate:hasPropertyDefinition rdf:type owl:ObjectProperty ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "has Property Definition" ;
+    rdfs:comment "The definition a user-defined concept property follows. Optional: a Property without one is an untyped string named by its propertyKey." ;
+    rdfs:domain archimate:Property ;
+    rdfs:range archimate:PropertyDefinition ;
+    rdf:type owl:FunctionalProperty .
+
+archimate:propertyDefinitionIdentifier rdf:type owl:DatatypeProperty ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Property Definition Identifier" ;
+    rdfs:comment "The identifier of a property definition, unique within its model." ;
+    rdfs:domain archimate:PropertyDefinition ;
+    rdfs:range xsd:string ;
+    rdf:type owl:FunctionalProperty .
+
+archimate:propertyDefinitionName rdf:type owl:DatatypeProperty ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Property Definition Name" ;
+    rdfs:comment "The name of a property definition. Supports multiple languages: one rdf:langString value per distinct xml:lang." ;
+    rdfs:domain archimate:PropertyDefinition ;
+    rdfs:range rdfs:Literal .
+
+archimate:propertyDataType rdf:type owl:DatatypeProperty ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Property Data Type" ;
+    rdfs:comment "The data type of a property definition's values, one of the six of the ArchiMate Model Exchange File Format: string, boolean, currency, date, time, number. It describes the values; propertyValue keeps them in their lexical form." ;
+    rdfs:domain archimate:PropertyDefinition ;
+    rdfs:range xsd:string ;
+    rdf:type owl:FunctionalProperty .
 
 archimate:hasProperty rdf:type owl:ObjectProperty ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
     rdfs:label "has Property" ;
-    rdfs:comment "Attaches one or more user-defined key-value properties to any ArchiMate concept. Domain is Concept, so this applies to both elements (directly) and relationships (via RDF-Star quoted triples)." ;
+    rdfs:comment "Attaches one or more user-defined key-value properties to any ArchiMate concept. Domain is Concept, so this applies to both elements (directly) and relationships (on the relationship's reifier)." ;
     rdfs:domain archimate:Concept ;
     rdfs:range archimate:Property .
 
@@ -292,22 +357,33 @@ archimate:Element rdf:type owl:Class ;
     rdfs:subClassOf archimate:Concept .
 
 # DESIGN NOTE: Dual Representation of Relationships
-# 
-# archimate:Relationship exists as an owl:Class solely for metadata inheritance purposes.
-# It is a subclass of archimate:Concept, which means relationship instances can carry
-# the universal Concept properties: identifier, name, and documentation.
 #
-# The actual ArchiMate relationship types (assignment, serving, realization, etc.) are
-# declared separately as owl:ObjectProperty under four base property hierarchies:
+# A relationship has two faces, and the ontology models each with the construct that fits it.
+#
+# Its TYPE is an owl:ObjectProperty under one of four abstract base properties:
 #   - archimate:structuralRelationship (assignment, aggregation, composition, realization)
 #   - archimate:dependencyRelationship (serving, access, influence, association)
 #   - archimate:dynamicRelationship (triggering, flow)
 #   - archimate:otherRelationship (specialization)
+# The asserted triple `s p o` uses that property, so subproperty reasoning, SPARQL property
+# paths and the derivation rules see relationships as ordinary edges.
 #
-# There is no formal OWL axiom connecting these two representations. This is intentional:
-# OWL domain/range on properties are inference axioms, not constraints, and declaring
-# narrow types causes incorrect inferences for cross-layer patterns. Relationship validity
-# is enforced by SHACL (Levels 2 and 3), not OWL class reasoning.
+# Its INSTANCE is an RDF 1.2 reifier typed archimate:Relationship. archimate:Relationship is a
+# subclass of archimate:Concept, so the reifier carries identifier, name and documentation, plus
+# the type-specific attributes (accessType, influenceModifier, isDirected).
+#
+# rdf:reifies connects the two: `:rel rdf:reifies <<( s p o )>>`. A relationship's type is the
+# predicate of the triple term its reifier reifies; SPARQL 1.2 reads it with
+# `?rel rdf:reifies ?t . BIND(PREDICATE(?t) AS ?type)`, or with the pattern
+# `?rel rdf:reifies <<( ?s ?type ?o )>>`. Under RDF-star (v2-beta) there was no such link: the
+# quoted triple stood in for the instance by convention, and could not tell two relationships of
+# the same type between the same pair apart.
+#
+# No OWL axiom types relationships from the property side, and that stays intentional. OWL
+# domain/range on properties are inference axioms, not constraints, and declaring narrow types
+# causes incorrect inferences for cross-layer patterns. Relationship validity is enforced by SHACL
+# (Levels 2 and 3), not OWL class reasoning. SHACL also checks that every archimate:Relationship
+# reifies exactly one triple whose predicate is a concrete relationship property.
 #
 # For the same reason every relationship property, including the four abstract base
 # properties, has domain and range archimate:Concept rather than archimate:Element.
@@ -316,11 +392,13 @@ archimate:Element rdf:type owl:Class ;
 # relationship) and at a junction. Under RDFS entailment a domain or range of Element would
 # type those relationships and junctions as elements. Which concepts a relationship may
 # actually connect is checked by SHACL. Element, Relationship and RelationshipConnector are
-# disjoint.
+# disjoint. A relationship that starts or ends at another relationship names that
+# relationship's reifier IRI, e.g. `:group1 archimate:aggregation :rel_001 ~ :rel_007 {| ... |}`.
 #
-# RDF-Star bridges the two representations: <<subject property object>> quoted triples
-# allow relationship metadata (name, identifier, accessType, etc.) to be attached to
-# property-as-predicate usages without reification overhead.
+# ALTERNATIVE CONSIDERED: one class per relationship type
+# An archimate:Assignment class (and ten more) could type each reifier directly. It was not
+# adopted: the class would duplicate what the reified triple's predicate already says, and the two
+# could disagree. The predicate is the single source of truth.
 #
 # ALTERNATIVE CONSIDERED: OWL 2 Punning
 # OWL 2 DL permits a URI to be used as both an owl:Class and an owl:ObjectProperty
@@ -339,7 +417,7 @@ archimate:Element rdf:type owl:Class ;
 # - Punning is legal in OWL 2 DL but handled inconsistently across reasoners (e.g.,
 #   Pellet supports it; HermiT may produce unexpected inferences).
 # - The added complexity is not justified given that SHACL handles all validation.
-# - RDF-Star already solves the metadata problem that punning would partially address.
+# - rdf:reifies already links each relationship instance to its type.
 # - The current dual representation is simpler, more portable, and easier to maintain.
 #
 # If a future use case requires reasoner-level introspection of relationship types as
@@ -349,15 +427,15 @@ archimate:Element rdf:type owl:Class ;
 archimate:Relationship rdf:type owl:Class ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
     rdfs:label "Relationship" ;
-    archimate:abstract true ;
-    rdfs:comment """A relationship between two ArchiMate concepts, modeled as an owl:Class for
-    metadata inheritance purposes (identifier, name, documentation via archimate:Concept). 
-    The actual relationship types (assignment, serving, realization, etc.) are declared as 
-    owl:ObjectProperty under structuralRelationship, dependencyRelationship, dynamicRelationship, 
-    and otherRelationship. There is no formal OWL axiom connecting these two representations — 
-    this is intentional. Relationship validity is enforced by SHACL. RDF-Star quoted triples 
-    <<s p o>> bridge the two by allowing property-as-predicate usages to carry metadata. 
-    See block comment above for full design rationale and the punning alternative considered.""" ;
+    rdfs:comment """A relationship between two ArchiMate concepts. Each instance is an RDF 1.2
+    reifier: it reifies exactly one triple whose predicate is one of the concrete relationship
+    properties (assignment, serving, realization, etc.), and that predicate is the relationship's
+    type. As an archimate:Concept it carries identifier, name and documentation; it also carries the
+    type-specific attributes accessType, influenceModifier and isDirected. Model it with Turtle
+    annotation syntax, which asserts the triple and names the reifier in one statement:
+    :a archimate:serving :b ~ :rel_1 {| a archimate:Relationship ; archimate:name "..." |} .
+    No OWL axiom connects the class to the properties; SHACL enforces the link. See the block
+    comments above for the full design rationale and the alternatives considered.""" ;
     rdfs:subClassOf archimate:Concept .
 
 archimate:RelationshipConnector rdf:type owl:Class ;
@@ -575,6 +653,99 @@ archimate:ImplementationAndMigrationLayer rdf:type owl:Class ;
 
 
 ### 2. ArchiMate Elements
+
+#### 2.0 Generic Metamodel Concepts (ArchiMate 4 compatibility)
+#
+# ArchiMate 3.2 defines generic behaviour and structure elements (Figures 4 and 12) that each layer
+# specializes (the note at Figure 5): a business, application and technology process are all processes.
+# ArchiMate 4 makes these generic concepts its concrete elements and drops the layer variants. They are
+# declared here as abstract classes above the 3.2 layer elements, under the names ArchiMate 4 gives its
+# elements, so a query written against ArchiMate 4 --
+#     ?x rdf:type/rdfs:subClassOf* archimate:Process
+# -- returns every 3.2 process, profile instances included, from a 3.2 model.
+#
+# A 3.2 model never instantiates them: each is marked archimate:abstract. They have no row in the
+# Appendix B tables (derivation/relationships.xml), so no validation result changes.
+#
+# Where this ontology already names a generic concept (archimate:CollectiveBehavior for interaction,
+# archimate:ExternalBehavior for service, archimate:ExternalActiveStructure for interface), the
+# specification's name is declared equivalent by subclassing in both directions.
+#
+# The 3.2 elements ArchiMate 4 drops or reclassifies (the interactions, Contract, Representation,
+# Constraint, Gap) keep their 3.2 definitions and are not remapped here.
+
+archimate:Process rdf:type owl:Class ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Process" ;
+    rdfs:comment "Generic process of the ArchiMate 3.2 metamodel (Figure 12): a sequence of behaviours that achieves a specific result. Abstract in 3.2, specialized by the business, application and technology processes; a concrete element in ArchiMate 4." ;
+    archimate:abstract true ;
+    rdfs:subClassOf archimate:InternalBehavior .
+archimate:BusinessProcess rdfs:subClassOf archimate:Process .
+archimate:ApplicationProcess rdfs:subClassOf archimate:Process .
+archimate:TechnologyProcess rdfs:subClassOf archimate:Process .
+
+archimate:Function rdf:type owl:Class ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Function" ;
+    rdfs:comment "Generic function of the ArchiMate 3.2 metamodel (Figure 12): a collection of behaviour based on a chosen set of criteria, such as required resources or competencies. Abstract in 3.2; a concrete element in ArchiMate 4." ;
+    archimate:abstract true ;
+    rdfs:subClassOf archimate:InternalBehavior .
+archimate:BusinessFunction rdfs:subClassOf archimate:Function .
+archimate:ApplicationFunction rdfs:subClassOf archimate:Function .
+archimate:TechnologyFunction rdfs:subClassOf archimate:Function .
+
+archimate:Interaction rdf:type owl:Class ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Interaction" ;
+    rdfs:comment "Generic interaction of the ArchiMate 3.2 metamodel (Figure 12): a unit of collective behaviour performed by two or more internal active structure elements. The specification's name for archimate:CollectiveBehavior. ArchiMate 4 has no interaction element." ;
+    archimate:abstract true ;
+    rdfs:subClassOf archimate:CollectiveBehavior .
+archimate:CollectiveBehavior rdfs:subClassOf archimate:Interaction .
+
+archimate:Event rdf:type owl:Class ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Event" ;
+    rdfs:comment "Generic event of the ArchiMate 3.2 metamodel (Figure 4): a state change. Abstract in 3.2, specialized by the business, application, technology and implementation events; a concrete element in ArchiMate 4." ;
+    archimate:abstract true ;
+    rdfs:subClassOf archimate:BehaviorAspect .
+archimate:BusinessEvent rdfs:subClassOf archimate:Event .
+archimate:ApplicationEvent rdfs:subClassOf archimate:Event .
+archimate:TechnologyEvent rdfs:subClassOf archimate:Event .
+archimate:ImplementationEvent rdfs:subClassOf archimate:Event .
+
+archimate:Collaboration rdf:type owl:Class ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Collaboration" ;
+    rdfs:comment "Generic collaboration of the ArchiMate 3.2 metamodel (Figure 12): an aggregate of two or more internal active structure elements that work together to perform collective behaviour. Abstract in 3.2; a concrete element in ArchiMate 4." ;
+    archimate:abstract true ;
+    rdfs:subClassOf archimate:InternalActiveStructure .
+archimate:BusinessCollaboration rdfs:subClassOf archimate:Collaboration .
+archimate:ApplicationCollaboration rdfs:subClassOf archimate:Collaboration .
+archimate:TechnologyCollaboration rdfs:subClassOf archimate:Collaboration .
+
+archimate:Service rdf:type owl:Class ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Service" ;
+    rdfs:comment "Generic service of the ArchiMate 3.2 metamodel (Figure 4): an explicitly defined exposed behaviour. The specification's name for archimate:ExternalBehavior; a concrete element in ArchiMate 4." ;
+    archimate:abstract true ;
+    rdfs:subClassOf archimate:ExternalBehavior .
+archimate:ExternalBehavior rdfs:subClassOf archimate:Service .
+
+archimate:Interface rdf:type owl:Class ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Interface" ;
+    rdfs:comment "Generic interface of the ArchiMate 3.2 metamodel (Figure 4): a point of access where one or more services are made available to the environment. The specification's name for archimate:ExternalActiveStructure; a concrete element in ArchiMate 4." ;
+    archimate:abstract true ;
+    rdfs:subClassOf archimate:ExternalActiveStructure .
+archimate:ExternalActiveStructure rdfs:subClassOf archimate:Interface .
+
+archimate:Role rdf:type owl:Class ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Role" ;
+    rdfs:comment "The responsibility for performing specific behaviour, to which an actor can be assigned. Generic across the layers in ArchiMate 4; in 3.2 only archimate:BusinessRole specializes it." ;
+    archimate:abstract true ;
+    rdfs:subClassOf archimate:InternalActiveStructure .
+archimate:BusinessRole rdfs:subClassOf archimate:Role .
 
 #### 2.1 Motivation Elements
 
@@ -1233,7 +1404,7 @@ archimate:specialization rdf:type owl:ObjectProperty ;
 archimate:Junction rdf:type owl:Class ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
     rdfs:label "Junction" ;
-    rdfs:comment "Used to connect relationships of the same type. Junctions model logical AND or OR operations when combining or splitting relationships in an ArchiMate model." ;
+    rdfs:comment "A relationship connector that connects relationships of the same type, expressing that all connected elements participate together (and junction) or at least one does (or junction). A path through junctions is allowed between two concepts only if a direct relationship of that type between them is permitted, so a junction cannot create a relationship that would otherwise not be allowed. It connects access, flow, assignment, influence, association, realization, triggering and serving relationships; a plateau, grouping or location may also compose or aggregate it, which states containment and is not one of the relationships it connects (ArchiMate 3.2 Section 5.5.1; Appendix B.6, Table 21)." ;
     rdfs:subClassOf archimate:RelationshipConnector .
 
 archimate:junctionType rdf:type owl:DatatypeProperty ;
@@ -1244,7 +1415,7 @@ archimate:junctionType rdf:type owl:DatatypeProperty ;
     rdfs:range [ rdf:type rdfs:Datatype ;
         owl:oneOf ( "and" "or" ) ] .
 
-#### 3.4 RDF-Star Relationship Metadata Properties
+#### 3.4 Relationship Metadata Properties (stated on the relationship's reifier)
 
 # General Relationship Metadata
 # Note: identifier, name, and documentation are already defined in Section 1.0 as universal properties
@@ -1260,6 +1431,7 @@ archimate:accessType rdf:type owl:DatatypeProperty ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
     rdfs:label "Access Type" ;
     rdfs:comment "Type of access: read, write, readwrite, or unspecified. The Exchange Format writes this attribute differently, so an importer has to map it: its AccessTypeEnum is capitalised (Read, Write, ReadWrite) and it names the unspecified case 'Access', which is also the attribute's default. Read, Write and ReadWrite lower-case directly; Access becomes unspecified. Lower-casing alone is not enough, and because Access is the default it is the value an importer meets most often. Anything outside the four permitted values fails the Access Type Validation shape in validation/archimate_validation_metamodel.ttl." ;
+    rdfs:domain archimate:Relationship ;
     rdfs:range xsd:string .
 
 # Influence Relationship Specific Properties  
@@ -1267,6 +1439,7 @@ archimate:influenceModifier rdf:type owl:DatatypeProperty ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
     rdfs:label "Influence Modifier" ;
     rdfs:comment "The influence modifier, held exactly as the model states it. The Exchange Format types this attribute as a union of a suggested enumeration and an unrestricted string, and annotates the enumeration itself as suggestions: '+', '++', '-', '--' and '0' through '10' are the values it proposes, and any other string is equally valid. It therefore carries no fixed vocabulary to validate against, and no decomposition into a sign and a magnitude: the suggested values mix a polarity scale with an unsigned numeric one. Stored verbatim so that a round trip returns what it was given." ;
+    rdfs:domain archimate:Relationship ;
     rdfs:range xsd:string .
 
 # Association Relationship Specific Properties
@@ -1274,6 +1447,7 @@ archimate:isDirected rdf:type owl:DatatypeProperty ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
     rdfs:label "Is Directed" ;
     rdfs:comment "Whether an association relationship is directed. Defaults to false per the ArchiMate Exchange File Format XSD." ;
+    rdfs:domain archimate:Relationship ;
     rdfs:range xsd:boolean .
 
 

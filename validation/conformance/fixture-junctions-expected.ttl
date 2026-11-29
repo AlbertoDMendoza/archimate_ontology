@@ -1,0 +1,23 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix avmeta: <https://purl.org/archimate/validation/metamodel#> .
+@prefix avrel: <https://purl.org/archimate/validation/relationships#> .
+@prefix fixj: <https://purl.org/archimate/validation/conformance/fixture-junctions#> .
+
+# Conformance oracle -- expected named-shape results for fixture-junctions-data.ttl
+# Test data -- never load into a working repository.
+#
+# Matched on (sh:focusNode, sh:sourceShape) for results whose source shape is an IRI. Results from
+# anonymous property shapes (the Level 3 per-element constraints) carry a blank-node source shape and are
+# not matched; T12 also produces one of those.
+#
+# fixj:jDangle (a junction with an incoming relationship only) must report nothing: Section 5.5.1's
+# connectedness condition is not validated, because junctions are drawn one relationship at a time.
+
+[] a sh:ValidationResult ; sh:focusNode fixj:jMix ;    sh:sourceShape avmeta:JunctionRelationshipHomogeneity .
+[] a sh:ValidationResult ; sh:focusNode fixj:jA ;      sh:sourceShape avmeta:JunctionRelationshipHomogeneity .
+[] a sh:ValidationResult ; sh:focusNode fixj:jA ;      sh:sourceShape avmeta:JunctionRelationshipTypes .
+[] a sh:ValidationResult ; sh:focusNode fixj:obj ;     sh:sourceShape avmeta:TriggeringSourceConstraint .
+[] a sh:ValidationResult ; sh:focusNode fixj:obj ;     sh:sourceShape avrel:JunctionPathPermitted .
+[] a sh:ValidationResult ; sh:focusNode fixj:p2 ;      sh:sourceShape avrel:JunctionPathPermitted .
+[] a sh:ValidationResult ; sh:focusNode fixj:r1 ;      sh:sourceShape avrel:RelationshipEndpoints .
+[] a sh:ValidationResult ; sh:focusNode fixj:svc ;     sh:sourceShape avrel:RelationshipEndpoints .

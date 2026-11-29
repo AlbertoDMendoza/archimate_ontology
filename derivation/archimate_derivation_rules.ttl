@@ -11,7 +11,7 @@
 <https://purl.org/archimate/derivation> rdf:type owl:Ontology ;
     owl:imports <https://purl.org/archimate/owl> ;
     rdfs:label "ArchiMate Derivation Rules" ;
-    rdfs:comment "Complete implementation of ArchiMate derivation rules DR1-DR8 and PDR1-PDR12 using SPARQL CONSTRUCT rules." ;
+    rdfs:comment "Complete implementation of ArchiMate derivation rules DR1-DR8 and PDR1-PDR12 using SPARQL 1.2 CONSTRUCT rules. Each derived relationship is a named RDF 1.2 reifier with provenance; valid derivations are also asserted, potential ones are not." ;
     dct:creator "Alberto D. Mendoza" ;
     dct:created "2026-02-15"^^xsd:date ;
     dct:modified "2026-08-08"^^xsd:date ;
@@ -59,11 +59,29 @@
 # - archimate_validation_metamodel.ttl: Relationship metamodel constraints
 # - archimate_validation_profiles.ttl: Profile-specific shapes
 #
-# Derived relationships are marked with confidence levels:
-# - "valid": Definitely correct per ArchiMate spec (DR1-DR8)
-# - "potential": Possibly correct, needs review (PDR1-PDR12)
+# WHAT A RULE WRITES (RDF 1.2)
+# Every derived relationship is a named reifier of its triple, typed archimate:Relationship and
+# carrying an archimate:identifier, like any drawn relationship (see the RDF 1.2 design note in
+# ontology/archimate.ttl), plus four provenance terms from archimate_derivation_provenance.ttl:
+#   archimate:confidence      archimate:ValidDerivation (DR2-DR8, junctions) or
+#                             archimate:PotentialDerivation (PDR1-PDR12)
+#   archimate:derivationRule  the rule's IRI
+#   archimate:description     a human-readable note
+#   archimate:derivedFrom     the premise relationships' REIFIER IRIs, one per premise
 #
-
+# VALID derivations are asserted: the rule writes the triple as well as its reifier, so they are in
+# the model and later rules chain over them. POTENTIAL derivations are NOT asserted: the rule writes
+# only the reifier. Appendix B.3 leaves a potential derivation to the modeller, so it stays a proposal
+# until someone asserts the triple. Unasserted, it also cannot chain, which keeps PDRs from feeding
+# PDRs. archimate_validation_core.ttl (avcore:RelationshipAsserted) exempts these reifiers.
+#
+# Reifier IRIs are deterministic -- urn:archimate:derived:<sha1 of conclusion, rule and premises> --
+# and the identifier is "derived_<same hash>". Re-running a rule therefore writes nothing new, and two
+# chains reaching the same conclusion are two reifiers of one triple, each with its own derivedFrom.
+#
+# SCOPE: these rules are whole-graph. Run to a fixpoint they grow quadratically with chain length, so
+# on a large model run them over a bounded subgraph, or use a source-to-target search instead.
+#
 ### Usage Instructions
 # To execute these derivation rules:
 # 1. Load your base ArchiMate ontology (ontology/archimate.ttl)
@@ -77,32 +95,27 @@
 # 3. Load derivation/archimate_derivation_strengths.ttl  — REQUIRED. The weakest-link rules below
 #    compare archimate:structuralStrength / archimate:dependencyStrength arithmetically; without this
 #    file those premises never match and the rules derive nothing, silently.
-# 4. Load derivation/archimate_derivation_provenance.ttl — required only if you intend to record
-#    archimate:confidence / derivedFrom / derivationRule on what you derive. Load it somewhere ordinary
-#    SPARQL can read, since applications read these back.
+# 4. Load derivation/archimate_derivation_provenance.ttl — declares the provenance terms every rule
+#    writes. Load it somewhere ordinary SPARQL can read, since applications read these back.
 # 5. Load this derivation rules file
-# 6. Run SPARQL CONSTRUCT queries or use SHACL-Advanced Features
-# 7. The derived relationships will have metadata indicating:
-#    - Confidence level (valid/potential)
-#    - Derivation rule used
-#    - Source relationships that led to the derivation
-#    - Timestamps and provenance
+# 6. Run each rule's sh:construct (SPARQL 1.2: needs an RDF 1.2 engine such as Apache Jena 6) and add
+#    the result to the model; repeat the valid rules until nothing new is added. See WHAT A RULE
+#    WRITES above for the shape of the result.
 
-# Example usage in SPARQL:
-# # Execute all valid derivation rules
-# CONSTRUCT WHERE {
-#     ?rule rdf:type sh:SPARQLRule .
-#     ?rule sh:construct ?constructQuery .
-#     # Execute the construct query
+# Example usage in SPARQL 1.2:
+# # Derived relationships, with the rule and the relationships each one came from
+# SELECT ?source ?rel ?target ?confidence ?rule ?premise WHERE {
+#     ?derived rdf:reifies <<( ?source ?rel ?target )>> ;
+#              archimate:confidence ?confidence ;
+#              archimate:derivationRule ?rule ;
+#              archimate:derivedFrom ?premise .
 # }
 #
-# # Query derived relationships  
-# SELECT ?source ?rel ?target ?confidence ?rule WHERE {
-#     ?source ?rel ?target .
-#     <<?source ?rel ?target>> archimate:confidence ?confidence ;
-#                              archimate:description ?desc .
-#     BIND(STRAFTER(STR(?desc), "Derived via ") AS ?rule)
-#     FILTER(?confidence IN ("valid", "potential"))
+# # Potential derivations awaiting a modeller's decision (reified, not asserted)
+# SELECT ?derived ?source ?rel ?target WHERE {
+#     ?derived archimate:confidence archimate:PotentialDerivation ;
+#              rdf:reifies <<( ?source ?rel ?target )>> .
+#     FILTER NOT EXISTS { ?source ?rel ?target }
 # }
 
 
@@ -135,12 +148,23 @@ deriv:DR2_StructuralChain rdf:type sh:SPARQLRule ;
     sh:construct """
         CONSTRUCT {
             ?a ?weakerRel ?c .
-            <<?a ?weakerRel ?c>> archimate:confidence archimate:ValidDerivation ;
-                                archimate:derivationRule deriv:DR2_StructuralChain ;
-                                archimate:description "Derived via DR2: structural relationship chain" ;
-                                archimate:derivedFrom <<?a ?rel1 ?b>>, <<?b ?rel2 ?c>> .
+            ?derived rdf:reifies <<( ?a ?weakerRel ?c )>> ;
+                rdf:type archimate:Relationship ;
+                archimate:identifier ?derivedId ;
+                archimate:confidence archimate:ValidDerivation ;
+                archimate:derivationRule deriv:DR2_StructuralChain ;
+                archimate:description "Derived via DR2: structural relationship chain" ;
+                archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?rel1 archimate:permittedBy ?permitsRel1 .
+            ?rel2 archimate:permittedBy ?permitsRel2 .
+
             # Find chain of two structural relationships
             ?a ?rel1 ?b .
             ?b ?rel2 ?c .
@@ -160,12 +184,15 @@ deriv:DR2_StructuralChain rdf:type sh:SPARQLRule ;
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?a ?weakerRel ?c }
 
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?rel1 archimate:permittedBy ?permitsRel1 }
-            FILTER EXISTS { ?rel2 archimate:permittedBy ?permitsRel2 }
+            # Appendix B permits this relationship between these endpoint types.
+            # Requires archimate_derivation_axioms.ttl. Checked before the restrictions
+            # below so their OPTIONAL lookups run only on rows the table already permits.
+            FILTER EXISTS {
+                ?a rdf:type ?permSourceType .
+                ?c rdf:type ?permTargetType .
+                ?weakerRel archimate:permittedBy ?permits .
+                ?permSourceType ?permits ?permTargetType .
+            }
 
             # --- Restrictions on applying this rule -------------------------
             # Named explicitly because two rules conclude in the opposite
@@ -203,15 +230,6 @@ deriv:DR2_StructuralChain rdf:type sh:SPARQLRule ;
                                      FILTER(?lg IN (archimate:Location, archimate:Grouping)) } )
             )
 
-            # Appendix B permits this relationship between these endpoint types.
-            # Requires archimate_derivation_axioms.ttl.
-            FILTER EXISTS {
-                ?a rdf:type ?permSourceType .
-                ?c rdf:type ?permTargetType .
-                ?weakerRel archimate:permittedBy ?permits .
-                ?permSourceType ?permits ?permTargetType .
-            }
-
             # Cross-domain endpoint restrictions.
             FILTER( !BOUND(?domSource) || !BOUND(?domTarget) || (
                    ( !(?domSource IN (archimate:ImplementationAndMigrationDomain, archimate:CoreDomain, archimate:StrategyDomain) && ?domTarget = archimate:MotivationDomain)
@@ -243,6 +261,20 @@ deriv:DR2_StructuralChain rdf:type sh:SPARQLRule ;
             FILTER( !BOUND(?srcPassive) || BOUND(?tgtPassive)
                     || ?derivedRel IN (archimate:realization, archimate:influence,
                                        archimate:association) )
+
+            # --- RDF 1.2 provenance ------------------------------------------
+            # The premises' own reifiers, cited by derivedFrom. OPTIONAL so that a premise
+            # nobody reified still derives (core validation reports the missing reifier).
+            OPTIONAL { ?premise1 rdf:reifies <<( ?a ?rel1 ?b )>> }
+            OPTIONAL { ?premise2 rdf:reifies <<( ?b ?rel2 ?c )>> }
+            # One reifier per justification: the IRI hashes the conclusion, the rule and
+            # both premises, so re-running the rule mints nothing new, and two chains that
+            # reach the same conclusion stay two separately explainable reifiers of one triple.
+            BIND(SHA1(CONCAT(STR(?a), " ", STR(?weakerRel), " ", STR(?c), " DR2_StructuralChain ",
+                             STR(?a), " ", STR(?rel1), " ", STR(?b), " ",
+                             STR(?b), " ", STR(?rel2), " ", STR(?c))) AS ?derivedHash)
+            BIND(IRI(CONCAT("urn:archimate:derived:", ?derivedHash)) AS ?derived)
+            BIND(CONCAT("derived_", ?derivedHash) AS ?derivedId)
         }
     """ .
 
@@ -254,12 +286,23 @@ deriv:DR3_StructuralDependency rdf:type sh:SPARQLRule ;
     sh:construct """
         CONSTRUCT {
             ?a ?depRel ?c .
-            <<?a ?depRel ?c>> archimate:confidence archimate:ValidDerivation ;
-                             archimate:derivationRule deriv:DR3_StructuralDependency ;
-                             archimate:description "Derived via DR3: structural + dependency" ;
-                             archimate:derivedFrom <<?a ?structRel ?b>>, <<?b ?depRel ?c>> .
+            ?derived rdf:reifies <<( ?a ?depRel ?c )>> ;
+                rdf:type archimate:Relationship ;
+                archimate:identifier ?derivedId ;
+                archimate:confidence archimate:ValidDerivation ;
+                archimate:derivationRule deriv:DR3_StructuralDependency ;
+                archimate:description "Derived via DR3: structural + dependency" ;
+                archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?depRel archimate:permittedBy ?permitsDepRel .
+            ?structRel archimate:permittedBy ?permitsStructRel .
+
             ?a ?structRel ?b .
             ?b ?depRel ?c .
             
@@ -269,12 +312,15 @@ deriv:DR3_StructuralDependency rdf:type sh:SPARQLRule ;
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?a ?depRel ?c }
 
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?depRel archimate:permittedBy ?permitsDepRel }
-            FILTER EXISTS { ?structRel archimate:permittedBy ?permitsStructRel }
+            # Appendix B permits this relationship between these endpoint types.
+            # Requires archimate_derivation_axioms.ttl. Checked before the restrictions
+            # below so their OPTIONAL lookups run only on rows the table already permits.
+            FILTER EXISTS {
+                ?a rdf:type ?permSourceType .
+                ?c rdf:type ?permTargetType .
+                ?depRel archimate:permittedBy ?permits .
+                ?permSourceType ?permits ?permTargetType .
+            }
 
             # --- Restrictions on applying this rule -------------------------
             # Named explicitly because two rules conclude in the opposite
@@ -312,15 +358,6 @@ deriv:DR3_StructuralDependency rdf:type sh:SPARQLRule ;
                                      FILTER(?lg IN (archimate:Location, archimate:Grouping)) } )
             )
 
-            # Appendix B permits this relationship between these endpoint types.
-            # Requires archimate_derivation_axioms.ttl.
-            FILTER EXISTS {
-                ?a rdf:type ?permSourceType .
-                ?c rdf:type ?permTargetType .
-                ?depRel archimate:permittedBy ?permits .
-                ?permSourceType ?permits ?permTargetType .
-            }
-
             # Cross-domain endpoint restrictions.
             FILTER( !BOUND(?domSource) || !BOUND(?domTarget) || (
                    ( !(?domSource IN (archimate:ImplementationAndMigrationDomain, archimate:CoreDomain, archimate:StrategyDomain) && ?domTarget = archimate:MotivationDomain)
@@ -352,6 +389,20 @@ deriv:DR3_StructuralDependency rdf:type sh:SPARQLRule ;
             FILTER( !BOUND(?srcPassive) || BOUND(?tgtPassive)
                     || ?derivedRel IN (archimate:realization, archimate:influence,
                                        archimate:association) )
+
+            # --- RDF 1.2 provenance ------------------------------------------
+            # The premises' own reifiers, cited by derivedFrom. OPTIONAL so that a premise
+            # nobody reified still derives (core validation reports the missing reifier).
+            OPTIONAL { ?premise1 rdf:reifies <<( ?a ?structRel ?b )>> }
+            OPTIONAL { ?premise2 rdf:reifies <<( ?b ?depRel ?c )>> }
+            # One reifier per justification: the IRI hashes the conclusion, the rule and
+            # both premises, so re-running the rule mints nothing new, and two chains that
+            # reach the same conclusion stay two separately explainable reifiers of one triple.
+            BIND(SHA1(CONCAT(STR(?a), " ", STR(?depRel), " ", STR(?c), " DR3_StructuralDependency ",
+                             STR(?a), " ", STR(?structRel), " ", STR(?b), " ",
+                             STR(?b), " ", STR(?depRel), " ", STR(?c))) AS ?derivedHash)
+            BIND(IRI(CONCAT("urn:archimate:derived:", ?derivedHash)) AS ?derived)
+            BIND(CONCAT("derived_", ?derivedHash) AS ?derivedId)
         }
     """ .
 
@@ -363,12 +414,23 @@ deriv:DR4_OpposingStructuralDependency rdf:type sh:SPARQLRule ;
     sh:construct """
         CONSTRUCT {
             ?c ?depRel ?a .
-            <<?c ?depRel ?a>> archimate:confidence archimate:ValidDerivation ;
-                             archimate:derivationRule deriv:DR4_OpposingStructuralDependency ;
-                             archimate:description "Derived via DR4: opposing structural + dependency" ;
-                             archimate:derivedFrom <<?a ?structRel ?b>>, <<?c ?depRel ?b>> .
+            ?derived rdf:reifies <<( ?c ?depRel ?a )>> ;
+                rdf:type archimate:Relationship ;
+                archimate:identifier ?derivedId ;
+                archimate:confidence archimate:ValidDerivation ;
+                archimate:derivationRule deriv:DR4_OpposingStructuralDependency ;
+                archimate:description "Derived via DR4: opposing structural + dependency" ;
+                archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?depRel archimate:permittedBy ?permitsDepRel .
+            ?structRel archimate:permittedBy ?permitsStructRel .
+
             ?a ?structRel ?b .
             ?c ?depRel ?b .
             
@@ -378,12 +440,15 @@ deriv:DR4_OpposingStructuralDependency rdf:type sh:SPARQLRule ;
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?c ?depRel ?a }
 
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?depRel archimate:permittedBy ?permitsDepRel }
-            FILTER EXISTS { ?structRel archimate:permittedBy ?permitsStructRel }
+            # Appendix B permits this relationship between these endpoint types.
+            # Requires archimate_derivation_axioms.ttl. Checked before the restrictions
+            # below so their OPTIONAL lookups run only on rows the table already permits.
+            FILTER EXISTS {
+                ?c rdf:type ?permSourceType .
+                ?a rdf:type ?permTargetType .
+                ?depRel archimate:permittedBy ?permits .
+                ?permSourceType ?permits ?permTargetType .
+            }
 
             # --- Restrictions on applying this rule -------------------------
             # Named explicitly because two rules conclude in the opposite
@@ -421,15 +486,6 @@ deriv:DR4_OpposingStructuralDependency rdf:type sh:SPARQLRule ;
                                      FILTER(?lg IN (archimate:Location, archimate:Grouping)) } )
             )
 
-            # Appendix B permits this relationship between these endpoint types.
-            # Requires archimate_derivation_axioms.ttl.
-            FILTER EXISTS {
-                ?c rdf:type ?permSourceType .
-                ?a rdf:type ?permTargetType .
-                ?depRel archimate:permittedBy ?permits .
-                ?permSourceType ?permits ?permTargetType .
-            }
-
             # Cross-domain endpoint restrictions.
             FILTER( !BOUND(?domSource) || !BOUND(?domTarget) || (
                    ( !(?domSource IN (archimate:ImplementationAndMigrationDomain, archimate:CoreDomain, archimate:StrategyDomain) && ?domTarget = archimate:MotivationDomain)
@@ -461,6 +517,20 @@ deriv:DR4_OpposingStructuralDependency rdf:type sh:SPARQLRule ;
             FILTER( !BOUND(?srcPassive) || BOUND(?tgtPassive)
                     || ?derivedRel IN (archimate:realization, archimate:influence,
                                        archimate:association) )
+
+            # --- RDF 1.2 provenance ------------------------------------------
+            # The premises' own reifiers, cited by derivedFrom. OPTIONAL so that a premise
+            # nobody reified still derives (core validation reports the missing reifier).
+            OPTIONAL { ?premise1 rdf:reifies <<( ?a ?structRel ?b )>> }
+            OPTIONAL { ?premise2 rdf:reifies <<( ?c ?depRel ?b )>> }
+            # One reifier per justification: the IRI hashes the conclusion, the rule and
+            # both premises, so re-running the rule mints nothing new, and two chains that
+            # reach the same conclusion stay two separately explainable reifiers of one triple.
+            BIND(SHA1(CONCAT(STR(?c), " ", STR(?depRel), " ", STR(?a), " DR4_OpposingStructuralDependency ",
+                             STR(?a), " ", STR(?structRel), " ", STR(?b), " ",
+                             STR(?c), " ", STR(?depRel), " ", STR(?b))) AS ?derivedHash)
+            BIND(IRI(CONCAT("urn:archimate:derived:", ?derivedHash)) AS ?derived)
+            BIND(CONCAT("derived_", ?derivedHash) AS ?derivedId)
         }
     """ .
 
@@ -472,12 +542,23 @@ deriv:DR5_StructuralDynamic rdf:type sh:SPARQLRule ;
     sh:construct """
         CONSTRUCT {
             ?a ?dynRel ?c .
-            <<?a ?dynRel ?c>> archimate:confidence archimate:ValidDerivation ;
-                             archimate:derivationRule deriv:DR5_StructuralDynamic ;
-                             archimate:description "Derived via DR5: structural + dynamic" ;
-                             archimate:derivedFrom <<?a ?structRel ?b>>, <<?b ?dynRel ?c>> .
+            ?derived rdf:reifies <<( ?a ?dynRel ?c )>> ;
+                rdf:type archimate:Relationship ;
+                archimate:identifier ?derivedId ;
+                archimate:confidence archimate:ValidDerivation ;
+                archimate:derivationRule deriv:DR5_StructuralDynamic ;
+                archimate:description "Derived via DR5: structural + dynamic" ;
+                archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?dynRel archimate:permittedBy ?permitsDynRel .
+            ?structRel archimate:permittedBy ?permitsStructRel .
+
             ?a ?structRel ?b .
             ?b ?dynRel ?c .
             
@@ -487,12 +568,15 @@ deriv:DR5_StructuralDynamic rdf:type sh:SPARQLRule ;
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?a ?dynRel ?c }
 
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?dynRel archimate:permittedBy ?permitsDynRel }
-            FILTER EXISTS { ?structRel archimate:permittedBy ?permitsStructRel }
+            # Appendix B permits this relationship between these endpoint types.
+            # Requires archimate_derivation_axioms.ttl. Checked before the restrictions
+            # below so their OPTIONAL lookups run only on rows the table already permits.
+            FILTER EXISTS {
+                ?a rdf:type ?permSourceType .
+                ?c rdf:type ?permTargetType .
+                ?dynRel archimate:permittedBy ?permits .
+                ?permSourceType ?permits ?permTargetType .
+            }
 
             # --- Restrictions on applying this rule -------------------------
             # Named explicitly because two rules conclude in the opposite
@@ -530,15 +614,6 @@ deriv:DR5_StructuralDynamic rdf:type sh:SPARQLRule ;
                                      FILTER(?lg IN (archimate:Location, archimate:Grouping)) } )
             )
 
-            # Appendix B permits this relationship between these endpoint types.
-            # Requires archimate_derivation_axioms.ttl.
-            FILTER EXISTS {
-                ?a rdf:type ?permSourceType .
-                ?c rdf:type ?permTargetType .
-                ?dynRel archimate:permittedBy ?permits .
-                ?permSourceType ?permits ?permTargetType .
-            }
-
             # Cross-domain endpoint restrictions.
             FILTER( !BOUND(?domSource) || !BOUND(?domTarget) || (
                    ( !(?domSource IN (archimate:ImplementationAndMigrationDomain, archimate:CoreDomain, archimate:StrategyDomain) && ?domTarget = archimate:MotivationDomain)
@@ -570,6 +645,20 @@ deriv:DR5_StructuralDynamic rdf:type sh:SPARQLRule ;
             FILTER( !BOUND(?srcPassive) || BOUND(?tgtPassive)
                     || ?derivedRel IN (archimate:realization, archimate:influence,
                                        archimate:association) )
+
+            # --- RDF 1.2 provenance ------------------------------------------
+            # The premises' own reifiers, cited by derivedFrom. OPTIONAL so that a premise
+            # nobody reified still derives (core validation reports the missing reifier).
+            OPTIONAL { ?premise1 rdf:reifies <<( ?a ?structRel ?b )>> }
+            OPTIONAL { ?premise2 rdf:reifies <<( ?b ?dynRel ?c )>> }
+            # One reifier per justification: the IRI hashes the conclusion, the rule and
+            # both premises, so re-running the rule mints nothing new, and two chains that
+            # reach the same conclusion stay two separately explainable reifiers of one triple.
+            BIND(SHA1(CONCAT(STR(?a), " ", STR(?dynRel), " ", STR(?c), " DR5_StructuralDynamic ",
+                             STR(?a), " ", STR(?structRel), " ", STR(?b), " ",
+                             STR(?b), " ", STR(?dynRel), " ", STR(?c))) AS ?derivedHash)
+            BIND(IRI(CONCAT("urn:archimate:derived:", ?derivedHash)) AS ?derived)
+            BIND(CONCAT("derived_", ?derivedHash) AS ?derivedId)
         }
     """ .
 
@@ -581,12 +670,22 @@ deriv:DR6_StructuralFlow rdf:type sh:SPARQLRule ;
     sh:construct """
         CONSTRUCT {
             ?c archimate:flow ?a .
-            <<?c archimate:flow ?a>> archimate:confidence archimate:ValidDerivation ;
-                                     archimate:derivationRule deriv:DR6_StructuralFlow ;
-                                     archimate:description "Derived via DR6: structural + flow (opposite)" ;
-                                     archimate:derivedFrom <<?a ?structRel ?b>>, <<?c archimate:flow ?b>> .
+            ?derived rdf:reifies <<( ?c archimate:flow ?a )>> ;
+                rdf:type archimate:Relationship ;
+                archimate:identifier ?derivedId ;
+                archimate:confidence archimate:ValidDerivation ;
+                archimate:derivationRule deriv:DR6_StructuralFlow ;
+                archimate:description "Derived via DR6: structural + flow (opposite)" ;
+                archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?structRel archimate:permittedBy ?permitsStructRel .
+
             ?a ?structRel ?b .
             ?c archimate:flow ?b .
             
@@ -595,11 +694,15 @@ deriv:DR6_StructuralFlow rdf:type sh:SPARQLRule ;
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?c archimate:flow ?a }
 
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?structRel archimate:permittedBy ?permitsStructRel }
+            # Appendix B permits this relationship between these endpoint types.
+            # Requires archimate_derivation_axioms.ttl. Checked before the restrictions
+            # below so their OPTIONAL lookups run only on rows the table already permits.
+            FILTER EXISTS {
+                ?c rdf:type ?permSourceType .
+                ?a rdf:type ?permTargetType .
+                archimate:flow archimate:permittedBy ?permits .
+                ?permSourceType ?permits ?permTargetType .
+            }
 
             # --- Restrictions on applying this rule -------------------------
             # Named explicitly because two rules conclude in the opposite
@@ -637,15 +740,6 @@ deriv:DR6_StructuralFlow rdf:type sh:SPARQLRule ;
                                      FILTER(?lg IN (archimate:Location, archimate:Grouping)) } )
             )
 
-            # Appendix B permits this relationship between these endpoint types.
-            # Requires archimate_derivation_axioms.ttl.
-            FILTER EXISTS {
-                ?c rdf:type ?permSourceType .
-                ?a rdf:type ?permTargetType .
-                archimate:flow archimate:permittedBy ?permits .
-                ?permSourceType ?permits ?permTargetType .
-            }
-
             # Cross-domain endpoint restrictions.
             FILTER( !BOUND(?domSource) || !BOUND(?domTarget) || (
                    ( !(?domSource IN (archimate:ImplementationAndMigrationDomain, archimate:CoreDomain, archimate:StrategyDomain) && ?domTarget = archimate:MotivationDomain)
@@ -677,6 +771,20 @@ deriv:DR6_StructuralFlow rdf:type sh:SPARQLRule ;
             FILTER( !BOUND(?srcPassive) || BOUND(?tgtPassive)
                     || ?derivedRel IN (archimate:realization, archimate:influence,
                                        archimate:association) )
+
+            # --- RDF 1.2 provenance ------------------------------------------
+            # The premises' own reifiers, cited by derivedFrom. OPTIONAL so that a premise
+            # nobody reified still derives (core validation reports the missing reifier).
+            OPTIONAL { ?premise1 rdf:reifies <<( ?a ?structRel ?b )>> }
+            OPTIONAL { ?premise2 rdf:reifies <<( ?c archimate:flow ?b )>> }
+            # One reifier per justification: the IRI hashes the conclusion, the rule and
+            # both premises, so re-running the rule mints nothing new, and two chains that
+            # reach the same conclusion stay two separately explainable reifiers of one triple.
+            BIND(SHA1(CONCAT(STR(?c), " ", STR(archimate:flow), " ", STR(?a), " DR6_StructuralFlow ",
+                             STR(?a), " ", STR(?structRel), " ", STR(?b), " ",
+                             STR(?c), " ", STR(archimate:flow), " ", STR(?b))) AS ?derivedHash)
+            BIND(IRI(CONCAT("urn:archimate:derived:", ?derivedHash)) AS ?derived)
+            BIND(CONCAT("derived_", ?derivedHash) AS ?derivedId)
         }
     """ .
 
@@ -688,12 +796,22 @@ deriv:DR7_TriggeringStructural rdf:type sh:SPARQLRule ;
     sh:construct """
         CONSTRUCT {
             ?a archimate:triggering ?c .
-            <<?a archimate:triggering ?c>> archimate:confidence archimate:ValidDerivation ;
-                                           archimate:derivationRule deriv:DR7_TriggeringStructural ;
-                                           archimate:description "Derived via DR7: triggering + structural" ;
-                                           archimate:derivedFrom <<?a archimate:triggering ?b>>, <<?b ?structRel ?c>> .
+            ?derived rdf:reifies <<( ?a archimate:triggering ?c )>> ;
+                rdf:type archimate:Relationship ;
+                archimate:identifier ?derivedId ;
+                archimate:confidence archimate:ValidDerivation ;
+                archimate:derivationRule deriv:DR7_TriggeringStructural ;
+                archimate:description "Derived via DR7: triggering + structural" ;
+                archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?structRel archimate:permittedBy ?permitsStructRel .
+
             ?a archimate:triggering ?b .
             ?b ?structRel ?c .
             
@@ -702,11 +820,15 @@ deriv:DR7_TriggeringStructural rdf:type sh:SPARQLRule ;
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?a archimate:triggering ?c }
 
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?structRel archimate:permittedBy ?permitsStructRel }
+            # Appendix B permits this relationship between these endpoint types.
+            # Requires archimate_derivation_axioms.ttl. Checked before the restrictions
+            # below so their OPTIONAL lookups run only on rows the table already permits.
+            FILTER EXISTS {
+                ?a rdf:type ?permSourceType .
+                ?c rdf:type ?permTargetType .
+                archimate:triggering archimate:permittedBy ?permits .
+                ?permSourceType ?permits ?permTargetType .
+            }
 
             # --- Restrictions on applying this rule -------------------------
             # Named explicitly because two rules conclude in the opposite
@@ -744,15 +866,6 @@ deriv:DR7_TriggeringStructural rdf:type sh:SPARQLRule ;
                                      FILTER(?lg IN (archimate:Location, archimate:Grouping)) } )
             )
 
-            # Appendix B permits this relationship between these endpoint types.
-            # Requires archimate_derivation_axioms.ttl.
-            FILTER EXISTS {
-                ?a rdf:type ?permSourceType .
-                ?c rdf:type ?permTargetType .
-                archimate:triggering archimate:permittedBy ?permits .
-                ?permSourceType ?permits ?permTargetType .
-            }
-
             # Cross-domain endpoint restrictions.
             FILTER( !BOUND(?domSource) || !BOUND(?domTarget) || (
                    ( !(?domSource IN (archimate:ImplementationAndMigrationDomain, archimate:CoreDomain, archimate:StrategyDomain) && ?domTarget = archimate:MotivationDomain)
@@ -784,6 +897,20 @@ deriv:DR7_TriggeringStructural rdf:type sh:SPARQLRule ;
             FILTER( !BOUND(?srcPassive) || BOUND(?tgtPassive)
                     || ?derivedRel IN (archimate:realization, archimate:influence,
                                        archimate:association) )
+
+            # --- RDF 1.2 provenance ------------------------------------------
+            # The premises' own reifiers, cited by derivedFrom. OPTIONAL so that a premise
+            # nobody reified still derives (core validation reports the missing reifier).
+            OPTIONAL { ?premise1 rdf:reifies <<( ?a archimate:triggering ?b )>> }
+            OPTIONAL { ?premise2 rdf:reifies <<( ?b ?structRel ?c )>> }
+            # One reifier per justification: the IRI hashes the conclusion, the rule and
+            # both premises, so re-running the rule mints nothing new, and two chains that
+            # reach the same conclusion stay two separately explainable reifiers of one triple.
+            BIND(SHA1(CONCAT(STR(?a), " ", STR(archimate:triggering), " ", STR(?c), " DR7_TriggeringStructural ",
+                             STR(?a), " ", STR(archimate:triggering), " ", STR(?b), " ",
+                             STR(?b), " ", STR(?structRel), " ", STR(?c))) AS ?derivedHash)
+            BIND(IRI(CONCAT("urn:archimate:derived:", ?derivedHash)) AS ?derived)
+            BIND(CONCAT("derived_", ?derivedHash) AS ?derivedId)
         }
     """ .
 
@@ -795,10 +922,13 @@ deriv:DR8_TriggeringTransitivity rdf:type sh:SPARQLRule ;
     sh:construct """
         CONSTRUCT {
             ?a archimate:triggering ?c .
-            <<?a archimate:triggering ?c>> archimate:confidence archimate:ValidDerivation ;
-                                           archimate:derivationRule deriv:DR8_TriggeringTransitivity ;
-                                           archimate:description "Derived via DR8: triggering transitivity" ;
-                                           archimate:derivedFrom <<?a archimate:triggering ?b>>, <<?b archimate:triggering ?c>> .
+            ?derived rdf:reifies <<( ?a archimate:triggering ?c )>> ;
+                rdf:type archimate:Relationship ;
+                archimate:identifier ?derivedId ;
+                archimate:confidence archimate:ValidDerivation ;
+                archimate:derivationRule deriv:DR8_TriggeringTransitivity ;
+                archimate:description "Derived via DR8: triggering transitivity" ;
+                archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
             ?a archimate:triggering ?b .
@@ -806,6 +936,16 @@ deriv:DR8_TriggeringTransitivity rdf:type sh:SPARQLRule ;
             
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?a archimate:triggering ?c }
+
+            # Appendix B permits this relationship between these endpoint types.
+            # Requires archimate_derivation_axioms.ttl. Checked before the restrictions
+            # below so their OPTIONAL lookups run only on rows the table already permits.
+            FILTER EXISTS {
+                ?a rdf:type ?permSourceType .
+                ?c rdf:type ?permTargetType .
+                archimate:triggering archimate:permittedBy ?permits .
+                ?permSourceType ?permits ?permTargetType .
+            }
 
             # --- Restrictions on applying this rule -------------------------
             # Named explicitly because two rules conclude in the opposite
@@ -843,15 +983,6 @@ deriv:DR8_TriggeringTransitivity rdf:type sh:SPARQLRule ;
                                      FILTER(?lg IN (archimate:Location, archimate:Grouping)) } )
             )
 
-            # Appendix B permits this relationship between these endpoint types.
-            # Requires archimate_derivation_axioms.ttl.
-            FILTER EXISTS {
-                ?a rdf:type ?permSourceType .
-                ?c rdf:type ?permTargetType .
-                archimate:triggering archimate:permittedBy ?permits .
-                ?permSourceType ?permits ?permTargetType .
-            }
-
             # Cross-domain endpoint restrictions.
             FILTER( !BOUND(?domSource) || !BOUND(?domTarget) || (
                    ( !(?domSource IN (archimate:ImplementationAndMigrationDomain, archimate:CoreDomain, archimate:StrategyDomain) && ?domTarget = archimate:MotivationDomain)
@@ -883,6 +1014,20 @@ deriv:DR8_TriggeringTransitivity rdf:type sh:SPARQLRule ;
             FILTER( !BOUND(?srcPassive) || BOUND(?tgtPassive)
                     || ?derivedRel IN (archimate:realization, archimate:influence,
                                        archimate:association) )
+
+            # --- RDF 1.2 provenance ------------------------------------------
+            # The premises' own reifiers, cited by derivedFrom. OPTIONAL so that a premise
+            # nobody reified still derives (core validation reports the missing reifier).
+            OPTIONAL { ?premise1 rdf:reifies <<( ?a archimate:triggering ?b )>> }
+            OPTIONAL { ?premise2 rdf:reifies <<( ?b archimate:triggering ?c )>> }
+            # One reifier per justification: the IRI hashes the conclusion, the rule and
+            # both premises, so re-running the rule mints nothing new, and two chains that
+            # reach the same conclusion stay two separately explainable reifiers of one triple.
+            BIND(SHA1(CONCAT(STR(?a), " ", STR(archimate:triggering), " ", STR(?c), " DR8_TriggeringTransitivity ",
+                             STR(?a), " ", STR(archimate:triggering), " ", STR(?b), " ",
+                             STR(?b), " ", STR(archimate:triggering), " ", STR(?c))) AS ?derivedHash)
+            BIND(IRI(CONCAT("urn:archimate:derived:", ?derivedHash)) AS ?derived)
+            BIND(CONCAT("derived_", ?derivedHash) AS ?derivedId)
         }
     """ .
 
@@ -906,12 +1051,22 @@ deriv:JunctionTransparency rdf:type sh:SPARQLRule ;
     sh:construct """
         CONSTRUCT {
             ?a ?r ?c .
-            <<?a ?r ?c>> archimate:confidence archimate:ValidDerivation ;
-                        archimate:derivationRule deriv:JunctionTransparency ;
-                        archimate:description "Derived via Junction transparency: connector merge/split" ;
-                        archimate:derivedFrom <<?a ?r ?j>>, <<?j ?r ?c>> .
+            ?derived rdf:reifies <<( ?a ?r ?c )>> ;
+                rdf:type archimate:Relationship ;
+                archimate:identifier ?derivedId ;
+                archimate:confidence archimate:ValidDerivation ;
+                archimate:derivationRule deriv:JunctionTransparency ;
+                archimate:description "Derived via Junction transparency: connector merge/split" ;
+                archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?r archimate:permittedBy ?permitsR .
+
             ?a ?r ?j .
             ?j a archimate:Junction .
             ?j ?r ?c .
@@ -919,11 +1074,20 @@ deriv:JunctionTransparency rdf:type sh:SPARQLRule ;
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?a ?r ?c }
 
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?r archimate:permittedBy ?permitsR }
+            # Appendix B permits this relationship between these endpoint types.
+            # Requires archimate_derivation_axioms.ttl. A Junction endpoint is exempt:
+            # connectors have no row in the tables, and an intermediate hop of a
+            # multi-junction chain is one. The chain's final conclusion is still judged.
+            FILTER (
+                EXISTS { ?a a archimate:Junction }
+                || EXISTS { ?c a archimate:Junction }
+                || EXISTS {
+                    ?a rdf:type ?permSourceType .
+                    ?c rdf:type ?permTargetType .
+                    ?r archimate:permittedBy ?permits .
+                    ?permSourceType ?permits ?permTargetType .
+                }
+            )
 
             # --- Restrictions on applying this rule -------------------------
             # Named explicitly because two rules conclude in the opposite
@@ -961,21 +1125,6 @@ deriv:JunctionTransparency rdf:type sh:SPARQLRule ;
                                      FILTER(?lg IN (archimate:Location, archimate:Grouping)) } )
             )
 
-            # Appendix B permits this relationship between these endpoint types.
-            # Requires archimate_derivation_axioms.ttl. A Junction endpoint is exempt:
-            # connectors have no row in the tables, and an intermediate hop of a
-            # multi-junction chain is one. The chain's final conclusion is still judged.
-            FILTER (
-                EXISTS { ?a a archimate:Junction }
-                || EXISTS { ?c a archimate:Junction }
-                || EXISTS {
-                    ?a rdf:type ?permSourceType .
-                    ?c rdf:type ?permTargetType .
-                    ?r archimate:permittedBy ?permits .
-                    ?permSourceType ?permits ?permTargetType .
-                }
-            )
-
             # Cross-domain endpoint restrictions.
             FILTER( !BOUND(?domSource) || !BOUND(?domTarget) || (
                    ( !(?domSource IN (archimate:ImplementationAndMigrationDomain, archimate:CoreDomain, archimate:StrategyDomain) && ?domTarget = archimate:MotivationDomain)
@@ -1007,6 +1156,20 @@ deriv:JunctionTransparency rdf:type sh:SPARQLRule ;
             FILTER( !BOUND(?srcPassive) || BOUND(?tgtPassive)
                     || ?derivedRel IN (archimate:realization, archimate:influence,
                                        archimate:association) )
+
+            # --- RDF 1.2 provenance ------------------------------------------
+            # The premises' own reifiers, cited by derivedFrom. OPTIONAL so that a premise
+            # nobody reified still derives (core validation reports the missing reifier).
+            OPTIONAL { ?premise1 rdf:reifies <<( ?a ?r ?j )>> }
+            OPTIONAL { ?premise2 rdf:reifies <<( ?j ?r ?c )>> }
+            # One reifier per justification: the IRI hashes the conclusion, the rule and
+            # both premises, so re-running the rule mints nothing new, and two chains that
+            # reach the same conclusion stay two separately explainable reifiers of one triple.
+            BIND(SHA1(CONCAT(STR(?a), " ", STR(?r), " ", STR(?c), " JunctionTransparency ",
+                             STR(?a), " ", STR(?r), " ", STR(?j), " ",
+                             STR(?j), " ", STR(?r), " ", STR(?c))) AS ?derivedHash)
+            BIND(IRI(CONCAT("urn:archimate:derived:", ?derivedHash)) AS ?derived)
+            BIND(CONCAT("derived_", ?derivedHash) AS ?derivedId)
         }
     """ .
 
@@ -1019,13 +1182,22 @@ deriv:PDR1_SpecializationInheritance rdf:type sh:SPARQLRule ;
     sh:prefixes <https://purl.org/archimate/derivation> ;
     sh:construct """
         CONSTRUCT {
-            ?a ?rel ?c .
-            <<?a ?rel ?c>> archimate:confidence archimate:PotentialDerivation ;
-                          archimate:derivationRule deriv:PDR1_SpecializationInheritance ;
-                          archimate:description "Derived via PDR1: specialization inheritance (forward)" ;
-                          archimate:derivedFrom <<?a archimate:specialization ?b>>, <<?b ?rel ?c>> .
+            ?derived rdf:reifies <<( ?a ?rel ?c )>> ;
+                rdf:type archimate:Relationship ;
+                archimate:identifier ?derivedId ;
+                archimate:confidence archimate:PotentialDerivation ;
+                archimate:derivationRule deriv:PDR1_SpecializationInheritance ;
+                archimate:description "Derived via PDR1: specialization inheritance (forward)" ;
+                archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?rel archimate:permittedBy ?permitsRel .
+
             ?a archimate:specialization ?b .
             ?b ?rel ?c .
             
@@ -1041,12 +1213,6 @@ deriv:PDR1_SpecializationInheritance rdf:type sh:SPARQLRule ;
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?a ?rel ?c }
 
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?rel archimate:permittedBy ?permitsRel }
-
             # Appendix B permits this relationship between these endpoint types.
             # Requires archimate_derivation_axioms.ttl.
             FILTER EXISTS {
@@ -1055,6 +1221,20 @@ deriv:PDR1_SpecializationInheritance rdf:type sh:SPARQLRule ;
                 ?rel archimate:permittedBy ?permits .
                 ?permSourceType ?permits ?permTargetType .
             }
+
+            # --- RDF 1.2 provenance ------------------------------------------
+            # The premises' own reifiers, cited by derivedFrom. OPTIONAL so that a premise
+            # nobody reified still derives (core validation reports the missing reifier).
+            OPTIONAL { ?premise1 rdf:reifies <<( ?a archimate:specialization ?b )>> }
+            OPTIONAL { ?premise2 rdf:reifies <<( ?b ?rel ?c )>> }
+            # One reifier per justification: the IRI hashes the conclusion, the rule and
+            # both premises, so re-running the rule mints nothing new, and two chains that
+            # reach the same conclusion stay two separately explainable reifiers of one triple.
+            BIND(SHA1(CONCAT(STR(?a), " ", STR(?rel), " ", STR(?c), " PDR1_SpecializationInheritance ",
+                             STR(?a), " ", STR(archimate:specialization), " ", STR(?b), " ",
+                             STR(?b), " ", STR(?rel), " ", STR(?c))) AS ?derivedHash)
+            BIND(IRI(CONCAT("urn:archimate:derived:", ?derivedHash)) AS ?derived)
+            BIND(CONCAT("derived_", ?derivedHash) AS ?derivedId)
         }
     """ .
 
@@ -1065,13 +1245,22 @@ deriv:PDR2_SpecializationInheritanceReverse rdf:type sh:SPARQLRule ;
     sh:prefixes <https://purl.org/archimate/derivation> ;
     sh:construct """
         CONSTRUCT {
-            ?c ?rel ?a .
-            <<?c ?rel ?a>> archimate:confidence archimate:PotentialDerivation ;
-                          archimate:derivationRule deriv:PDR2_SpecializationInheritanceReverse ;
-                          archimate:description "Derived via PDR2: specialization inheritance (reverse)" ;
-                          archimate:derivedFrom <<?a archimate:specialization ?b>>, <<?c ?rel ?b>> .
+            ?derived rdf:reifies <<( ?c ?rel ?a )>> ;
+                rdf:type archimate:Relationship ;
+                archimate:identifier ?derivedId ;
+                archimate:confidence archimate:PotentialDerivation ;
+                archimate:derivationRule deriv:PDR2_SpecializationInheritanceReverse ;
+                archimate:description "Derived via PDR2: specialization inheritance (reverse)" ;
+                archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?rel archimate:permittedBy ?permitsRel .
+
             ?a archimate:specialization ?b .
             ?c ?rel ?b .
             
@@ -1087,12 +1276,6 @@ deriv:PDR2_SpecializationInheritanceReverse rdf:type sh:SPARQLRule ;
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?c ?rel ?a }
 
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?rel archimate:permittedBy ?permitsRel }
-
             # Appendix B permits this relationship between these endpoint types.
             # Requires archimate_derivation_axioms.ttl.
             FILTER EXISTS {
@@ -1101,6 +1284,20 @@ deriv:PDR2_SpecializationInheritanceReverse rdf:type sh:SPARQLRule ;
                 ?rel archimate:permittedBy ?permits .
                 ?permSourceType ?permits ?permTargetType .
             }
+
+            # --- RDF 1.2 provenance ------------------------------------------
+            # The premises' own reifiers, cited by derivedFrom. OPTIONAL so that a premise
+            # nobody reified still derives (core validation reports the missing reifier).
+            OPTIONAL { ?premise1 rdf:reifies <<( ?a archimate:specialization ?b )>> }
+            OPTIONAL { ?premise2 rdf:reifies <<( ?c ?rel ?b )>> }
+            # One reifier per justification: the IRI hashes the conclusion, the rule and
+            # both premises, so re-running the rule mints nothing new, and two chains that
+            # reach the same conclusion stay two separately explainable reifiers of one triple.
+            BIND(SHA1(CONCAT(STR(?c), " ", STR(?rel), " ", STR(?a), " PDR2_SpecializationInheritanceReverse ",
+                             STR(?a), " ", STR(archimate:specialization), " ", STR(?b), " ",
+                             STR(?c), " ", STR(?rel), " ", STR(?b))) AS ?derivedHash)
+            BIND(IRI(CONCAT("urn:archimate:derived:", ?derivedHash)) AS ?derived)
+            BIND(CONCAT("derived_", ?derivedHash) AS ?derivedId)
         }
     """ .
 
@@ -1111,13 +1308,22 @@ deriv:PDR3_SpecializationSourceInheritance rdf:type sh:SPARQLRule ;
     sh:prefixes <https://purl.org/archimate/derivation> ;
     sh:construct """
         CONSTRUCT {
-            ?b ?rel ?c .
-            <<?b ?rel ?c>> archimate:confidence archimate:PotentialDerivation ;
-                          archimate:derivationRule deriv:PDR3_SpecializationSourceInheritance ;
-                          archimate:description "Derived via PDR3: specialization source inheritance" ;
-                          archimate:derivedFrom <<?a archimate:specialization ?b>>, <<?a ?rel ?c>> .
+            ?derived rdf:reifies <<( ?b ?rel ?c )>> ;
+                rdf:type archimate:Relationship ;
+                archimate:identifier ?derivedId ;
+                archimate:confidence archimate:PotentialDerivation ;
+                archimate:derivationRule deriv:PDR3_SpecializationSourceInheritance ;
+                archimate:description "Derived via PDR3: specialization source inheritance" ;
+                archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?rel archimate:permittedBy ?permitsRel .
+
             ?a archimate:specialization ?b .
             ?a ?rel ?c .
             
@@ -1133,12 +1339,6 @@ deriv:PDR3_SpecializationSourceInheritance rdf:type sh:SPARQLRule ;
             FILTER(?b != ?c)
             FILTER NOT EXISTS { ?b ?rel ?c }
 
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?rel archimate:permittedBy ?permitsRel }
-
             # Appendix B permits this relationship between these endpoint types.
             # Requires archimate_derivation_axioms.ttl.
             FILTER EXISTS {
@@ -1147,6 +1347,20 @@ deriv:PDR3_SpecializationSourceInheritance rdf:type sh:SPARQLRule ;
                 ?rel archimate:permittedBy ?permits .
                 ?permSourceType ?permits ?permTargetType .
             }
+
+            # --- RDF 1.2 provenance ------------------------------------------
+            # The premises' own reifiers, cited by derivedFrom. OPTIONAL so that a premise
+            # nobody reified still derives (core validation reports the missing reifier).
+            OPTIONAL { ?premise1 rdf:reifies <<( ?a archimate:specialization ?b )>> }
+            OPTIONAL { ?premise2 rdf:reifies <<( ?a ?rel ?c )>> }
+            # One reifier per justification: the IRI hashes the conclusion, the rule and
+            # both premises, so re-running the rule mints nothing new, and two chains that
+            # reach the same conclusion stay two separately explainable reifiers of one triple.
+            BIND(SHA1(CONCAT(STR(?b), " ", STR(?rel), " ", STR(?c), " PDR3_SpecializationSourceInheritance ",
+                             STR(?a), " ", STR(archimate:specialization), " ", STR(?b), " ",
+                             STR(?a), " ", STR(?rel), " ", STR(?c))) AS ?derivedHash)
+            BIND(IRI(CONCAT("urn:archimate:derived:", ?derivedHash)) AS ?derived)
+            BIND(CONCAT("derived_", ?derivedHash) AS ?derivedId)
         }
     """ .
 
@@ -1157,13 +1371,22 @@ deriv:PDR4_SpecializationTargetInheritance rdf:type sh:SPARQLRule ;
     sh:prefixes <https://purl.org/archimate/derivation> ;
     sh:construct """
         CONSTRUCT {
-            ?c ?rel ?b .
-            <<?c ?rel ?b>> archimate:confidence archimate:PotentialDerivation ;
-                          archimate:derivationRule deriv:PDR4_SpecializationTargetInheritance ;
-                          archimate:description "Derived via PDR4: specialization target inheritance" ;
-                          archimate:derivedFrom <<?a archimate:specialization ?b>>, <<?c ?rel ?a>> .
+            ?derived rdf:reifies <<( ?c ?rel ?b )>> ;
+                rdf:type archimate:Relationship ;
+                archimate:identifier ?derivedId ;
+                archimate:confidence archimate:PotentialDerivation ;
+                archimate:derivationRule deriv:PDR4_SpecializationTargetInheritance ;
+                archimate:description "Derived via PDR4: specialization target inheritance" ;
+                archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?rel archimate:permittedBy ?permitsRel .
+
             ?a archimate:specialization ?b .
             ?c ?rel ?a .
             
@@ -1179,12 +1402,6 @@ deriv:PDR4_SpecializationTargetInheritance rdf:type sh:SPARQLRule ;
             FILTER(?c != ?b)
             FILTER NOT EXISTS { ?c ?rel ?b }
 
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?rel archimate:permittedBy ?permitsRel }
-
             # Appendix B permits this relationship between these endpoint types.
             # Requires archimate_derivation_axioms.ttl.
             FILTER EXISTS {
@@ -1193,6 +1410,20 @@ deriv:PDR4_SpecializationTargetInheritance rdf:type sh:SPARQLRule ;
                 ?rel archimate:permittedBy ?permits .
                 ?permSourceType ?permits ?permTargetType .
             }
+
+            # --- RDF 1.2 provenance ------------------------------------------
+            # The premises' own reifiers, cited by derivedFrom. OPTIONAL so that a premise
+            # nobody reified still derives (core validation reports the missing reifier).
+            OPTIONAL { ?premise1 rdf:reifies <<( ?a archimate:specialization ?b )>> }
+            OPTIONAL { ?premise2 rdf:reifies <<( ?c ?rel ?a )>> }
+            # One reifier per justification: the IRI hashes the conclusion, the rule and
+            # both premises, so re-running the rule mints nothing new, and two chains that
+            # reach the same conclusion stay two separately explainable reifiers of one triple.
+            BIND(SHA1(CONCAT(STR(?c), " ", STR(?rel), " ", STR(?b), " PDR4_SpecializationTargetInheritance ",
+                             STR(?a), " ", STR(archimate:specialization), " ", STR(?b), " ",
+                             STR(?c), " ", STR(?rel), " ", STR(?a))) AS ?derivedHash)
+            BIND(IRI(CONCAT("urn:archimate:derived:", ?derivedHash)) AS ?derived)
+            BIND(CONCAT("derived_", ?derivedHash) AS ?derivedId)
         }
     """ .
 
@@ -1203,13 +1434,23 @@ deriv:PDR5_StructuralDependencyAtSource rdf:type sh:SPARQLRule ;
     sh:prefixes <https://purl.org/archimate/derivation> ;
     sh:construct """
         CONSTRUCT {
-            ?c ?depRel ?b .
-            <<?c ?depRel ?b>> archimate:confidence archimate:PotentialDerivation ;
-                             archimate:derivationRule deriv:PDR5_StructuralDependencyAtSource ;
-                             archimate:description "Derived via PDR5: structural + dependency (at source)" ;
-                             archimate:derivedFrom <<?a ?structRel ?b>>, <<?c ?depRel ?a>> .
+            ?derived rdf:reifies <<( ?c ?depRel ?b )>> ;
+                rdf:type archimate:Relationship ;
+                archimate:identifier ?derivedId ;
+                archimate:confidence archimate:PotentialDerivation ;
+                archimate:derivationRule deriv:PDR5_StructuralDependencyAtSource ;
+                archimate:description "Derived via PDR5: structural + dependency (at source)" ;
+                archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?depRel archimate:permittedBy ?permitsDepRel .
+            ?structRel archimate:permittedBy ?permitsStructRel .
+
             ?a ?structRel ?b .
             ?c ?depRel ?a .
             
@@ -1219,13 +1460,6 @@ deriv:PDR5_StructuralDependencyAtSource rdf:type sh:SPARQLRule ;
             FILTER(?c != ?b)
             FILTER NOT EXISTS { ?c ?depRel ?b }
 
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?depRel archimate:permittedBy ?permitsDepRel }
-            FILTER EXISTS { ?structRel archimate:permittedBy ?permitsStructRel }
-
             # Appendix B permits this relationship between these endpoint types.
             # Requires archimate_derivation_axioms.ttl.
             FILTER EXISTS {
@@ -1234,6 +1468,20 @@ deriv:PDR5_StructuralDependencyAtSource rdf:type sh:SPARQLRule ;
                 ?depRel archimate:permittedBy ?permits .
                 ?permSourceType ?permits ?permTargetType .
             }
+
+            # --- RDF 1.2 provenance ------------------------------------------
+            # The premises' own reifiers, cited by derivedFrom. OPTIONAL so that a premise
+            # nobody reified still derives (core validation reports the missing reifier).
+            OPTIONAL { ?premise1 rdf:reifies <<( ?a ?structRel ?b )>> }
+            OPTIONAL { ?premise2 rdf:reifies <<( ?c ?depRel ?a )>> }
+            # One reifier per justification: the IRI hashes the conclusion, the rule and
+            # both premises, so re-running the rule mints nothing new, and two chains that
+            # reach the same conclusion stay two separately explainable reifiers of one triple.
+            BIND(SHA1(CONCAT(STR(?c), " ", STR(?depRel), " ", STR(?b), " PDR5_StructuralDependencyAtSource ",
+                             STR(?a), " ", STR(?structRel), " ", STR(?b), " ",
+                             STR(?c), " ", STR(?depRel), " ", STR(?a))) AS ?derivedHash)
+            BIND(IRI(CONCAT("urn:archimate:derived:", ?derivedHash)) AS ?derived)
+            BIND(CONCAT("derived_", ?derivedHash) AS ?derivedId)
         }
     """ .
 
@@ -1244,13 +1492,23 @@ deriv:PDR6_StructuralDependencyFromSource rdf:type sh:SPARQLRule ;
     sh:prefixes <https://purl.org/archimate/derivation> ;
     sh:construct """
         CONSTRUCT {
-            ?b ?depRel ?c .
-            <<?b ?depRel ?c>> archimate:confidence archimate:PotentialDerivation ;
-                             archimate:derivationRule deriv:PDR6_StructuralDependencyFromSource ;
-                             archimate:description "Derived via PDR6: structural + dependency (from source)" ;
-                             archimate:derivedFrom <<?a ?structRel ?b>>, <<?a ?depRel ?c>> .
+            ?derived rdf:reifies <<( ?b ?depRel ?c )>> ;
+                rdf:type archimate:Relationship ;
+                archimate:identifier ?derivedId ;
+                archimate:confidence archimate:PotentialDerivation ;
+                archimate:derivationRule deriv:PDR6_StructuralDependencyFromSource ;
+                archimate:description "Derived via PDR6: structural + dependency (from source)" ;
+                archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?depRel archimate:permittedBy ?permitsDepRel .
+            ?structRel archimate:permittedBy ?permitsStructRel .
+
             ?a ?structRel ?b .
             ?a ?depRel ?c .
             
@@ -1260,13 +1518,6 @@ deriv:PDR6_StructuralDependencyFromSource rdf:type sh:SPARQLRule ;
             FILTER(?b != ?c)
             FILTER NOT EXISTS { ?b ?depRel ?c }
 
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?depRel archimate:permittedBy ?permitsDepRel }
-            FILTER EXISTS { ?structRel archimate:permittedBy ?permitsStructRel }
-
             # Appendix B permits this relationship between these endpoint types.
             # Requires archimate_derivation_axioms.ttl.
             FILTER EXISTS {
@@ -1275,6 +1526,20 @@ deriv:PDR6_StructuralDependencyFromSource rdf:type sh:SPARQLRule ;
                 ?depRel archimate:permittedBy ?permits .
                 ?permSourceType ?permits ?permTargetType .
             }
+
+            # --- RDF 1.2 provenance ------------------------------------------
+            # The premises' own reifiers, cited by derivedFrom. OPTIONAL so that a premise
+            # nobody reified still derives (core validation reports the missing reifier).
+            OPTIONAL { ?premise1 rdf:reifies <<( ?a ?structRel ?b )>> }
+            OPTIONAL { ?premise2 rdf:reifies <<( ?a ?depRel ?c )>> }
+            # One reifier per justification: the IRI hashes the conclusion, the rule and
+            # both premises, so re-running the rule mints nothing new, and two chains that
+            # reach the same conclusion stay two separately explainable reifiers of one triple.
+            BIND(SHA1(CONCAT(STR(?b), " ", STR(?depRel), " ", STR(?c), " PDR6_StructuralDependencyFromSource ",
+                             STR(?a), " ", STR(?structRel), " ", STR(?b), " ",
+                             STR(?a), " ", STR(?depRel), " ", STR(?c))) AS ?derivedHash)
+            BIND(IRI(CONCAT("urn:archimate:derived:", ?derivedHash)) AS ?derived)
+            BIND(CONCAT("derived_", ?derivedHash) AS ?derivedId)
         }
     """ .
 
@@ -1285,13 +1550,23 @@ deriv:PDR7_DependencyChain rdf:type sh:SPARQLRule ;
     sh:prefixes <https://purl.org/archimate/derivation> ;
     sh:construct """
         CONSTRUCT {
-            ?a ?weakerRel ?c .
-            <<?a ?weakerRel ?c>> archimate:confidence archimate:PotentialDerivation ;
-                                archimate:derivationRule deriv:PDR7_DependencyChain ;
-                                archimate:description "Derived via PDR7: dependency chain" ;
-                                archimate:derivedFrom <<?a ?rel1 ?b>>, <<?b ?rel2 ?c>> .
+            ?derived rdf:reifies <<( ?a ?weakerRel ?c )>> ;
+                rdf:type archimate:Relationship ;
+                archimate:identifier ?derivedId ;
+                archimate:confidence archimate:PotentialDerivation ;
+                archimate:derivationRule deriv:PDR7_DependencyChain ;
+                archimate:description "Derived via PDR7: dependency chain" ;
+                archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?rel1 archimate:permittedBy ?permitsRel1 .
+            ?rel2 archimate:permittedBy ?permitsRel2 .
+
             ?a ?rel1 ?b .
             ?b ?rel2 ?c .
             
@@ -1308,13 +1583,6 @@ deriv:PDR7_DependencyChain rdf:type sh:SPARQLRule ;
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?a ?weakerRel ?c }
 
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?rel1 archimate:permittedBy ?permitsRel1 }
-            FILTER EXISTS { ?rel2 archimate:permittedBy ?permitsRel2 }
-
             # Appendix B permits this relationship between these endpoint types.
             # Requires archimate_derivation_axioms.ttl.
             FILTER EXISTS {
@@ -1323,6 +1591,20 @@ deriv:PDR7_DependencyChain rdf:type sh:SPARQLRule ;
                 ?weakerRel archimate:permittedBy ?permits .
                 ?permSourceType ?permits ?permTargetType .
             }
+
+            # --- RDF 1.2 provenance ------------------------------------------
+            # The premises' own reifiers, cited by derivedFrom. OPTIONAL so that a premise
+            # nobody reified still derives (core validation reports the missing reifier).
+            OPTIONAL { ?premise1 rdf:reifies <<( ?a ?rel1 ?b )>> }
+            OPTIONAL { ?premise2 rdf:reifies <<( ?b ?rel2 ?c )>> }
+            # One reifier per justification: the IRI hashes the conclusion, the rule and
+            # both premises, so re-running the rule mints nothing new, and two chains that
+            # reach the same conclusion stay two separately explainable reifiers of one triple.
+            BIND(SHA1(CONCAT(STR(?a), " ", STR(?weakerRel), " ", STR(?c), " PDR7_DependencyChain ",
+                             STR(?a), " ", STR(?rel1), " ", STR(?b), " ",
+                             STR(?b), " ", STR(?rel2), " ", STR(?c))) AS ?derivedHash)
+            BIND(IRI(CONCAT("urn:archimate:derived:", ?derivedHash)) AS ?derived)
+            BIND(CONCAT("derived_", ?derivedHash) AS ?derivedId)
         }
     """ .
 
@@ -1333,13 +1615,22 @@ deriv:PDR8_FlowStructural rdf:type sh:SPARQLRule ;
     sh:prefixes <https://purl.org/archimate/derivation> ;
     sh:construct """
         CONSTRUCT {
-            ?a archimate:flow ?c .
-            <<?a archimate:flow ?c>> archimate:confidence archimate:PotentialDerivation ;
-                                     archimate:derivationRule deriv:PDR8_FlowStructural ;
-                                     archimate:description "Derived via PDR8: flow + structural" ;
-                                     archimate:derivedFrom <<?a archimate:flow ?b>>, <<?b ?structRel ?c>> .
+            ?derived rdf:reifies <<( ?a archimate:flow ?c )>> ;
+                rdf:type archimate:Relationship ;
+                archimate:identifier ?derivedId ;
+                archimate:confidence archimate:PotentialDerivation ;
+                archimate:derivationRule deriv:PDR8_FlowStructural ;
+                archimate:description "Derived via PDR8: flow + structural" ;
+                archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?structRel archimate:permittedBy ?permitsStructRel .
+
             ?a archimate:flow ?b .
             ?b ?structRel ?c .
             
@@ -1347,12 +1638,6 @@ deriv:PDR8_FlowStructural rdf:type sh:SPARQLRule ;
             
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?a archimate:flow ?c }
-
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?structRel archimate:permittedBy ?permitsStructRel }
 
             # Appendix B permits this relationship between these endpoint types.
             # Requires archimate_derivation_axioms.ttl.
@@ -1362,6 +1647,20 @@ deriv:PDR8_FlowStructural rdf:type sh:SPARQLRule ;
                 archimate:flow archimate:permittedBy ?permits .
                 ?permSourceType ?permits ?permTargetType .
             }
+
+            # --- RDF 1.2 provenance ------------------------------------------
+            # The premises' own reifiers, cited by derivedFrom. OPTIONAL so that a premise
+            # nobody reified still derives (core validation reports the missing reifier).
+            OPTIONAL { ?premise1 rdf:reifies <<( ?a archimate:flow ?b )>> }
+            OPTIONAL { ?premise2 rdf:reifies <<( ?b ?structRel ?c )>> }
+            # One reifier per justification: the IRI hashes the conclusion, the rule and
+            # both premises, so re-running the rule mints nothing new, and two chains that
+            # reach the same conclusion stay two separately explainable reifiers of one triple.
+            BIND(SHA1(CONCAT(STR(?a), " ", STR(archimate:flow), " ", STR(?c), " PDR8_FlowStructural ",
+                             STR(?a), " ", STR(archimate:flow), " ", STR(?b), " ",
+                             STR(?b), " ", STR(?structRel), " ", STR(?c))) AS ?derivedHash)
+            BIND(IRI(CONCAT("urn:archimate:derived:", ?derivedHash)) AS ?derived)
+            BIND(CONCAT("derived_", ?derivedHash) AS ?derivedId)
         }
     """ .
 
@@ -1372,13 +1671,23 @@ deriv:PDR9_StructuralDynamicReverse rdf:type sh:SPARQLRule ;
     sh:prefixes <https://purl.org/archimate/derivation> ;
     sh:construct """
         CONSTRUCT {
-            ?b ?dynRel ?c .
-            <<?b ?dynRel ?c>> archimate:confidence archimate:PotentialDerivation ;
-                             archimate:derivationRule deriv:PDR9_StructuralDynamicReverse ;
-                             archimate:description "Derived via PDR9: structural + dynamic (reverse)" ;
-                             archimate:derivedFrom <<?a ?structRel ?b>>, <<?a ?dynRel ?c>> .
+            ?derived rdf:reifies <<( ?b ?dynRel ?c )>> ;
+                rdf:type archimate:Relationship ;
+                archimate:identifier ?derivedId ;
+                archimate:confidence archimate:PotentialDerivation ;
+                archimate:derivationRule deriv:PDR9_StructuralDynamicReverse ;
+                archimate:description "Derived via PDR9: structural + dynamic (reverse)" ;
+                archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?dynRel archimate:permittedBy ?permitsDynRel .
+            ?structRel archimate:permittedBy ?permitsStructRel .
+
             ?a ?structRel ?b .
             ?a ?dynRel ?c .
             
@@ -1388,13 +1697,6 @@ deriv:PDR9_StructuralDynamicReverse rdf:type sh:SPARQLRule ;
             FILTER(?b != ?c)
             FILTER NOT EXISTS { ?b ?dynRel ?c }
 
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?dynRel archimate:permittedBy ?permitsDynRel }
-            FILTER EXISTS { ?structRel archimate:permittedBy ?permitsStructRel }
-
             # Appendix B permits this relationship between these endpoint types.
             # Requires archimate_derivation_axioms.ttl.
             FILTER EXISTS {
@@ -1403,6 +1705,20 @@ deriv:PDR9_StructuralDynamicReverse rdf:type sh:SPARQLRule ;
                 ?dynRel archimate:permittedBy ?permits .
                 ?permSourceType ?permits ?permTargetType .
             }
+
+            # --- RDF 1.2 provenance ------------------------------------------
+            # The premises' own reifiers, cited by derivedFrom. OPTIONAL so that a premise
+            # nobody reified still derives (core validation reports the missing reifier).
+            OPTIONAL { ?premise1 rdf:reifies <<( ?a ?structRel ?b )>> }
+            OPTIONAL { ?premise2 rdf:reifies <<( ?a ?dynRel ?c )>> }
+            # One reifier per justification: the IRI hashes the conclusion, the rule and
+            # both premises, so re-running the rule mints nothing new, and two chains that
+            # reach the same conclusion stay two separately explainable reifiers of one triple.
+            BIND(SHA1(CONCAT(STR(?b), " ", STR(?dynRel), " ", STR(?c), " PDR9_StructuralDynamicReverse ",
+                             STR(?a), " ", STR(?structRel), " ", STR(?b), " ",
+                             STR(?a), " ", STR(?dynRel), " ", STR(?c))) AS ?derivedHash)
+            BIND(IRI(CONCAT("urn:archimate:derived:", ?derivedHash)) AS ?derived)
+            BIND(CONCAT("derived_", ?derivedHash) AS ?derivedId)
         }
     """ .
 
@@ -1413,11 +1729,13 @@ deriv:PDR10_FlowChain rdf:type sh:SPARQLRule ;
     sh:prefixes <https://purl.org/archimate/derivation> ;
     sh:construct """
         CONSTRUCT {
-            ?a archimate:flow ?c .
-            <<?a archimate:flow ?c>> archimate:confidence archimate:PotentialDerivation ;
-                                     archimate:derivationRule deriv:PDR10_FlowChain ;
-                                     archimate:description "Derived via PDR10: flow chain" ;
-                                     archimate:derivedFrom <<?a archimate:flow ?b>>, <<?b archimate:flow ?c>> .
+            ?derived rdf:reifies <<( ?a archimate:flow ?c )>> ;
+                rdf:type archimate:Relationship ;
+                archimate:identifier ?derivedId ;
+                archimate:confidence archimate:PotentialDerivation ;
+                archimate:derivationRule deriv:PDR10_FlowChain ;
+                archimate:description "Derived via PDR10: flow chain" ;
+                archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
             ?a archimate:flow ?b .
@@ -1434,6 +1752,20 @@ deriv:PDR10_FlowChain rdf:type sh:SPARQLRule ;
                 archimate:flow archimate:permittedBy ?permits .
                 ?permSourceType ?permits ?permTargetType .
             }
+
+            # --- RDF 1.2 provenance ------------------------------------------
+            # The premises' own reifiers, cited by derivedFrom. OPTIONAL so that a premise
+            # nobody reified still derives (core validation reports the missing reifier).
+            OPTIONAL { ?premise1 rdf:reifies <<( ?a archimate:flow ?b )>> }
+            OPTIONAL { ?premise2 rdf:reifies <<( ?b archimate:flow ?c )>> }
+            # One reifier per justification: the IRI hashes the conclusion, the rule and
+            # both premises, so re-running the rule mints nothing new, and two chains that
+            # reach the same conclusion stay two separately explainable reifiers of one triple.
+            BIND(SHA1(CONCAT(STR(?a), " ", STR(archimate:flow), " ", STR(?c), " PDR10_FlowChain ",
+                             STR(?a), " ", STR(archimate:flow), " ", STR(?b), " ",
+                             STR(?b), " ", STR(archimate:flow), " ", STR(?c))) AS ?derivedHash)
+            BIND(IRI(CONCAT("urn:archimate:derived:", ?derivedHash)) AS ?derived)
+            BIND(CONCAT("derived_", ?derivedHash) AS ?derivedId)
         }
     """ .
 
@@ -1444,13 +1776,22 @@ deriv:PDR11_TriggeringStructuralReverse rdf:type sh:SPARQLRule ;
     sh:prefixes <https://purl.org/archimate/derivation> ;
     sh:construct """
         CONSTRUCT {
-            ?a archimate:triggering ?c .
-            <<?a archimate:triggering ?c>> archimate:confidence archimate:PotentialDerivation ;
-                                           archimate:derivationRule deriv:PDR11_TriggeringStructuralReverse ;
-                                           archimate:description "Derived via PDR11: triggering + structural (reverse)" ;
-                                           archimate:derivedFrom <<?a archimate:triggering ?b>>, <<?c ?structRel ?b>> .
+            ?derived rdf:reifies <<( ?a archimate:triggering ?c )>> ;
+                rdf:type archimate:Relationship ;
+                archimate:identifier ?derivedId ;
+                archimate:confidence archimate:PotentialDerivation ;
+                archimate:derivationRule deriv:PDR11_TriggeringStructuralReverse ;
+                archimate:description "Derived via PDR11: triggering + structural (reverse)" ;
+                archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?structRel archimate:permittedBy ?permitsStructRel .
+
             ?a archimate:triggering ?b .
             ?c ?structRel ?b .
             
@@ -1458,12 +1799,6 @@ deriv:PDR11_TriggeringStructuralReverse rdf:type sh:SPARQLRule ;
             
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?a archimate:triggering ?c }
-
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?structRel archimate:permittedBy ?permitsStructRel }
 
             # Appendix B permits this relationship between these endpoint types.
             # Requires archimate_derivation_axioms.ttl.
@@ -1473,6 +1808,20 @@ deriv:PDR11_TriggeringStructuralReverse rdf:type sh:SPARQLRule ;
                 archimate:triggering archimate:permittedBy ?permits .
                 ?permSourceType ?permits ?permTargetType .
             }
+
+            # --- RDF 1.2 provenance ------------------------------------------
+            # The premises' own reifiers, cited by derivedFrom. OPTIONAL so that a premise
+            # nobody reified still derives (core validation reports the missing reifier).
+            OPTIONAL { ?premise1 rdf:reifies <<( ?a archimate:triggering ?b )>> }
+            OPTIONAL { ?premise2 rdf:reifies <<( ?c ?structRel ?b )>> }
+            # One reifier per justification: the IRI hashes the conclusion, the rule and
+            # both premises, so re-running the rule mints nothing new, and two chains that
+            # reach the same conclusion stay two separately explainable reifiers of one triple.
+            BIND(SHA1(CONCAT(STR(?a), " ", STR(archimate:triggering), " ", STR(?c), " PDR11_TriggeringStructuralReverse ",
+                             STR(?a), " ", STR(archimate:triggering), " ", STR(?b), " ",
+                             STR(?c), " ", STR(?structRel), " ", STR(?b))) AS ?derivedHash)
+            BIND(IRI(CONCAT("urn:archimate:derived:", ?derivedHash)) AS ?derived)
+            BIND(CONCAT("derived_", ?derivedHash) AS ?derivedId)
         }
     """ .
 
@@ -1483,13 +1832,23 @@ deriv:PDR12_GroupingDerivation rdf:type sh:SPARQLRule ;
     sh:prefixes <https://purl.org/archimate/derivation> ;
     sh:construct """
         CONSTRUCT {
-            ?a ?targetRel ?c .
-            <<?a ?targetRel ?c>> archimate:confidence archimate:PotentialDerivation ;
-                                archimate:derivationRule deriv:PDR12_GroupingDerivation ;
-                                archimate:description "Derived via PDR12: grouping element derivation" ;
-                                archimate:derivedFrom <<?b ?sourceRel ?a>>, <<?b ?targetRel ?c>> .
+            ?derived rdf:reifies <<( ?a ?targetRel ?c )>> ;
+                rdf:type archimate:Relationship ;
+                archimate:identifier ?derivedId ;
+                archimate:confidence archimate:PotentialDerivation ;
+                archimate:derivationRule deriv:PDR12_GroupingDerivation ;
+                archimate:description "Derived via PDR12: grouping element derivation" ;
+                archimate:derivedFrom ?premise1 , ?premise2 .
         }
         WHERE {
+            # Relationship types first. Only the eleven concrete relations carry
+            # archimate:permittedBy, so this binds each relationship variable to a concrete
+            # relation before the chain is matched: the chain then joins on known predicates,
+            # and an abstract superproperty (which rdfs:subPropertyOf reflexivity would
+            # otherwise let bind) is never cited as a source edge nobody drew.
+            ?sourceRel archimate:permittedBy ?permitsSourceRel .
+            ?targetRel archimate:permittedBy ?permitsTargetRel .
+
             ?b ?sourceRel ?a .
             ?b ?targetRel ?c .
             
@@ -1498,27 +1857,20 @@ deriv:PDR12_GroupingDerivation rdf:type sh:SPARQLRule ;
             
             # Source relationship must be aggregation or composition
             {
-                ?sourceRel rdfs:subPropertyOf+ archimate:aggregation
+                ?sourceRel rdfs:subPropertyOf* archimate:aggregation
             } UNION {
-                ?sourceRel rdfs:subPropertyOf+ archimate:composition  
+                ?sourceRel rdfs:subPropertyOf* archimate:composition  
             }
             
             # Target relationship must be realization or assignment
             {
-                ?targetRel rdfs:subPropertyOf+ archimate:realization
+                ?targetRel rdfs:subPropertyOf* archimate:realization
             } UNION {
-                ?targetRel rdfs:subPropertyOf+ archimate:assignment
+                ?targetRel rdfs:subPropertyOf* archimate:assignment
             }
             
             FILTER(?a != ?c)
             FILTER NOT EXISTS { ?a ?targetRel ?c }
-
-            # Cite only concrete relationships. rdfs:subPropertyOf is reflexive under
-            # RDFS entailment, so an abstract superproperty binds here too and would be
-            # recorded as a source edge nobody drew. Only the eleven concrete relations
-            # carry archimate:permittedBy.
-            FILTER EXISTS { ?sourceRel archimate:permittedBy ?permitsSourceRel }
-            FILTER EXISTS { ?targetRel archimate:permittedBy ?permitsTargetRel }
 
             # Appendix B permits this relationship between these endpoint types.
             # Requires archimate_derivation_axioms.ttl.
@@ -1528,6 +1880,20 @@ deriv:PDR12_GroupingDerivation rdf:type sh:SPARQLRule ;
                 ?targetRel archimate:permittedBy ?permits .
                 ?permSourceType ?permits ?permTargetType .
             }
+
+            # --- RDF 1.2 provenance ------------------------------------------
+            # The premises' own reifiers, cited by derivedFrom. OPTIONAL so that a premise
+            # nobody reified still derives (core validation reports the missing reifier).
+            OPTIONAL { ?premise1 rdf:reifies <<( ?b ?sourceRel ?a )>> }
+            OPTIONAL { ?premise2 rdf:reifies <<( ?b ?targetRel ?c )>> }
+            # One reifier per justification: the IRI hashes the conclusion, the rule and
+            # both premises, so re-running the rule mints nothing new, and two chains that
+            # reach the same conclusion stay two separately explainable reifiers of one triple.
+            BIND(SHA1(CONCAT(STR(?a), " ", STR(?targetRel), " ", STR(?c), " PDR12_GroupingDerivation ",
+                             STR(?b), " ", STR(?sourceRel), " ", STR(?a), " ",
+                             STR(?b), " ", STR(?targetRel), " ", STR(?c))) AS ?derivedHash)
+            BIND(IRI(CONCAT("urn:archimate:derived:", ?derivedHash)) AS ?derived)
+            BIND(CONCAT("derived_", ?derivedHash) AS ?derivedId)
         }
     """ .
 

@@ -68,7 +68,7 @@
 	<h2>Versioning</h2>
 	<p>Version information for the ontology can be found in the OWL attribute <code>owl:versionInfo</code>. The root namespace (<code>https://purl.org/archimate#</code>) resolves to the latest version of the ontology and specification.</p>
 
-	<h2>General Definitions</h2>
+	<h2>The Language</h2>
 	
 	<h3><a name="ArchiMate"></a>ArchiMate</h3>
 	<p>ArchiMate Enterprise Architecture modeling language, a visual language with a set of default iconography for describing, analyzing, and communicating many concerns of Enterprise Architectures as they change over time. The standard provides a set of entities and relationships with their corresponding iconography for the representation of Architecture Descriptions.</p>
@@ -79,43 +79,98 @@
 	<h3><a name="VisualLanguage"></a>Visual Language</h3>
 	<p>A type of language that uses visual elements to convey meaning.</p>
 
-	<h2>ArchiMate Definitions</h2>
-	
 	<h3><a name="ArchiMateCoreFramework"></a>ArchiMate Core Framework</h3>
 	<p>A reference structure used to classify elements of the ArchiMate core language. It consists of three layers and three aspects.</p>
 
 	<h3><a name="ArchiMateCoreLanguage"></a>ArchiMate Core Language</h3>
 	<p>The central part of the ArchiMate language that defines the concepts to model Enterprise Architectures. It includes concepts from three layers: Business, Application, and Technology (including Physical).</p>
 
-	<h3><a name="ArchitectureView"></a>Architecture View</h3>
-	<p>A representation of a system from the perspective of a related set of concerns.</p>
 
-	<h3><a name="ArchitectureViewpoint"></a>Architecture Viewpoint</h3>
-	<p>A specification of the conventions for a particular kind of architecture view.</p>
+	<h2>Relationships in RDF 1.2</h2>
+	<p>A relationship's type is an OWL object property (<a href="#assignment">assignment</a>, <a href="#serving">serving</a>, and so on), and each relationship in a model is an RDF 1.2 reifier of the triple it connects, typed <a href="#Relationship">Relationship</a> and carrying the relationship's identifier, name, documentation and attributes. Turtle's annotation syntax asserts the triple and names its reifier in one statement:</p>
+	<pre><code>:actor archimate:assignment :process ~ :rel_1 {| a archimate:Relationship ;
+    archimate:identifier "rel_1" ; archimate:name "Handles orders" |} .</code></pre>
+	<p>The reifier is what a model, a grouping or another relationship refers to, and two relationships of the same type between the same two elements are two reifiers of one triple. Reading and writing the ontology requires an RDF 1.2 / SPARQL 1.2 engine.</p>
 
-	<h3><a name="Aspect"></a>Aspect</h3>
-	<p>Classification of elements based on layer-independent characteristics related to the concerns of different stakeholders. Used for positioning elements in the ArchiMate metamodel.</p>
+	<h2>ArchiMate 4 Compatibility</h2>
+	<p>ArchiMate 4 turns the generic concepts of the ArchiMate 3.2 metamodel into its concrete elements and drops their layer variants. They are declared here as abstract classes above the 3.2 layer elements, under the names ArchiMate 4 uses (<a href="#Process">Process</a>, <a href="#Function">Function</a>, <a href="#Interaction">Interaction</a>, <a href="#Event">Event</a>, <a href="#Collaboration">Collaboration</a>, <a href="#Service">Service</a>, <a href="#Interface">Interface</a>, <a href="#Role">Role</a>), so a query written against ArchiMate 4 &mdash; <code>?x rdf:type/rdfs:subClassOf* archimate:Process</code> &mdash; returns every process in a 3.2 model. They change no validation result.</p>
 
-	<h3><a name="Attribute"></a>Attribute</h3>
-	<p>A property associated with an ArchiMate language element or relationship.</p>
+	<h2>Meta-Ontology Annotations</h2>
+	<h3><a name="abstract"></a>abstract</h3>
+	<p>Marks a class or property as an abstract organizing construct, not intended for direct instantiation or assertion in instance data. Validation shapes targeting concrete model content should exclude entities so marked.</p>
+
+	<h2>ArchiMate General Definitions</h2>
+	<h3><a name="ArchiMate"></a>ArchiMate</h3>
+	<p>ArchiMate Enterprise Architecture modeling language, a visual language with a set of default iconography for describing, analyzing, and communicating many concerns of Enterprise Architectures as they change over time. The standard provides a set of entities and relationships with their corresponding iconography for the representation of Architecture Descriptions.</p>
 
 	<h3><a name="Model"></a>Model</h3>
 	<p>A model contains elements and relationships within an architecture.</p>
 
+	<h3><a name="hasConcept"></a>has concept</h3>
+	<p>Links a Model to an element or relationship it contains. A relationship is named by its reifier IRI (see the RDF 1.2 design note above), e.g. :model1 archimate:hasConcept :rel_001 .</p>
+
 	<h3><a name="Concept"></a>Concept</h3>
 	<p>A conceptual entity within the ArchiMate modeling language.</p>
+
+	<h3><a name="ArchiMateView"></a><a name="ArchitectureView"></a>Architecture View</h3>
+	<p>A representation of a system from the perspective of a related set of concerns.</p>
+
+	<h3><a name="ArchiMateViewpoint"></a><a name="ArchitectureViewpoint"></a>Architecture Viewpoint</h3>
+	<p>A specification of the conventions for a particular kind of architecture view.</p>
+
+	<h3><a name="Attribute"></a>Attribute</h3>
+	<p>A property associated with an ArchiMate language element or relationship.</p>
+
+	<h3><a name="identifier"></a>Identifier</h3>
+	<p>Unique identifier for any ArchiMate concept (element or relationship).</p>
+
+	<h3><a name="name"></a>Name</h3>
+	<p>Human-readable name for any ArchiMate concept (element or relationship). Supports multiple languages: one rdf:langString value per distinct xml:lang for multi-language exchange models.</p>
+
+	<h3><a name="documentation"></a>Documentation</h3>
+	<p>Textual description of any ArchiMate concept (element or relationship). Supports multiple languages: one rdf:langString value per distinct xml:lang for multi-language exchange models.</p>
+
+	<h3><a name="Property"></a>Property</h3>
+	<p>A user-defined key-value pair that can be attached to any ArchiMate concept (element or relationship), per spec Section 2.2. Intended for unschematized metadata and exchange-format round-tripping. For typed, validated attributes use profile owl:DatatypeProperty declarations instead.</p>
+
+	<h3><a name="propertyKey"></a>Property Key</h3>
+	<p>The name of a user-defined concept property (e.g., 'CostCenter', 'Owner').</p>
+
+	<h3><a name="propertyValue"></a>Property Value</h3>
+	<p>A value of a user-defined concept property, in its lexical form. Not functional: the Exchange Format repeats a property's value, one per xml:lang, so a Property may hold several, each a plain string or an rdf:langString.</p>
+
+	<h3><a name="PropertyDefinition"></a>Property Definition</h3>
+	<p>The declaration of a user-defined property: its identifier, its name and the data type of its values. Corresponds to the propertyDefinition of the ArchiMate Model Exchange File Format. One definition serves every Property that follows it, and may exist without any. It is not an ArchiMate concept, so it has its own identifier and name properties rather than archimate:identifier and archimate:name, whose domain is Concept.</p>
+
+	<h3><a name="hasPropertyDefinition"></a>has Property Definition</h3>
+	<p>The definition a user-defined concept property follows. Optional: a Property without one is an untyped string named by its propertyKey.</p>
+
+	<h3><a name="propertyDefinitionIdentifier"></a>Property Definition Identifier</h3>
+	<p>The identifier of a property definition, unique within its model.</p>
+
+	<h3><a name="propertyDefinitionName"></a>Property Definition Name</h3>
+	<p>The name of a property definition. Supports multiple languages: one rdf:langString value per distinct xml:lang.</p>
+
+	<h3><a name="propertyDataType"></a>Property Data Type</h3>
+	<p>The data type of a property definition's values, one of the six of the ArchiMate Model Exchange File Format: string, boolean, currency, date, time, number. It describes the values; propertyValue keeps them in their lexical form.</p>
+
+	<h3><a name="hasProperty"></a>has Property</h3>
+	<p>Attaches one or more user-defined key-value properties to any ArchiMate concept. Domain is Concept, so this applies to both elements (directly) and relationships (on the relationship's reifier).</p>
 
 	<h3><a name="Element"></a>Element</h3>
 	<p>A fundamental building block within an architecture model.</p>
 
-	<h3><a name="CompositeElement"></a>CompositeElement</h3>
-	<p>An element that does not necessarily fit in a single aspect of the framework but may combine two or more aspects (spec Section 3.3). Two sub-kinds exist: <a href="#GenericComposite">GenericComposite</a> (Grouping, Location) and <a href="#LayerComposite">LayerComposite</a> (Product, Node). Each has distinct composition/aggregation semantics — no universal composition rule applies across all composites.</p>
+	<h3><a name="Relationship"></a>Relationship</h3>
+	<p>A relationship between two ArchiMate concepts. Each instance is an RDF 1.2 reifier: it reifies exactly one triple whose predicate is one of the concrete relationship properties (assignment, serving, realization, etc.), and that predicate is the relationship's type. As an archimate:Concept it carries identifier, name and documentation; it also carries the type-specific attributes accessType, influenceModifier and isDirected. Model it with Turtle annotation syntax, which asserts the triple and names the reifier in one statement: :a archimate:serving :b ~ :rel_1 {| a archimate:Relationship ; archimate:name "..." |} . No OWL axiom connects the class to the properties; SHACL enforces the link. See the block comments above for the full design rationale and the alternatives considered.</p>
 
-	<h3><a name="GenericComposite"></a>GenericComposite</h3>
-	<p>A cross-cutting composite element that is layer-independent and imposes no semantic constraint on what it contains. Grouping organizes arbitrary concepts by common characteristic; Location anchors elements to a physical or conceptual place. Both are unrestricted in what they may compose or aggregate.</p>
+	<h3><a name="RelationshipConnector"></a>Relationship Connector</h3>
+	<p>A connector that connects relationships of the same type between elements. Not a relationship itself: Appendix B.6 names element, relationship and relationship connector as the three kinds of concept a relationship can connect.</p>
 
-	<h3><a name="LayerComposite"></a>LayerComposite</h3>
-	<p>A composite element that belongs to a specific layer and has well-defined, layer-specific composition/aggregation targets. Product (Business) packages services and passive structure; Node (Technology) contains active sub-elements (Device, SystemSoftware, TechnologyInterface). Each has distinct allowed targets per Appendix B — no shared universal rule applies.</p>
+	<h3><a name="Aspect"></a>Aspect</h3>
+	<p>Classification of elements based on layer-independent characteristics related to the concerns of different stakeholders. Used for positioning elements in the ArchiMate metamodel.</p>
+
+	<h3><a name="StructureAspect"></a>Structure Aspect</h3>
+	<p>Represents the structural elements of the enterprise architecture, including active and passive structure elements.</p>
 
 	<h3><a name="ActiveStructure"></a>Active Structure</h3>
 	<p>A category of elements that perform behavior and collaborate to provide services.</p>
@@ -126,50 +181,145 @@
 	<h3><a name="InternalActiveStructure"></a>Internal Active Structure</h3>
 	<p>A category of internal elements that perform behavior and collaborate to provide services.</p>
 
-	<h3><a name="Behavior"></a>Behavior</h3>
+	<h3><a name="PassiveStructure"></a>Passive Structure</h3>
+	<p>Represents structural elements that are used or produced by behavior elements.</p>
+
+	<h3><a name="BehaviorAspect"></a>Behavior</h3>
 	<p>Represents elements that define the behavior performed by active structure elements.</p>
+
+	<h3><a name="InternalBehavior"></a>Internal Behavior</h3>
+	<p>An internal behavior element represents a unit of activity that can be performed by one or more active structure elements.</p>
 
 	<h3><a name="ExternalBehavior"></a>External Behavior</h3>
 	<p>Represents external elements (also called services) that define the behavior performed by active structure elements.</p>
 
-	<h3><a name="InternalBehavior"></a>Internal Behavior</h3>
-	<p>Represents internal elements that define the behavior performed by active structure elements.</p>
+	<h3><a name="CollectiveBehavior"></a>Collective Behavior</h3>
+	<p>Represents collective behavior (interaction) that is performed by a collaboration of multiple structural elements.</p>
 
-	<h3><a name="Event"></a>Event</h3>
-	<p>Represents elements that define the behavior performed by active structure elements.</p>
+	<h3><a name="MotivationAspect"></a>Motivation</h3>
+	<p>A cross-cutting aspect that represents drivers, goals, requirements, and principles in an enterprise architecture.</p>
 
-	<h3><a name="PassiveStructure"></a>Passive Structure</h3>
-	<p>Represents structural elements that are used or produced by behavior elements.</p>
+	<h3><a name="CompositeElement"></a>Composite Element</h3>
+	<p>An element that does not necessarily fit in a single aspect of the framework but may combine two or more aspects (spec Section 3.3). Two sub-kinds exist: GenericComposite (Grouping, Location) and LayerComposite (Product, Node, Plateau). Each has distinct composition/aggregation semantics — no universal composition rule applies across all composites.</p>
+
+	<h3><a name="GenericComposite"></a>Generic Composite</h3>
+	<p>A cross-cutting composite element that is layer-independent and imposes no semantic constraint on what it contains. Grouping organizes arbitrary concepts by common characteristic; Location anchors elements to a physical or conceptual place. Both are unrestricted in what they may compose or aggregate.</p>
+
+	<h3><a name="LayerComposite"></a>Layer Composite</h3>
+	<p>A composite element that belongs to a specific layer and has well-defined, layer-specific composition/aggregation targets. Product (Business) packages services and passive structure; Node (Technology) contains active sub-elements (Device, SystemSoftware, TechnologyInterface); Plateau (I&amp;M) represents a full architectural state and contains nearly all element types. Each has distinct allowed targets per Appendix B — no shared universal rule applies.</p>
+
+	<h3><a name="Domain"></a>Domain</h3>
+	<p>Classification of concepts used by the restrictions that govern derivation. A derivation is refused when the intermediate element a chain passes through sits in a domain matching neither endpoint. Domains cut across layers and cannot be inferred from them: the Core domain additionally covers the physical extension, the location element and the grouping element, none of which follow the generic metamodel template that defines archimate:CoreLayer.</p>
+
+	<h3><a name="CoreDomain"></a>Core Domain</h3>
+	<p>The Business, Application and Technology layers, together with the physical extension, the location element and the grouping element.</p>
+
+	<h3><a name="StrategyDomain"></a>Strategy Domain</h3>
+	<p>The strategy concepts.</p>
+
+	<h3><a name="MotivationDomain"></a>Motivation Domain</h3>
+	<p>The motivation concepts.</p>
+
+	<h3><a name="ImplementationAndMigrationDomain"></a>Implementation and Migration Domain</h3>
+	<p>The implementation and migration concepts.</p>
 
 	<h3><a name="Layer"></a>Layer</h3>
 	<p>A major division in the architecture that categorizes elements according to their scope and purpose.</p>
+
+	<h3><a name="CoreLayer"></a>Core Layer</h3>
+	<p>The three layers of the ArchiMate Core Framework (Section 3.4): Business, Application, and Technology. These follow the generic metamodel template (Figure 5).</p>
+
+	<h3><a name="ExtendedLayer"></a>Extended Layer</h3>
+	<p>Layers added by the ArchiMate Full Framework (Section 3.5) beyond the core: Strategy, Physical, and Implementation &amp; Migration. Each has its own metamodel patterns.</p>
+
+	<h3><a name="StrategyLayer"></a>Strategy Layer</h3>
+	<p>Represents elements that define an organization's strategic direction and choices.</p>
 
 	<h3><a name="BusinessLayer"></a>Business Layer</h3>
 	<p>Represents elements and relationships that describe the organization's business functions and processes.</p>
 
 	<h3><a name="ApplicationLayer"></a>Application Layer</h3>
-	<p>Represents elements and relationships that describe the organization's business functions and processes.</p>
+	<p>Represents the software applications and their components that support business processes and provide services to users and other applications.</p>
 
-	<h3><a name="Relationship"></a>Relationship</h3>
-	<p>A relationship between two elements within an architecture model.</p>
+	<h3><a name="TechnologyLayer"></a>Technology Layer</h3>
+	<p>Represents the physical and software infrastructure that supports the Application Layer and, ultimately, the Business Layer. It focuses on the hardware, software, and networking components required to run applications and deliver business functionality.</p>
 
-	<h3><a name="RelationshipConnector"></a>Relationship Connector</h3>
-	<p>A connector element that connects relationships between elements.</p>
+	<h3><a name="PhysicalLayer"></a>Physical Layer</h3>
+	<p>Represents physical equipment, materials, and distribution networks used to carry out business activities. An extension to the Technology Layer (Section 10.5).</p>
 
-	<h3><a name="structuralRelationship"></a>Structural Relationship</h3>
-	<p>A structural relationship defines the static construction or composition of concepts.</p>
+	<h3><a name="ImplementationAndMigrationLayer"></a>Implementation and Migration Layer</h3>
+	<p>Represents elements related to projects, programs, and transition architectures.</p>
 
-	<h3><a name="dependencyRelationship"></a>Dependency Relationship</h3>
-	<p>A dependency relationship models how elements depend on each other.</p>
+	<h2>Generic Metamodel Concepts (ArchiMate 4 compatibility)</h2>
+	<h3><a name="Process"></a>Process</h3>
+	<p>Generic process of the ArchiMate 3.2 metamodel (Figure 12): a sequence of behaviours that achieves a specific result. Abstract in 3.2, specialized by the business, application and technology processes; a concrete element in ArchiMate 4.</p>
 
-	<h3><a name="dynamicRelationship"></a>Dynamic Relationship</h3>
-	<p>A dynamic relationship models behavioral dependencies between elements.</p>
+	<h3><a name="Function"></a>Function</h3>
+	<p>Generic function of the ArchiMate 3.2 metamodel (Figure 12): a collection of behaviour based on a chosen set of criteria, such as required resources or competencies. Abstract in 3.2; a concrete element in ArchiMate 4.</p>
 
-	<h3><a name="OtherRelationship"></a>Other Relationship</h3>
-	<p>Other types of relationships not covered by structural, dependency, or dynamic relationships.</p>
+	<h3><a name="Interaction"></a>Interaction</h3>
+	<p>Generic interaction of the ArchiMate 3.2 metamodel (Figure 12): a unit of collective behaviour performed by two or more internal active structure elements. The specification's name for archimate:CollectiveBehavior. ArchiMate 4 has no interaction element.</p>
 
-	<h2>Elements</h2>
-	
+	<h3><a name="Event"></a>Event</h3>
+	<p>Generic event of the ArchiMate 3.2 metamodel (Figure 4): a state change. Abstract in 3.2, specialized by the business, application, technology and implementation events; a concrete element in ArchiMate 4.</p>
+
+	<h3><a name="Collaboration"></a>Collaboration</h3>
+	<p>Generic collaboration of the ArchiMate 3.2 metamodel (Figure 12): an aggregate of two or more internal active structure elements that work together to perform collective behaviour. Abstract in 3.2; a concrete element in ArchiMate 4.</p>
+
+	<h3><a name="Service"></a>Service</h3>
+	<p>Generic service of the ArchiMate 3.2 metamodel (Figure 4): an explicitly defined exposed behaviour. The specification's name for archimate:ExternalBehavior; a concrete element in ArchiMate 4.</p>
+
+	<h3><a name="Interface"></a>Interface</h3>
+	<p>Generic interface of the ArchiMate 3.2 metamodel (Figure 4): a point of access where one or more services are made available to the environment. The specification's name for archimate:ExternalActiveStructure; a concrete element in ArchiMate 4.</p>
+
+	<h3><a name="Role"></a>Role</h3>
+	<p>The responsibility for performing specific behaviour, to which an actor can be assigned. Generic across the layers in ArchiMate 4; in 3.2 only archimate:BusinessRole specializes it.</p>
+
+	<h2>Motivation Elements</h2>
+	<h3><a name="Stakeholder"></a>Stakeholder</h3>
+	<p>An individual or group with an interest in the architecture.</p>
+
+	<h3><a name="Driver"></a>Driver</h3>
+	<p>An external or internal factor that influences architecture decisions.</p>
+
+	<h3><a name="Assessment"></a>Assessment</h3>
+	<p>An evaluation of an architecture driver, such as a SWOT analysis.</p>
+
+	<h3><a name="Goal"></a>Goal</h3>
+	<p>A high-level outcome that an enterprise aims to achieve.</p>
+
+	<h3><a name="Outcome"></a>Outcome</h3>
+	<p>A measurable result that contributes to achieving a goal.</p>
+
+	<h3><a name="Principle"></a>Principle</h3>
+	<p>A fundamental guideline for architecture decision-making.</p>
+
+	<h3><a name="Requirement"></a>Requirement</h3>
+	<p>A specific need that must be met by the architecture.</p>
+
+	<h3><a name="Constraint"></a>Constraint</h3>
+	<p>A limitation or restriction affecting architecture decisions.</p>
+
+	<h3><a name="Value"></a>Value</h3>
+	<p>The importance or worth of a concept in the enterprise.</p>
+
+	<h3><a name="Meaning"></a>Meaning</h3>
+	<p>The definition or interpretation of a concept in a specific context.</p>
+
+	<h2>Strategy Elements</h2>
+	<h3><a name="Resource"></a>Resource</h3>
+	<p>An asset owned or controlled by an individual or organization.</p>
+
+	<h3><a name="Capability"></a>Capability</h3>
+	<p>An ability that an active structure element possesses.</p>
+
+	<h3><a name="CourseOfAction"></a>Course of Action</h3>
+	<p>An approach or plan for configuring some capabilities and resources of the enterprise.</p>
+
+	<h3><a name="ValueStream"></a>Value Stream</h3>
+	<p>A sequence of activities that create an overall result for a customer, stakeholder, or end user.</p>
+
+	<h2>Business Layer Elements</h2>
 	<h3><a name="BusinessActor"></a>Business Actor</h3>
 	<p>An organizational entity that is capable of performing behavior.</p>
 
@@ -209,6 +359,7 @@
 	<h3><a name="Product"></a>Product</h3>
 	<p>Represents a coherent collection of services and/or passive structure elements, accompanied by a contract, which is offered as a whole to (internal or external) customers.</p>
 
+	<h2>Application Layer Elements</h2>
 	<h3><a name="ApplicationComponent"></a>Application Component</h3>
 	<p>An encapsulation of application functionality aligned to implementation structure, which is modular and replaceable.</p>
 
@@ -222,17 +373,21 @@
 	<p>Represents an automated behavior that can be performed by an application component.</p>
 
 	<h3><a name="ApplicationInteraction"></a>Application Interaction</h3>
-	<p>an encapsulation of application functionality aligned to implementation structure, which is modular and replaceable.</p>
+	<p>A unit of collective application behavior performed by (a collaboration of) two or more application components.</p>
 
 	<h3><a name="ApplicationProcess"></a>Application Process</h3>
-	<p>Addresses a set of related concerns and is tailored for specific stakeholders. A View is specified by means of a Viewpoint, which prescribes the concepts, models, analysis techniques, and visualizations that are provided by the View. The same elements from the Model Tree can be re-used multiple times in the same or different View.</p>
+	<p>A sequence of application behaviors that achieves a specific result.</p>
+
+	<h3><a name="ApplicationEvent"></a>Application Event</h3>
+	<p>An application event represents an application state change.</p>
 
 	<h3><a name="ApplicationService"></a>Application Service</h3>
-	<p>represents an explicitly defined exposed application behavior.</p>
+	<p>Represents an explicitly defined exposed application behavior.</p>
 
 	<h3><a name="DataObject"></a>Data Object</h3>
 	<p>Represents data structured for automated processing.</p>
 
+	<h2>Technology Layer Elements</h2>
 	<h3><a name="Node"></a>Node</h3>
 	<p>A computational or physical resource that hosts, manipulates, or interacts with other computational or physical resources.</p>
 
@@ -246,7 +401,7 @@
 	<p>An aggregate of two or more technology internal active structure elements that work together to perform collective technology behavior.</p>
 
 	<h3><a name="TechnologyInterface"></a>Technology Interface</h3>
-	<p>A technology collaboration represents an aggregate of two or more technology internal active structure elements that work together to perform collective technology behavior.</p>
+	<p>A point of access where technology services offered by a node can be accessed.</p>
 
 	<h3><a name="Path"></a>Path</h3>
 	<p>A link between two or more technology internal active structure elements, through which these elements can exchange data, energy, or material.</p>
@@ -272,104 +427,108 @@
 	<h3><a name="Artifact"></a>Artifact</h3>
 	<p>A piece of data that is used or produced in a software development process, or by deployment and operation of an IT system.</p>
 
+	<h2>Physical Elements</h2>
+	<h3><a name="Equipment"></a>Equipment</h3>
+	<p>One or more physical machines, tools, or instruments that can create, use, store, move, or transform materials.</p>
+
+	<h3><a name="Facility"></a>Facility</h3>
+	<p>A physical structure or environment.</p>
+
+	<h3><a name="DistributionNetwork"></a>Distribution Network</h3>
+	<p>A physical network used to transport materials or energy.</p>
+
+	<h3><a name="Material"></a>Material</h3>
+	<p>Tangible physical matter or physical elements.</p>
+
+	<h2>Implementation and Migration Elements</h2>
+	<h3><a name="WorkPackage"></a>Work Package</h3>
+	<p>A series of actions identified and designed to achieve specific results.</p>
+
+	<h3><a name="ImplementationEvent"></a>Implementation Event</h3>
+	<p>A state change related to implementation or migration.</p>
+
+	<h3><a name="Deliverable"></a>Deliverable</h3>
+	<p>A precisely-defined outcome of a work package.</p>
+
+	<h3><a name="Gap"></a>Gap</h3>
+	<p>A statement of difference between two states.</p>
+
+	<h3><a name="Plateau"></a>Plateau</h3>
+	<p>A relatively stable state of the architecture that exists during a limited period of time.</p>
+
+	<h2>Composite Elements</h2>
+	<h3><a name="Grouping"></a>Grouping</h3>
+	<p>An element that aggregates or composes concepts that belong together based on some common characteristic.</p>
+
+	<h3><a name="Location"></a>Location</h3>
+	<p>A conceptual or physical place or position where concepts are located or performed.</p>
+
+	<h2>Base Relationship Properties</h2>
+	<h3><a name="structuralRelationship"></a>structural relationship</h3>
+	<p>Base property for structural relationships that define static construction or composition.</p>
+
+	<h3><a name="dependencyRelationship"></a>dependency relationship</h3>
+	<p>Base property for dependency relationships between elements.</p>
+
+	<h3><a name="dynamicRelationship"></a>dynamic relationship</h3>
+	<p>Base property for dynamic behavioral relationships.</p>
+
+	<h3><a name="otherRelationship"></a><a name="OtherRelationship"></a>Other Relationship</h3>
+	<p>Other types of relationships not covered by structural, dependency, or dynamic relationships. Per spec Section 5.4, covers the specialization relationship.</p>
+
 	<h2>Relationships</h2>
-	
-	<h3><a name="assignment"></a>Assignment</h3>
-	<p>Links active structure elements with units of behavior that are performed by them, or roles that are fulfilled by them.</p>
+	<h3><a name="assignment"></a>assignment</h3>
+	<p>Links active structure elements with behavior that they perform or roles they fulfill.</p>
 
-	<h3><a name="aggregation"></a>Aggregation</h3>
-	<p>Models a whole-part relationship between a composite and its parts.</p>
+	<h3><a name="aggregation"></a>aggregation</h3>
+	<p>Models a whole-part relationship where parts can exist independently.</p>
 
-	<h3><a name="composition"></a>Composition</h3>
-	<p>Indicates that an element consists of one or more other elements.</p>
+	<h3><a name="composition"></a>composition</h3>
+	<p>Models a whole-part relationship where parts cannot exist without the whole.</p>
 
-	<h3><a name="realization"></a>Realization</h3>
-	<p>Indicates that an entity (e.g., a business process or function) realizes another entity (e.g., a business service).</p>
+	<h3><a name="realization"></a>realization</h3>
+	<p>Indicates that an entity realizes or implements another entity.</p>
 
-	<h3><a name="serving"></a>Serving</h3>
-	<p>Models that an element provides its functionality to another element.</p>
+	<h3><a name="serving"></a>serving</h3>
+	<p>Models that an element provides functionality to another element.</p>
 
-	<h3><a name="access"></a>Access</h3>
-	<p>Models the access of a behavior element to a passive structure element.</p>
+	<h3><a name="access"></a>access</h3>
+	<p>Models access of behavior elements to passive structure elements.</p>
 
-	<h3><a name="Read"></a>Read</h3>
-	<p>Indicates that a behavior element reads or retrieves information from a passive structure element.</p>
+	<h3><a name="influence"></a>influence</h3>
+	<p>Models how one element influences another element.</p>
 
-	<h3><a name="Write"></a>Write</h3>
-	<p>Indicates that a behavior element writes or modifies information in a passive structure element.</p>
+	<h3><a name="association"></a>association</h3>
+	<p>Models a relationship not covered by other specific relationship types.</p>
 
-	<h3><a name="ReadWrite"></a>Read-Write</h3>
-	<p>Indicates that a behavior element both reads from and writes to a passive structure element.</p>
+	<h3><a name="triggering"></a>triggering</h3>
+	<p>Models temporal or causal relationships where one behavior triggers another.</p>
 
-	<h3><a name="influence"></a>Influence</h3>
-	<p>Models how an element influences another element.</p>
-
-	<h3><a name="Sign"></a>Sign</h3>
-	<p>Indicates the sign of the influence (e.g., positive or negative).</p>
-
-	<h3><a name="Strength"></a>Strength</h3>
-	<p>Indicates the strength of the influence (e.g., weak, moderate, strong).</p>
-
-	<h3><a name="association"></a>Association</h3>
-	<p>Models a relationship between objects that is not covered by the other relationship types.</p>
-
-	<h3><a name="triggering"></a>Triggering</h3>
-	<p>Models the temporal or causal relationship between two behavior elements, where one triggers the other.</p>
-
-	<h3><a name="flow"></a>Flow</h3>
-	<p>The flow relationship represents transfer from one element to another.</p>
+	<h3><a name="flow"></a>flow</h3>
+	<p>Models transfer of information, materials, or energy between behavior elements.</p>
 
 	<h3><a name="specialization"></a>Specialization</h3>
-	<p>Indicates that an element is a more specific form of another element of the same type.</p>
+	<p>Instance-level ArchiMate relationship: an element is a particular kind of another element of the same type (spec Section 5.4). For class-level profile declarations, use archimate:profileSpecialization instead.</p>
 
-	<h3><a name="Profile"></a>Profile</h3>
-	<p>A customization mechanism for defining user-specific subtypes of standard ArchiMate elements (spec Section 2.5). A profile is a class that specializes an ArchiMate element via <code>rdfs:subClassOf</code> and the <a href="#specialization">specialization</a> relationship, and carries typed attributes as SHACL <code>sh:NodeShape</code> constraints. Profiles are user/organization-defined and live in the deploying organization's own namespace, not in <code>archimate:</code> — the standard publishes the <em>mechanism</em>, not the profiles. See <code>archimate_profile_examples.ttl</code> for illustrative examples in a <code>myModel:</code> namespace.</p>
+	<h2>Relationship Connectors</h2>
+	<h3><a name="Junction"></a>Junction</h3>
+	<p>A relationship connector that connects relationships of the same type, expressing that all connected elements participate together (and junction) or at least one does (or junction). A path through junctions is allowed between two concepts only if a direct relationship of that type between them is permitted, so a junction cannot create a relationship that would otherwise not be allowed. It connects access, flow, assignment, influence, association, realization, triggering and serving relationships; a plateau, grouping or location may also compose or aggregate it, which states containment and is not one of the relationships it connects (ArchiMate 3.2 Section 5.5.1; Appendix B.6, Table 21).</p>
 
-	<h2>Concept Properties</h2>
+	<h3><a name="junctionType"></a>junction type</h3>
+	<p>Type of junction: 'and' (default) or 'or'. AND junction means all incoming relationships must be satisfied. OR junction means at least one incoming relationship must be satisfied.</p>
 
-	<h3><a name="ConceptProperties"></a>Concept Properties</h3>
-	<p>Properties that can be attached to any ArchiMate concept (element or relationship), as defined in spec Section 2.2: <a href="#identifier">identifier</a>, <a href="#name">name</a>, <a href="#documentation">documentation</a>, and the open-ended <a href="#Property">Property</a> extension mechanism.</p>
-
-	<h3><a name="identifier"></a>Identifier</h3>
-	<p>A unique identifier for any ArchiMate concept (element or relationship). Mandatory per spec Section 2.2. Modeled as a functional <code>owl:DatatypeProperty</code> (<code>xsd:string</code>) with domain <code>archimate:Concept</code>.</p>
-
-	<h3><a name="name"></a>Name</h3>
-	<p>A human-readable name for any ArchiMate concept (element or relationship).</p>
-
-	<h3><a name="documentation"></a>Documentation</h3>
-	<p>A textual description of any ArchiMate concept (element or relationship).</p>
-
-	<h3><a name="Property"></a>Property</h3>
-	<p>A user-defined key-value pair that can be attached to any ArchiMate concept (element or relationship), per spec Section 2.2. Provides an open-ended extension mechanism for unschematized metadata. Use for arbitrary, untyped metadata — especially when importing from or exporting to ArchiMate exchange format files. For typed, validated properties, use profile definitions instead.</p>
-
-	<h3><a name="abstract"></a>Abstract</h3>
-	<p>A metamodel flag (<code>&lt;#abstract&gt; true</code>) asserted on a class or property to mark it as an abstract organizing construct, not intended for direct instantiation or assertion in instance data. SHACL shapes targeting concrete model content exclude entities so marked.</p>
-
-	<h2>Relationship Properties</h2>
-
-	<h3><a name="RelationshipProperties"></a>Relationship Properties</h3>
-	<p>Spec-defined properties that qualify specific ArchiMate relationship types, used as RDF-Star annotations on relationship instances. Distinct from the open-ended <a href="#ConceptProperties">Concept Properties</a> which apply to all concepts.</p>
-
+	<h2>Relationship Metadata Properties (stated on the relationship's reifier)</h2>
 	<h3><a name="accessType"></a>Access Type</h3>
-	<p>Specifies the type of access in an <a href="#access">Access</a> relationship: read, write, readwrite, or unspecified.</p>
+	<p>Type of access: read, write, readwrite, or unspecified. The Exchange Format writes this attribute differently, so an importer has to map it: its AccessTypeEnum is capitalised (Read, Write, ReadWrite) and it names the unspecified case 'Access', which is also the attribute's default. Read, Write and ReadWrite lower-case directly; Access becomes unspecified. Lower-casing alone is not enough, and because Access is the default it is the value an importer meets most often. Anything outside the four permitted values fails the Access Type Validation shape in validation/archimate_validation_metamodel.ttl.</p>
 
-	<h3><a name="influenceSign"></a>Influence Sign</h3>
-	<p>The direction of an <a href="#influence">Influence</a> relationship: positive (+), negative (-), or unspecified.</p>
+	<h3><a name="influenceModifier"></a>Influence Modifier</h3>
+	<p>The influence modifier, held exactly as the model states it. The Exchange Format types this attribute as a union of a suggested enumeration and an unrestricted string, and annotates the enumeration itself as suggestions: '+', '++', '-', '--' and '0' through '10' are the values it proposes, and any other string is equally valid. It therefore carries no fixed vocabulary to validate against, and no decomposition into a sign and a magnitude: the suggested values mix a polarity scale with an unsigned numeric one. Stored verbatim so that a round trip returns what it was given.</p>
 
-	<h3><a name="influenceStrength"></a>Influence Strength</h3>
-	<p>The strength of an <a href="#influence">Influence</a> relationship: weak, moderate, strong, or unspecified.</p>
+	<h3><a name="isDirected"></a>Is Directed</h3>
+	<p>Whether an association relationship is directed. Defaults to false per the ArchiMate Exchange File Format XSD.</p>
 
-	<h3><a name="flowType"></a>Flow Type</h3>
-	<p>The type of transfer in a <a href="#flow">Flow</a> relationship: information, material, energy, or unspecified.</p>
-
-	<h3><a name="junctionType"></a>Junction Type</h3>
-	<p>The logical operation of a Junction: <code>and</code> (all relationships must be satisfied) or <code>or</code> (at least one must be satisfied).</p>
-
-	<h3><a name="confidence"></a>Confidence</h3>
-	<p>The confidence level of a relationship, used for derived relationships: valid, potential, or unspecified. Applied to relationships produced by derivation inference rules rather than explicitly modeled; indicates certainty of the derived relationship.</p>
-
-	<h3><a name="Copyright"></a>Copyright</h3>
-	<p>All trademarks and copyrights belong to The Open Group</p>
+	<h2>Copyright</h2>
+	<p>Definitions are derived from the ArchiMate&reg; 3.2 Specification, &copy; 2012&ndash;2023 The Open Group. ArchiMate is a registered trademark of The Open Group. This ontology is an independent formalization and is not an Open Group publication.</p>
 
 	</body>
 </html>

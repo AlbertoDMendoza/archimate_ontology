@@ -46,3 +46,16 @@
 [] a sh:ValidationResult ;
     sh:focusNode fixbad:AspectToNonProfile ;
     sh:sourceShape avpat:ProfileAspectTargetsProfileClass .
+
+# Relationship profiles. fixbad:RelGood and fixbad:RelGoodChild must not appear.
+[] a sh:ValidationResult ;
+    sh:focusNode fixbad:RelNoType ;
+    sh:sourceShape avpat:ProfileRelationshipType .
+
+[] a sh:ValidationResult ;
+    sh:focusNode fixbad:RelAlsoElement ;
+    sh:sourceShape avpat:ProfileRelationshipType .
+
+[] a sh:ValidationResult ;
+    sh:focusNode fixbad:RelNoRelationshipBase ;
+    sh:sourceShape avpat:ProfileDeclarationCoherence .

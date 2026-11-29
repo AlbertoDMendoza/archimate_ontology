@@ -1,4 +1,5 @@
 @prefix archimate: <https://purl.org/archimate#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix fixk: <https://purl.org/archimate/validation/conformance/fixture-kinds#> .
 
 # Conformance fixture — kinds of concept under RDFS entailment
@@ -9,6 +10,10 @@
 # may become an archimate:Element unless it was typed as one, and only the
 # deliberate probe may be both an element and a relationship. Every node is a
 # declared concept (identifier and name), so no other Level 1 shape reports it.
+#
+# RDF 1.2: every relationship is written with annotation syntax, asserting the
+# triple and naming an archimate:Relationship reifier with its own identifier,
+# so the Section 4 reifier-integrity shapes report nothing either.
 
 fixk:p1 a archimate:BusinessProcess ;
     archimate:identifier "fixk-p1" ;
@@ -24,29 +29,34 @@ fixk:p3 a archimate:BusinessProcess ;
 fixk:j1 a archimate:Junction ;
     archimate:identifier "fixk-j1" ;
     archimate:name "j1" .
-fixk:p1 archimate:flow fixk:j1 .
-fixk:j1 archimate:flow fixk:p2 .
-fixk:j1 archimate:flow fixk:p3 .
+fixk:p1 archimate:flow fixk:j1 ~ fixk:f1 {| a archimate:Relationship ; archimate:identifier "fixk-f1" |} .
+fixk:j1 archimate:flow fixk:p2 ~ fixk:f2 {| a archimate:Relationship ; archimate:identifier "fixk-f2" |} .
+fixk:j1 archimate:flow fixk:p3 ~ fixk:f3 {| a archimate:Relationship ; archimate:identifier "fixk-f3" |} .
 
 # A location composing a relationship connector (grouping and location may
 # aggregate or compose any concept).
 fixk:loc1 a archimate:Location ;
     archimate:identifier "fixk-loc1" ;
     archimate:name "loc1" .
-fixk:loc1 archimate:composition fixk:j1 .
+fixk:loc1 archimate:composition fixk:j1 ~ fixk:c1 {| a archimate:Relationship ; archimate:identifier "fixk-c1" |} .
 
-# A relationship identified by its own node, aggregated by a grouping and
-# associated with an element.
-fixk:rel1 a archimate:Relationship ;
+# A relationship identified by its own node (its reifier), aggregated by a
+# grouping and associated with an element.
+fixk:p1 archimate:triggering fixk:p2 ~ fixk:rel1 {|
+    a archimate:Relationship ;
     archimate:identifier "fixk-rel1" ;
-    archimate:name "rel1" .
+    archimate:name "rel1" |} .
 fixk:g1 a archimate:Grouping ;
     archimate:identifier "fixk-g1" ;
     archimate:name "g1" .
-fixk:g1 archimate:aggregation fixk:rel1 .
-fixk:rel1 archimate:association fixk:p3 .
+fixk:g1 archimate:aggregation fixk:rel1 ~ fixk:a1 {| a archimate:Relationship ; archimate:identifier "fixk-a1" |} .
+fixk:rel1 archimate:association fixk:p3 ~ fixk:a2 {| a archimate:Relationship ; archimate:identifier "fixk-a2" |} .
 
-# Probe: typed as both an element and a relationship. Must be reported.
+# Probe: typed as both an element and a relationship. Must be reported. It
+# reifies a well-formed asserted triple, so the disjointness shape is the only
+# one with anything to say about it.
+fixk:p2 archimate:triggering fixk:p3 .
 fixk:probe-both a archimate:BusinessProcess , archimate:Relationship ;
+    rdf:reifies <<( fixk:p2 archimate:triggering fixk:p3 )>> ;
     archimate:identifier "fixk-probe-both" ;
     archimate:name "probe-both" .

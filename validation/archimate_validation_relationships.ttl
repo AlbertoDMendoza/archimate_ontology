@@ -29,6 +29,13 @@
 ###
 ### Derived from derivation/relationships.xml
 ###
+### Junction is listed as a valid target of every access and realization constraint, and of Plateau's
+###   composition and aggregation (Appendix B.6 Table 21; Section 5.5.1). Whether the PATH through a
+###   junction is permitted is judged end to end by avrel:JunctionPathPermitted.
+###
+### RDF 1.2: relationships are reifiers typed archimate:Relationship, so they can be
+###   checked as sources and targets like elements (see the final section).
+###
 
 <https://purl.org/archimate/validation/relationships> rdf:type owl:Ontology ;
     owl:imports <https://purl.org/archimate/owl> ;
@@ -2572,6 +2579,7 @@ avrel:PlateauRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:TechnologyProcess ]
             [ sh:class archimate:TechnologyService ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "Plateau: composition target not permitted per ArchiMate 3.2 Appendix B."
     ] ;
@@ -2631,6 +2639,7 @@ avrel:PlateauRelationships rdf:type sh:NodeShape ;
             [ sh:class archimate:TechnologyProcess ]
             [ sh:class archimate:TechnologyService ]
             [ sh:class archimate:ValueStream ]
+            [ sh:class archimate:Junction ]
         ) ;
         sh:message "Plateau: aggregation target not permitted per ArchiMate 3.2 Appendix B."
     ] ;
@@ -3526,57 +3535,193 @@ avrel:ValueRelationships rdf:type sh:NodeShape ;
     .
 
 ###############################################################################
+### Relationships as source (RDF 1.2)
+###############################################################################
+#
+# Under RDF 1.2 a relationship is a reifier IRI and can stand as the subject of a triple
+# (see ontology/archimate.ttl). Appendix B's Relationship row permits association only
+# (relationships.xml: 'O' to every target), so every other relationship type is ruled out here.
+# Relationships as TARGET need nothing new: the element shapes above already list
+# archimate:Relationship where Appendix B permits it (Plateau; Grouping and Location are
+# unconstrained), and those sh:class tests now match real reifiers rather than quoted triples.
+
+avrel:RelationshipRelationships rdf:type sh:NodeShape ;
+    sh:targetClass archimate:Relationship ;
+    rdfs:label "Relationship Valid Relationships" ;
+    rdfs:comment "A relationship may be the source of an association and of nothing else (ArchiMate 3.2 Appendix B, Relationship row)." ;
+    sh:property
+        [ sh:path archimate:composition ; sh:maxCount 0 ; sh:message "Relationship: only association may start at a relationship." ] ,
+        [ sh:path archimate:aggregation ; sh:maxCount 0 ; sh:message "Relationship: only association may start at a relationship." ] ,
+        [ sh:path archimate:assignment ; sh:maxCount 0 ; sh:message "Relationship: only association may start at a relationship." ] ,
+        [ sh:path archimate:realization ; sh:maxCount 0 ; sh:message "Relationship: only association may start at a relationship." ] ,
+        [ sh:path archimate:serving ; sh:maxCount 0 ; sh:message "Relationship: only association may start at a relationship." ] ,
+        [ sh:path archimate:access ; sh:maxCount 0 ; sh:message "Relationship: only association may start at a relationship." ] ,
+        [ sh:path archimate:influence ; sh:maxCount 0 ; sh:message "Relationship: only association may start at a relationship." ] ,
+        [ sh:path archimate:triggering ; sh:maxCount 0 ; sh:message "Relationship: only association may start at a relationship." ] ,
+        [ sh:path archimate:flow ; sh:maxCount 0 ; sh:message "Relationship: only association may start at a relationship." ] ,
+        [ sh:path archimate:specialization ; sh:maxCount 0 ; sh:message "Relationship: only association may start at a relationship." ] .
+
+###############################################################################
+### Drawn relationships are permitted DIRECTLY (Appendix B UPPERCASE)
+###############################################################################
+#
+# The property shapes above test the permitted matrix as a whole -- direct and derived together -- so
+# they accept a drawn relationship that Appendix B permits only as the conclusion of a derivation
+# (lowercase in derivation/relationships.xml), e.g. ApplicationComponent realization BusinessInterface.
+# A modeller may not draw that. This shape holds every DRAWN relationship, of all eleven types, to the
+# UPPERCASE half of the tables: archimate:permitsDirect<Relation>, reached from the relation through
+# archimate:permittedDirectlyBy.
+#
+# "Drawn" is the same test Level 2 uses: unreified, or with at least one reifier that carries no
+# archimate:confidence. A triple whose every reifier is a derivation is judged by the property shapes
+# above (permitted at all), not here.
+#
+# Reads derivation/archimate_derivation_axioms.ttl, which must be in the DEFAULT graph, as for
+# avcore:SpecializationPermitted. Where it is not loaded the shape stands aside. It judges only endpoints
+# whose types the matrix covers (a Junction has no row and is exempt), and looks types up through
+# rdfs:subClassOf* so a profile instance is judged by its ArchiMate type.
+avrel:DrawnRelationshipPermittedDirectly rdf:type sh:NodeShape ;
+    sh:targetSubjectsOf archimate:assignment , archimate:aggregation , archimate:composition ,
+        archimate:realization , archimate:serving , archimate:access , archimate:influence ,
+        archimate:association , archimate:triggering , archimate:flow , archimate:specialization ;
+    rdfs:label "Drawn Relationship Permitted Directly" ;
+    rdfs:comment "A drawn relationship must be one Appendix B permits directly (UPPERCASE) between its endpoint types; a relationship permitted only by derivation may exist as a derivation but may not be drawn. Requires derivation/archimate_derivation_axioms.ttl." ;
+    sh:sparql [
+        sh:prefixes <https://purl.org/archimate/validation/relationships> ;
+        sh:message "Appendix B permits this relationship between these element types only as a derivation; it may not be drawn directly" ;
+        sh:select """
+            SELECT $this ?path ?value WHERE {
+                ?path archimate:permittedDirectlyBy ?direct .
+                $this ?path ?value .
+
+                # Drawn only
+                FILTER (NOT EXISTS { ?r rdf:reifies <<( $this ?path ?value )>> }
+                        || EXISTS { ?r rdf:reifies <<( $this ?path ?value )>> .
+                                    FILTER NOT EXISTS { ?r archimate:confidence ?c } })
+
+                # Relationships as endpoints are judged by avrel:RelationshipEndpoints, from the
+                # Chapter 5 rules, not by the case of the Relationship row and column
+                FILTER NOT EXISTS { $this rdf:type/rdfs:subClassOf* archimate:Relationship }
+                FILTER NOT EXISTS { ?value rdf:type/rdfs:subClassOf* archimate:Relationship }
+
+                # Judge only endpoints the matrix covers
+                FILTER EXISTS { $this rdf:type/rdfs:subClassOf* ?anySource .
+                                ?anySource archimate:permitsAssociation ?anyTarget }
+                FILTER EXISTS { ?value rdf:type/rdfs:subClassOf* ?anyTarget2 .
+                                ?anySource2 archimate:permitsAssociation ?anyTarget2 }
+
+                # No pair of their types is permitted directly
+                FILTER NOT EXISTS {
+                    $this rdf:type/rdfs:subClassOf* ?st .
+                    ?value rdf:type/rdfs:subClassOf* ?tt .
+                    ?st ?direct ?tt .
+                }
+            }
+        """
+    ] .
+
+###############################################################################
+### Relationships as endpoints (Chapter 5; Appendix B.6, Table 21)
+###############################################################################
+#
+# Chapter 5: "No relationships are allowed between two relationships", and "A relationship connecting
+# an element with a second relationship can only be an aggregation, composition, or association;
+# aggregation or composition are valid only from a composite element to that second relationship".
+# Table 21 names the composites: grouping, plateau and location ("cg + o"); a relationship connector
+# relates to a relationship by association only. Stated here from the text rather than read from the
+# Relationship row and column of the table, whose letter case Appendix B does not define.
+
+avrel:RelationshipEndpoints rdf:type sh:NodeShape ;
+    sh:targetSubjectsOf archimate:assignment , archimate:aggregation , archimate:composition ,
+        archimate:realization , archimate:serving , archimate:access , archimate:influence ,
+        archimate:association , archimate:triggering , archimate:flow , archimate:specialization ;
+    rdfs:label "Relationships As Endpoints" ;
+    rdfs:comment "A relationship may be the target only of aggregation or composition from a grouping, plateau or location, or of association from an element or relationship connector; no relationship relates two relationships." ;
+    sh:sparql [
+        sh:prefixes <https://purl.org/archimate/validation/relationships> ;
+        sh:message "No relationships are allowed between two relationships (Chapter 5)" ;
+        sh:select """
+            SELECT $this ?path ?value WHERE {
+                $this ?path ?value .
+                FILTER(?path IN (archimate:assignment, archimate:aggregation, archimate:composition, archimate:realization, archimate:serving, archimate:access, archimate:influence, archimate:association, archimate:triggering, archimate:flow, archimate:specialization))
+                $this rdf:type/rdfs:subClassOf* archimate:Relationship .
+                ?value rdf:type/rdfs:subClassOf* archimate:Relationship .
+            }
+        """
+    ] , [
+        sh:prefixes <https://purl.org/archimate/validation/relationships> ;
+        sh:message "Only aggregation, composition or association may connect a concept to a relationship, and aggregation or composition only from a grouping, plateau or location (Chapter 5; Table 21)" ;
+        sh:select """
+            SELECT $this ?path ?value WHERE {
+                $this ?path ?value .
+                FILTER(?path IN (archimate:assignment, archimate:aggregation, archimate:composition, archimate:realization, archimate:serving, archimate:access, archimate:influence, archimate:association, archimate:triggering, archimate:flow, archimate:specialization))
+                ?value rdf:type/rdfs:subClassOf* archimate:Relationship .
+                FILTER NOT EXISTS { $this rdf:type/rdfs:subClassOf* archimate:Relationship }
+                FILTER (
+                    ?path NOT IN (archimate:aggregation, archimate:composition, archimate:association)
+                    || ( ?path IN (archimate:aggregation, archimate:composition)
+                         && NOT EXISTS { $this rdf:type/rdfs:subClassOf* ?composite .
+                                         FILTER(?composite IN (archimate:Grouping, archimate:Plateau, archimate:Location)) } )
+                )
+            }
+        """
+    ] .
+
+###############################################################################
 ### Paths through junctions (Section 5.5.1)
 ###############################################################################
 #
 # "A path with junctions that connect relationships of a specific type is only allowed between two
 # concepts if a direct relationship of that type between these concepts is also permitted. Simply put,
 # you cannot use junctions to create relationships between concepts that would otherwise not be
-# allowed." The property shapes above accept a Junction as a target of access and realization; whether
-# the PATH through it is allowed is judged here, end to end, for the eight relationship types a junction
-# connects. Allowed means anywhere in the permitted matrix (archimate:permits<Relation>, reached through
-# archimate:permittedBy), direct or derived, the same test the property shapes apply to a relationship
-# drawn without a junction.
+# allowed." The path is judged as the drawn relationship it stands for, so against the direct half of
+# the tables (archimate:permitsDirect<Relation>, reached through archimate:permittedDirectlyBy) -- the
+# same test avrel:DrawnRelationshipPermittedDirectly applies to a relationship drawn without a junction.
 #
-# The focus node is the junction a path enters first, so the rule costs nothing where there are none.
-# Paths through one junction or two contiguous junctions are checked; a longer chain is not followed.
+# Paths through one junction or two contiguous junctions are checked. A longer chain of junctions is not
+# followed: SPARQL property paths cannot restrict the intermediate nodes to junctions. Composition and
+# aggregation into a junction are containment (Section 5.5.1) and are not paths; avmeta:JunctionRelationshipTypes
+# reports any other composition or aggregation on a junction.
 #
-# Reads the permitted matrix from the derivation axioms, which must be in the DEFAULT graph; stands
-# aside where they are not loaded, and for end concepts the matrix does not cover.
+# Reads derivation/archimate_derivation_axioms.ttl, which must be in the DEFAULT graph; stands aside where
+# it is not loaded, and for endpoints the matrix does not cover.
 
 avrel:JunctionPathPermitted rdf:type sh:NodeShape ;
-    sh:targetClass archimate:Junction ;
+    sh:targetSubjectsOf archimate:assignment , archimate:realization , archimate:serving ,
+        archimate:access , archimate:influence , archimate:association , archimate:triggering ,
+        archimate:flow ;
     rdfs:label "Junction Path Permitted" ;
-    rdfs:comment "A relationship path through one or two junctions must be one Appendix B allows between its two end concepts." ;
+    rdfs:comment "A relationship path through one or two junctions must be one Appendix B permits directly between its two end concepts." ;
     sh:sparql [
         sh:prefixes <https://purl.org/archimate/validation/relationships> ;
-        sh:message "A path through a junction is only allowed if a relationship of that type between its end concepts is permitted (Section 5.5.1)" ;
+        sh:message "A path through a junction is only allowed if a direct relationship of that type between its end concepts is permitted (Section 5.5.1)" ;
         sh:select """
             SELECT DISTINCT $this ?path ?value WHERE {
-                ?source ?path $this .
-                ?path archimate:permittedBy ?permits .
+                ?path archimate:permittedDirectlyBy ?direct .
                 FILTER(?path NOT IN (archimate:composition, archimate:aggregation, archimate:specialization))
-                FILTER NOT EXISTS { ?source rdf:type/rdfs:subClassOf* archimate:Junction }
+                FILTER NOT EXISTS { $this rdf:type/rdfs:subClassOf* archimate:Junction }
+                $this ?path ?j1 .
+                ?j1 rdf:type/rdfs:subClassOf* archimate:Junction .
                 {
-                    $this ?path ?value .
+                    ?j1 ?path ?value .
                 } UNION {
-                    $this ?path ?j2 .
+                    ?j1 ?path ?j2 .
                     ?j2 rdf:type/rdfs:subClassOf* archimate:Junction .
                     ?j2 ?path ?value .
                 }
                 FILTER NOT EXISTS { ?value rdf:type/rdfs:subClassOf* archimate:Junction }
 
                 # Judge only end concepts the matrix covers
-                FILTER EXISTS { ?source rdf:type/rdfs:subClassOf* ?anySource .
+                FILTER EXISTS { $this rdf:type/rdfs:subClassOf* ?anySource .
                                 ?anySource archimate:permitsAssociation ?anyTarget }
                 FILTER EXISTS { ?value rdf:type/rdfs:subClassOf* ?anyTarget2 .
                                 ?anySource2 archimate:permitsAssociation ?anyTarget2 }
 
-                # No pair of their types is permitted
+                # No pair of their types is permitted directly
                 FILTER NOT EXISTS {
-                    ?source rdf:type/rdfs:subClassOf* ?st .
+                    $this rdf:type/rdfs:subClassOf* ?st .
                     ?value rdf:type/rdfs:subClassOf* ?tt .
-                    ?st ?permits ?tt .
+                    ?st ?direct ?tt .
                 }
             }
         """
