@@ -129,9 +129,9 @@
 # depends on the subclass axioms being visible -- see the ENGINE REQUIREMENT note above.
 avcore:RealizedConceptShape rdf:type sh:NodeShape ;
     sh:targetClass archimate:Element , archimate:RelationshipConnector , archimate:Model ,
-        archimate:ArchiMateView , archimate:ArchiMateViewpoint ;
+        archimate:ArchiMateView ;
     rdfs:label "Realized Concept Requirements" ;
-    rdfs:comment "Enforces that every element, relationship connector, model, view and viewpoint has exactly one identifier, at least one name, and any number of documentation values -- name/documentation may repeat as rdf:langString with distinct xml:lang tags for multi-language exchange models, but at most one per language. Relationships carry the same identifier requirement in avcore:RelationshipConceptShape. Previously targeted owl:NamedIndividual, which no model in this repository declares, so the requirement never applied." ;
+    rdfs:comment "Enforces that every element, relationship connector, model and view has exactly one identifier, at least one name, and any number of documentation values -- name/documentation may repeat as rdf:langString with distinct xml:lang tags for multi-language exchange models, but at most one per language. Relationships carry the same identifier requirement in avcore:RelationshipConceptShape. Previously targeted owl:NamedIndividual, which no model in this repository declares, so the requirement never applied." ;
     sh:property [
         sh:path archimate:identifier ;
         sh:minCount 1 ;
@@ -180,6 +180,41 @@ avcore:ConceptKindsDisjoint rdf:type sh:NodeShape ;
         sh:or ( [ sh:class archimate:Relationship ] [ sh:class archimate:RelationshipConnector ] )
     ] ;
     sh:message "A concept cannot be both an element and a relationship or relationship connector" .
+
+# Viewpoints: identified when a model defines one
+#
+# A model may define its own viewpoints, and the Exchange Format then gives each an identifier and a
+# required name. The specification's standard viewpoints (Appendix C) are not referenced that way: a
+# view names one ("Layered") rather than pointing at an identifier, so a vocabulary of the standard
+# viewpoints carries none. A viewpoint is therefore held to the identifier-and-name rule only once it
+# has an identifier.
+avcore:ViewpointShape rdf:type sh:NodeShape ;
+    sh:targetClass archimate:ArchiMateViewpoint ;
+    rdfs:label "Viewpoint Requirements" ;
+    rdfs:comment "A viewpoint has at most one valid identifier. One that has an identifier -- a viewpoint a model defines -- must also have a name. The standard viewpoints carry neither." ;
+    sh:property [
+        sh:path archimate:identifier ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[a-zA-Z_][a-zA-Z0-9_-]*$" ;
+        sh:message "A viewpoint has at most one valid identifier"
+    ] ;
+    sh:property [
+        sh:path archimate:name ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+        sh:uniqueLang true ;
+        sh:message "Viewpoint names must be plain xsd:string, or one rdf:langString per xml:lang"
+    ] ;
+    sh:sparql [
+        sh:prefixes <https://purl.org/archimate/validation> ;
+        sh:message "A viewpoint a model defines (one with an identifier) must have a name" ;
+        sh:select """
+            SELECT $this WHERE {
+                $this archimate:identifier ?id .
+                FILTER NOT EXISTS { $this archimate:name ?n }
+            }
+        """
+    ] .
 
 # Referenceable kinds are disjoint: a concept, the model, a view, a viewpoint and a property definition
 avcore:ReferenceableKindsDisjoint rdf:type sh:NodeShape ;
