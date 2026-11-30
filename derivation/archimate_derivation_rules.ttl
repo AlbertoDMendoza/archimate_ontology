@@ -46,8 +46,8 @@
 # selects a focus node and never reports a violation. Constraints belong in validation/.
 #
 # owl:imports note:
-# The ontology declares @base <https://purl.org/archimate#> so its IRI is
-# <https://purl.org/archimate#>. We import <https://purl.org/archimate/owl>
+# The ontology's terms are in <https://purl.org/archimate#> (prefix archimate:); its own IRI is
+# <https://purl.org/archimate/owl>. We import <https://purl.org/archimate/owl>
 # which is the PURL that redirects to the raw Turtle file. These URIs differ
 # but engines resolve owl:imports by dereferencing the URL, so the import
 # works. purl.org does not support content negotiation (Accept headers) —
@@ -1041,7 +1041,7 @@ deriv:DR8_TriggeringTransitivity rdf:type sh:SPARQLRule ;
 #
 # HOMOGENEITY IS STRUCTURAL: the same variable ?r is required on both hops, so both legs must already
 # be the same relationship. A junction cannot mix relationship types by construction of this rule --
-# <#JunctionRelationshipHomogeneity> (archimate_validation_metamodel.ttl) still matters, because it
+# avmeta:JunctionRelationshipHomogeneity (archimate_validation_metamodel.ttl) still matters, because it
 # catches a modeller *asserting* mixed types through a junction, which this rule cannot: the rule
 # simply declines to fire rather than flagging the error.
 deriv:JunctionTransparency rdf:type sh:SPARQLRule ;

@@ -3,7 +3,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dct: <http://purl.org/dc/terms/> .
-@base <https://purl.org/archimate> .
+@prefix archimate: <https://purl.org/archimate#> .
 
 ### ArchiMate Profile Mechanism
 <https://purl.org/archimate/profile> rdf:type owl:Ontology ;
@@ -155,7 +155,7 @@
 #
 # =============================================================================
 
-<#profileSpecialization> rdf:type owl:AnnotationProperty ;
+archimate:profileSpecialization rdf:type owl:AnnotationProperty ;
     rdfs:label "profile specialization" ;
     rdfs:comment "Marks an OWL class as a domain-specific profile (specialization) of a standard ArchiMate element type, a relationship type, or another profile class. For an element profile the object is the element class (archimate:BusinessActor); for a relationship profile it is the relationship property (archimate:flow), because a relationship's type is the predicate of the triple its reifier reifies. This is a class-level annotation for the profile pattern — it does not participate in OWL reasoning (rdfs:subClassOf handles inference) or ArchiMate derivation rules (archimate:specialization handles instance-level PDR1-4). Queryable via SPARQL property paths for profile discovery." .
 
@@ -169,8 +169,8 @@
 # order is part of what the profile asserts, not a rendering preference, and it
 # belongs in the ontology beside the tree it orders.
 #
-# <#profileOrder> carries it. The value orders a class among the siblings that
-# share its <#profileSpecialization> parent; it says nothing across parents, so
+# archimate:profileOrder carries it. The value orders a class among the siblings that
+# share its archimate:profileSpecialization parent; it says nothing across parents, so
 # two classes under different parents may hold the same value without conflict.
 # A consumer walking the tree sorts each sibling set by it and falls back to the
 # label where it is absent.
@@ -185,9 +185,9 @@
 #
 # =============================================================================
 
-<#profileOrder> rdf:type owl:AnnotationProperty ;
+archimate:profileOrder rdf:type owl:AnnotationProperty ;
     rdfs:label "profile order" ;
-    rdfs:comment "The position of a profile class among the sibling classes that declare the same <#profileSpecialization> parent, lowest first. A class-level annotation for the profile pattern: it records an order the profiled framework itself states, and takes no part in OWL reasoning or the derivation rules. Sparse integers (10, 20, 30) leave room to insert between; the gaps carry no meaning, and values are comparable only within one sibling set." ;
+    rdfs:comment "The position of a profile class among the sibling classes that declare the same archimate:profileSpecialization parent, lowest first. A class-level annotation for the profile pattern: it records an order the profiled framework itself states, and takes no part in OWL reasoning or the derivation rules. Sparse integers (10, 20, 30) leave room to insert between; the gaps carry no meaning, and values are comparable only within one sibling set." ;
     rdfs:range xsd:integer .
 
 # =============================================================================
@@ -207,8 +207,8 @@
 # following the first must not follow the second, and no rule stated on the
 # graph's shape separates them.
 #
-# <#profileAspect> states the distinction. A property declared
-# rdfs:subPropertyOf <#profileAspect> points at a profile class whose
+# archimate:profileAspect states the distinction. A property declared
+# rdfs:subPropertyOf archimate:profileAspect points at a profile class whose
 # class-level context the SUBJECT INHERITS, as if it were a parent. A consumer
 # extends its ancestor walk along any such property and along nothing else.
 # The assertion is a plain triple, matched with no reasoner, in keeping with
@@ -216,6 +216,6 @@
 #
 # =============================================================================
 
-<#profileAspect> rdf:type owl:AnnotationProperty ;
+archimate:profileAspect rdf:type owl:AnnotationProperty ;
     rdfs:label "profile aspect" ;
     rdfs:comment "Super-property for a class-level pointer from one profile class to another whose class-level context the subject inherits, as if it were a parent, without the target being a parent in rdfs:subClassOf. A property declared rdfs:subPropertyOf profileAspect is followed by consumers assembling an element's inherited profile context; a property not so declared, however similar in shape, relates the class to another type and is not followed. The object must be a profile class (one carrying profileSpecialization). Takes no part in OWL reasoning or the derivation rules." .

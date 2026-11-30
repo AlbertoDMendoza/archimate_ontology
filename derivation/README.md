@@ -39,8 +39,8 @@ The tables distinguish two things a flat matrix cannot, and both are generated:
 
 | predicate | meaning |
 |---|---|
-| `archi:permits<Relation>` | permitted, whether directly or by derivation — 10,610 triples |
-| `archi:permitsDirect<Relation>` | permitted **directly**: assertable per the metamodel — 5,822 triples |
+| `archimate:permits<Relation>` | permitted, whether directly or by derivation — 10,610 triples |
+| `archimate:permitsDirect<Relation>` | permitted **directly**: assertable per the metamodel — 5,822 triples |
 
 Every `permitsDirect` triple is also a `permits` triple. A pair that is permitted but *not*
 permitted-direct is one Appendix B sanctions only as the conclusion of a derivation, so the two
@@ -48,14 +48,14 @@ predicates answer different questions:
 
 ```sparql
 # May a modeller draw this?
-ASK { archi:ApplicationComponent archi:permitsDirectRealization archi:ApplicationProcess }
+ASK { archimate:ApplicationComponent archimate:permitsDirectRealization archimate:ApplicationProcess }
 
 # May it exist at all, including as a derived relationship?
-ASK { archi:ApplicationComponent archi:permitsRealization archi:ApplicationProcess }
+ASK { archimate:ApplicationComponent archimate:permitsRealization archimate:ApplicationProcess }
 ```
 
-`archi:permittedBy` maps a relation to the predicate carrying its permissions, so one generic query can
-look up permission for whatever relation it is handling. `archi:permittedDirectlyBy` does the same for the direct
+`archimate:permittedBy` maps a relation to the predicate carrying its permissions, so one generic query can
+look up permission for whatever relation it is handling. `archimate:permittedDirectlyBy` does the same for the direct
 half; `validation/archimate_validation_relationships.ttl` uses it to hold every drawn relationship to
 `permitsDirect`.
 
@@ -126,7 +126,7 @@ are permitted — so requiring the permission is enough:
 ```sparql
 ?a ?rel ?b .
 ?a a ?sourceType . ?b a ?targetType .
-?rel archi:permittedBy ?p .
+?rel archimate:permittedBy ?p .
 ?sourceType ?p ?targetType .      # the restriction, as a lookup
 ```
 

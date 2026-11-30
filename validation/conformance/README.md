@@ -83,8 +83,8 @@ cat ontology/archimate.ttl validation/conformance/fixture-concept-kinds-data.ttl
 infer --rdfs=ontology/archimate.ttl /tmp/kinds.ttl > /tmp/kinds-entailed.nt
 
 # 1. entailment oracle — expect exactly fixk:probe-both
-sparql --data=/tmp/kinds-entailed.nt --results=csv "PREFIX a: <https://purl.org/archimate#>
-  SELECT DISTINCT ?x WHERE { ?x a a:Element . { ?x a a:Relationship } UNION { ?x a a:RelationshipConnector } }"
+sparql --data=/tmp/kinds-entailed.nt --results=csv "PREFIX archimate: <https://purl.org/archimate#>
+  SELECT DISTINCT ?x WHERE { ?x a archimate:Element . { ?x a archimate:Relationship } UNION { ?x a archimate:RelationshipConnector } }"
 
 # 2. validation oracle — expect exactly (fixk:probe-both, avcore:ConceptKindsDisjoint)
 shacl validate --shapes=/tmp/core-shapes.ttl --data=/tmp/kinds-entailed.nt > /tmp/kinds-report.ttl
