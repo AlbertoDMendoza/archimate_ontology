@@ -14,9 +14,9 @@
     rdfs:comment "Complete implementation of ArchiMate derivation rules DR1-DR8 and PDR1-PDR12 using SPARQL 1.2 CONSTRUCT rules. Each derived relationship is a named RDF 1.2 reifier with provenance; valid derivations are also asserted, potential ones are not." ;
     dct:creator "Alberto D. Mendoza" ;
     dct:created "2026-02-15"^^xsd:date ;
-    dct:modified "2026-08-08"^^xsd:date ;
+    dct:modified "2026-11-29"^^xsd:date ;
     dct:license <http://www.apache.org/licenses/LICENSE-2.0> ;
-    owl:versionInfo "Beta" ;
+    owl:versionInfo "v3" ;
     sh:declare [
         sh:prefix "archimate" ;
         sh:namespace "https://purl.org/archimate#"^^xsd:anyURI ;

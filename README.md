@@ -38,7 +38,7 @@ This repository models the language itself, not a specific tool implementation.
 ## Releases
 | Release | RDF | Relationship table | Where |
 |---|---|---|---|
-| **current** (`main`) | **RDF 1.2** — relationships are reifiers | Appendix B case-significant: direct vs. derived, checked cell by cell against the B.5 tables | `main` |
+| **v3** (current) | **RDF 1.2** — relationships are reifiers | Appendix B case-significant: direct vs. derived, checked cell by cell against the B.5 tables | tag `v3`, `main` |
 | **v2** | RDF-star — relationship metadata on quoted triples | case-significant, direct vs. derived | tag `v2` |
 | **v1** | RDF-star | flat: every permitted relationship treated alike | tag `v1-beta`, branch `v1-beta-maintenance` |
 

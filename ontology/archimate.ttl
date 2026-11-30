@@ -15,7 +15,7 @@
 # every term below carries rdfs:isDefinedBy pointing at the ontology document IRI.
 # Validation files import this ontology via: owl:imports <https://purl.org/archimate/owl> .
 <https://purl.org/archimate/owl> rdf:type owl:Ontology ;
-    owl:versionInfo "Beta" ;
+    owl:versionInfo "v3" ;
     rdfs:label "ArchiMate Ontology - RDF 1.2 Edition" ;
     rdfs:comment "An RDF 1.2 ontology for the ArchiMate modeling language. Each relationship is a named reifier of the triple it describes, so it carries its own identity and metadata." ;
     dct:title "ArchiMate Ontology" ;

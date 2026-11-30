@@ -25,7 +25,7 @@
     dct:modified "2026-11-29"^^xsd:date ;
     dct:license <http://www.apache.org/licenses/LICENSE-2.0> ;
     dct:rights "Concept definitions are derived from the ArchiMate(R) 3.2 Specification, Copyright (C) 2012-2023 The Open Group. ArchiMate is a registered trademark of The Open Group. This vocabulary is a derivative work and is not the official ArchiMate documentation. Latin American Spanish translations sourced from the ArchiMate 3.2 Translation Glossary (C23A), Copyright (C) 2023 The Open Group."@en ;
-    owl:versionInfo "Beta" ;
+    owl:versionInfo "v3" ;
     dct:subject "Enterprise Architecture, ArchiMate, Modeling Language" ;
     dct:conformsTo <https://pubs.opengroup.org/architecture/archimate3-doc/> ;
     skos:hasTopConcept archimate-skos:ArchiMate .
@@ -36,6 +36,7 @@
     skos:editorialNote "Concepts in this vocabulary are maintained in parallel with the OWL ontology. Changes to concept definitions, scope, or structure should be coordinated between both representations."@en .
 
 ### Change Notes for Version Control
+<https://purl.org/archimate/skos> skos:changeNote "2026-11-29: v3, the RDF 1.2 release: relationships are named RDF 1.2 reifiers of the triples they connect."@en .
 <https://purl.org/archimate/skos> skos:changeNote "2026-11-29: Identifier, name, documentation and properties belong to anything referenceable (concepts, the model, views, viewpoints, property definitions), not only to concepts; added Referenceable. RDF 1.2 release. Relationship properties aligned with the ontology and the specification: influenceModifier and isDirected added; influenceSign, influenceStrength and flowType removed (not ArchiMate attributes). Confidence redefined for derivation provenance. Added Role and PropertyDefinition. The generic concepts (Process, Function, Interaction, Event, Collaboration, Service, Interface, Role) now note their ArchiMate 4 status and match the ontology's ArchiMate 4 compatibility classes."@en .
 <https://purl.org/archimate/skos> skos:changeNote "2026-07-01: Added Latin American Spanish labels and definitions from official ArchiMate 3.2 Translation Glossary (C23A). Added new concepts for viewpoints, generic element types, framework terms, and profile concepts."@en .
 <https://purl.org/archimate/skos> skos:changeNote "2026-05-05: Renamed ConceptAttributes to ConceptProperties; added Identifier, Name, Documentation under ConceptProperties; added RelationshipProperties grouping with AccessType, InfluenceSign, InfluenceStrength, FlowType, JunctionType, Confidence."@en .

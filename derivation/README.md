@@ -37,7 +37,7 @@ The tables distinguish two things a flat matrix cannot, and both are generated:
 | predicate | meaning |
 |---|---|
 | `archimate:permits<Relation>` | permitted, whether directly or by derivation — 10,610 triples |
-| `archimate:permitsDirect<Relation>` | permitted **directly**: assertable per the metamodel — 5,822 triples |
+| `archimate:permitsDirect<Relation>` | permitted **directly**: assertable per the metamodel — 5,209 triples |
 
 Every `permitsDirect` triple is also a `permits` triple. A pair that is permitted but *not*
 permitted-direct is one Appendix B sanctions only as the conclusion of a derivation, so the two
@@ -141,22 +141,18 @@ potential derivations are no longer asserted:
 | in `fixture-derived`, **not** inferred | missing or incorrect rule |
 | inferred, **permitted nowhere** | a restriction the rules fail to enforce |
 
-Counts from the current tables: 61 concepts, 10,610 permitted triples, of which 5,822 are direct and
-4,788 derived. A private downstream fork with its own consuming application keeps the same derived
-half (also 4,788) but a larger direct half — the two only disagree there, and only because of
-`Junction` (below).
+Counts from the current tables: 61 concepts, 10,610 permitted triples, of which 5,209 are direct and
+5,401 derived.
 
 ## Junction is a connector, not a concept pair
 
 `Junction` merges or splits relationships of one type per diagram, not per concept pair, so it has no
 natural row in a matrix built to answer "which relationships are permitted between two *concept*
-types" — a private downstream fork with its own consuming application carries 61 rows for it anyway
-(all `ACFGINORSTV`), because its application has to let people draw a junction with any relationship
-type; this table, being a specification rendering rather than a drawing surface, leaves it out. A
+types", and this table, being a rendering of the specification's tables, leaves it out. A
 relationship "through" a junction is really two relationships meeting at a shared node
 (`A --rel--> Junction --rel--> B`), and something has to say which relationship types may reach that
 node at all: `deriv:JunctionTransparency` (`archimate_derivation_rules.ttl`) derives the direct
-`A --rel--> B` once the endpoint types permit it; `<#JunctionRelationshipHomogeneity>`
+`A --rel--> B` once the endpoint types permit it; `avmeta:JunctionRelationshipHomogeneity`
 (`validation/archimate_validation_metamodel.ttl`) enforces that both hops share one relationship type
 — structural in the rule itself, so the shape isn't a dependency of it, it catches a different failure
 the rule can't: a modeller *asserting* mismatched types through a junction.

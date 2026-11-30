@@ -14,9 +14,9 @@
     rdfs:comment "Level 1 Core Validation: universal model quality and graph integrity constraints. Validates concept requirements (identifier, name, documentation), specialization relationship integrity (permitted element-type pairs, no self-loops, no cycles, chain depth), and structural relationship integrity (no circular/self composition/aggregation, composition part uniqueness), and RDF 1.2 relationship reifier integrity (every relationship an IRI reifier with an identifier, reifying exactly one asserted relationship triple, and every asserted relationship triple reified). For metamodel pattern rules, see archimate_validation_metamodel.ttl. For per-element-type relationship combinations, see archimate_validation_<layer>.ttl." ;
     dct:creator "Alberto D. Mendoza" ;
     dct:created "2026-02-10"^^xsd:date ;
-    dct:modified "2026-10-20"^^xsd:date ;
+    dct:modified "2026-11-29"^^xsd:date ;
     dct:license <http://www.apache.org/licenses/LICENSE-2.0> ;
-    owl:versionInfo "Beta" ;
+    owl:versionInfo "v3" ;
     sh:declare [
         sh:prefix "archimate" ;
         sh:namespace "https://purl.org/archimate#"^^xsd:anyURI ;
