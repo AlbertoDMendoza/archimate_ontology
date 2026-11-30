@@ -39,7 +39,7 @@ This repository models the language itself, not a specific tool implementation.
 | Release | RDF | Relationship table | Where |
 |---|---|---|---|
 | **v3** (current) | **RDF 1.2** — relationships are reifiers | Appendix B case-significant: direct vs. derived, checked cell by cell against the B.5 tables | tag `v3`, `main` |
-| **v2** | RDF-star — relationship metadata on quoted triples | case-significant, direct vs. derived | tag `v2` |
+| **v2** | RDF-star — relationship metadata on quoted triples | case-significant, direct vs. derived | tag `v2-beta` |
 | **v1** | RDF-star | flat: every permitted relationship treated alike | tag `v1-beta`, branch `v1-beta-maintenance` |
 
 Use v2 on a store that supports RDF-star but not RDF 1.2.
