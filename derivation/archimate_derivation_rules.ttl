@@ -87,18 +87,16 @@
 # 1. Load your base ArchiMate ontology (ontology/archimate.ttl)
 # 2. Load derivation/archimate_derivation_axioms.ttl — REQUIRED BY EVERY RULE BELOW. It carries the
 #    cased tables (archimate:permits<Relation>, archimate:permitsDirect<Relation>) and the
-#    archimate:permittedBy map from a relation to the predicate holding its permissions. Every rule
+#    archimate:permittedBy map from a relation to the predicate holding its permissions, and the
+#    structural / dependency strength orderings that DR2 and PDR7 compare. Every rule
 #    requires the tables to permit its conclusion between the endpoint types; without this file that
 #    premise never matches and NOTHING derives, silently. One lookup stands in for Appendix B's
 #    fourteen B.4 endpoint clauses, which are subtractive and forbid only pairs the tables already
 #    exclude.
-# 3. Load derivation/archimate_derivation_strengths.ttl  — REQUIRED. The weakest-link rules below
-#    compare archimate:structuralStrength / archimate:dependencyStrength arithmetically; without this
-#    file those premises never match and the rules derive nothing, silently.
-# 4. Load derivation/archimate_derivation_provenance.ttl — declares the provenance terms every rule
+# 3. Load derivation/archimate_derivation_provenance.ttl — declares the provenance terms every rule
 #    writes. Load it somewhere ordinary SPARQL can read, since applications read these back.
-# 5. Load this derivation rules file
-# 6. Run each rule's sh:construct (SPARQL 1.2: needs an RDF 1.2 engine such as Apache Jena 6) and add
+# 4. Load this derivation rules file
+# 5. Run each rule's sh:construct (SPARQL 1.2: needs an RDF 1.2 engine such as Apache Jena 6) and add
 #    the result to the model; repeat the valid rules until nothing new is added. See WHAT A RULE
 #    WRITES above for the shape of the result.
 
@@ -120,15 +118,10 @@
 
 
 ### Helper Properties for Relationship Strength
-# archimate:structuralStrength / archimate:dependencyStrength are declared and assigned in
-# derivation/archimate_derivation_strengths.ttl. LOAD THAT FILE ALONGSIDE THIS ONE: the rules below
-# compare the strength values arithmetically, and without them every weakest-link rule silently derives
-# nothing — the premises simply fail to match, with no error.
-#
-# They were in ontology/archimate.ttl §3.5 until 2026-07-29, on the reasoning that this file goes into a
-# SHACL shapes graph hidden from ordinary SPARQL. That is a deployment choice, not a property of the
-# file, and the ordering is not part of the ArchiMate language, so it moved to sit with the rules that
-# need it.
+# archimate:structuralStrength / archimate:dependencyStrength (the B.2.2 / B.3.3 weakest-link orderings)
+# are declared and assigned in derivation/archimate_derivation_axioms.ttl, generated with the permitted
+# matrix that every rule already requires. DR2 and PDR7 compare the values arithmetically; without the
+# axioms loaded they derive nothing, with no error.
 
 ### Valid Derivation Rules (DR1-DR8)
 
@@ -1898,4 +1891,4 @@ deriv:PDR12_GroupingDerivation rdf:type sh:SPARQLRule ;
     """ .
 
 ### Relationship Strength Assignments
-# In derivation/archimate_derivation_strengths.ttl (see the note under "Helper Properties" above).
+# In derivation/archimate_derivation_axioms.ttl (see the note under "Helper Properties" above).

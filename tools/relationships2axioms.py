@@ -88,7 +88,8 @@ def ttl_header(title):
             f"# Source: the CASED Appendix B tables (UPPERCASE=direct, lowercase=derived).\n"
             f"@prefix archimate: <{NS}> .\n"
             f"@prefix owl:   <http://www.w3.org/2002/07/owl#> .\n"
-            f"@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .\n\n")
+            f"@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .\n"
+            f"@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .\n\n")
 
 
 def main():
@@ -141,6 +142,24 @@ def main():
     for cat, rels in CATEGORY.items():
         for rel in rels:
             A.append(f"archimate:{rel} archimate:relCategory archimate:{cat} .\n")
+    A.append("\n### Relationship strength (weakest-link ordering)\n"
+             "# DR2 (Appendix B.2.2) derives the weaker of two chained structural relationships, PDR7 (B.3.3)\n"
+             "# the weaker of two chained dependency relationships. The rules compare these integers;\n"
+             "# higher is stronger.\n")
+    A.append('archimate:structuralStrength a owl:DatatypeProperty ;\n'
+             '    rdfs:label "structural strength" ;\n'
+             '    rdfs:comment "Numeric strength of structural relationships: realization=1, assignment=2, aggregation=3, composition=4. Higher is stronger; a chain of two structural relationships derives the weaker (Appendix B, B.2.2)." ;\n'
+             '    rdfs:domain archimate:structuralRelationship ;\n'
+             '    rdfs:range xsd:integer .\n\n')
+    A.append('archimate:dependencyStrength a owl:DatatypeProperty ;\n'
+             '    rdfs:label "dependency strength" ;\n'
+             '    rdfs:comment "Numeric strength of dependency relationships: association=1, influence=2, access=3, serving=4. Higher is stronger; a chain of two dependency relationships derives the weaker (Appendix B, B.3.3 — note that B.3.3 is a POTENTIAL derivation, not a valid one)." ;\n'
+             '    rdfs:domain archimate:dependencyRelationship ;\n'
+             '    rdfs:range xsd:integer .\n\n')
+    for prop, order in (("structuralStrength", ("realization", "assignment", "aggregation", "composition")),
+                        ("dependencyStrength", ("association", "influence", "access", "serving"))):
+        for i, rel in enumerate(order, 1):
+            A.append(f"archimate:{rel} archimate:{prop} {i} .\n")
     A.append("\n### Relation -> the predicate carrying its permissions\n")
     for rel in sorted(set(LETTER.values())):
         A.append(f"archimate:{rel} archimate:permittedBy archimate:{permits_predicate(rel)} .\n")

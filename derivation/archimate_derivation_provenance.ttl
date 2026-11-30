@@ -14,7 +14,7 @@
 # NOT derivation, despite the similar name: archimate:influenceModifier stays in
 # ontology/archimate.ttl. That is the specification's own attribute on an influence relationship
 # (weak / moderate / strong), unrelated to the weakest-link ordering in
-# archimate_derivation_strengths.ttl.
+# archimate_derivation_axioms.ttl.
 
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .

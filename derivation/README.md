@@ -9,8 +9,7 @@ and SPARQL rules that consume what it produces. Everything needed to use this is
 |---|---|
 | `relationships.xml` | the Appendix B tables, **case-significant**: `UPPERCASE` = direct, `lowercase` = derived. Source of truth. |
 | `../tools/relationships2axioms.py` | generator; reads the tables, writes everything marked generated below. |
-| `archimate_derivation_axioms.ttl` | *generated.* **Load this.** Relationship letters, categories, and the permitted matrix in both forms. |
-| `archimate_derivation_strengths.ttl` | the B.2.2 / B.3.3 strength orderings as integers. Load this — the weakest-link rules compare them. |
+| `archimate_derivation_axioms.ttl` | *generated.* **Load this.** Relationship letters, categories, the B.2.2 / B.3.3 strength orderings that the weakest-link rules compare, and the permitted matrix in both forms. |
 | `archimate_derivation_provenance.ttl` | terms recording where a derived relationship came from. Load this — every rule writes them. |
 | `archimate_derivation_rules.ttl` | DR1–DR8 and PDR1–PDR12 as SPARQL 1.2 CONSTRUCT rules writing RDF 1.2 reifiers. |
 | `conformance/fixture-direct.ttl` | *generated.* The direct relationships as type-level instance data. **Test data — never load into a working repository.** |
@@ -25,13 +24,11 @@ python3 tools/relationships2axioms.py derivation/relationships.xml derivation/co
 ## Load order
 
 1. `ontology/archimate.ttl`
-2. `derivation/archimate_derivation_axioms.ttl` — **required.** Supplies the categories and the
-   permitted matrix the rules match against.
-3. `derivation/archimate_derivation_strengths.ttl` — **required.** Without it the weakest-link
-   premises never bind and DR2/PDR7 derive nothing, with no error.
-4. `derivation/archimate_derivation_provenance.ttl` — declares the provenance terms every rule writes.
-5. `derivation/archimate_derivation_rules.ttl`
-6. your model data
+2. `derivation/archimate_derivation_axioms.ttl` — **required.** Supplies the categories, the strength
+   orderings and the permitted matrix the rules match against. Without it nothing derives, with no error.
+3. `derivation/archimate_derivation_provenance.ttl` — declares the provenance terms every rule writes.
+4. `derivation/archimate_derivation_rules.ttl`
+5. your model data
 
 ## Permitted, and permitted *directly*
 

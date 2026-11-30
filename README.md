@@ -112,9 +112,8 @@ validation/
 
 derivation/                              # see derivation/README.md
 ├── relationships.xml                    # Appendix B Relationships matrix, CASE-SIGNIFICANT: UPPERCASE = direct, lowercase = derived. Source of truth.
-├── archimate_derivation_axioms.ttl      # generated: categories + permits / permitsDirect matrices
+├── archimate_derivation_axioms.ttl      # generated: categories, strength orderings, permits / permitsDirect matrices
 ├── archimate_derivation_rules.ttl       # DR1–DR8 and PDR1–PDR12 as SPARQL 1.2 CONSTRUCT rules
-├── archimate_derivation_strengths.ttl   # relationship strength orderings
 ├── archimate_derivation_provenance.ttl  # terms recording where a derived relationship came from
 └── conformance/                         # generated test fixtures — never load into a working repository
 

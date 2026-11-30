@@ -4,6 +4,7 @@
 @prefix archimate: <https://purl.org/archimate#> .
 @prefix owl:   <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
 
 # Generated from derivation/relationships.xml. Do not edit by hand.
 #
@@ -38,6 +39,31 @@ archimate:association archimate:relCategory archimate:Dependency .
 archimate:triggering archimate:relCategory archimate:Dynamic .
 archimate:flow archimate:relCategory archimate:Dynamic .
 archimate:specialization archimate:relCategory archimate:Other .
+
+### Relationship strength (weakest-link ordering)
+# DR2 (Appendix B.2.2) derives the weaker of two chained structural relationships, PDR7 (B.3.3)
+# the weaker of two chained dependency relationships. The rules compare these integers;
+# higher is stronger.
+archimate:structuralStrength a owl:DatatypeProperty ;
+    rdfs:label "structural strength" ;
+    rdfs:comment "Numeric strength of structural relationships: realization=1, assignment=2, aggregation=3, composition=4. Higher is stronger; a chain of two structural relationships derives the weaker (Appendix B, B.2.2)." ;
+    rdfs:domain archimate:structuralRelationship ;
+    rdfs:range xsd:integer .
+
+archimate:dependencyStrength a owl:DatatypeProperty ;
+    rdfs:label "dependency strength" ;
+    rdfs:comment "Numeric strength of dependency relationships: association=1, influence=2, access=3, serving=4. Higher is stronger; a chain of two dependency relationships derives the weaker (Appendix B, B.3.3 — note that B.3.3 is a POTENTIAL derivation, not a valid one)." ;
+    rdfs:domain archimate:dependencyRelationship ;
+    rdfs:range xsd:integer .
+
+archimate:realization archimate:structuralStrength 1 .
+archimate:assignment archimate:structuralStrength 2 .
+archimate:aggregation archimate:structuralStrength 3 .
+archimate:composition archimate:structuralStrength 4 .
+archimate:association archimate:dependencyStrength 1 .
+archimate:influence archimate:dependencyStrength 2 .
+archimate:access archimate:dependencyStrength 3 .
+archimate:serving archimate:dependencyStrength 4 .
 
 ### Relation -> the predicate carrying its permissions
 archimate:access archimate:permittedBy archimate:permitsAccess .
