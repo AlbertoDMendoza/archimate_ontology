@@ -3,7 +3,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix fix: <https://purl.org/archimate/validation/conformance/fixture#> .
+@prefix fix: <https://example.org/conformance/fixture#> .
 
 # Conformance fixture — materialization rule and probe instances
 # Test data — never load into a working repository.
@@ -17,13 +17,13 @@
 # fixture-profile-expected.ttl states exactly which violations the SHACL
 # report must contain — no more, no fewer. See README.md in this directory.
 
-<https://purl.org/archimate/validation/conformance/profile-data> rdf:type owl:Ontology ;
+<https://example.org/conformance/profile-data> rdf:type owl:Ontology ;
     rdfs:label "Profile Conformance Fixture — Rule and Probes" ;
     rdfs:comment "Probe instances and the fixed-attribute materialization rule for the frozen profile TBox in fixture-profile-shapes.ttl. Test data — never load into a working repository." ;
     owl:versionInfo "Test fixture" ;
     sh:declare [
         sh:prefix "fix" ;
-        sh:namespace "https://purl.org/archimate/validation/conformance/fixture#"^^xsd:anyURI ;
+        sh:namespace "https://example.org/conformance/fixture#"^^xsd:anyURI ;
     ] , [
         sh:prefix "rdf" ;
         sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ;
@@ -40,7 +40,7 @@
 fix:BetaKindRule rdf:type sh:SPARQLRule ;
     rdfs:label "Fixture rule: materialize betaKind" ;
     rdfs:comment "Asserts the pinned value \"beta\" for every fix:Beta instance (including instances of Beta sub-profiles) that lacks one." ;
-    sh:prefixes <https://purl.org/archimate/validation/conformance/profile-data> ;
+    sh:prefixes <https://example.org/conformance/profile-data> ;
     sh:construct """
         CONSTRUCT {
             ?e fix:betaKind "beta" .

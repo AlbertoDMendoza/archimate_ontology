@@ -4,7 +4,7 @@
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix archimate: <https://purl.org/archimate#> .
-@prefix fix: <https://purl.org/archimate/validation/conformance/fixture#> .
+@prefix fix: <https://example.org/conformance/fixture#> .
 
 # Conformance fixture — frozen profile TBox and shapes
 # Test data — never load into a working repository.
@@ -25,7 +25,7 @@
 # every engine treats owl:Class as one — asserting both keeps the fixture
 # processor-portable.
 
-<https://purl.org/archimate/validation/conformance/profile-shapes> rdf:type owl:Ontology ;
+<https://example.org/conformance/profile-shapes> rdf:type owl:Ontology ;
     rdfs:label "Profile Conformance Fixture — TBox and Shapes" ;
     rdfs:comment "Frozen test TBox: one profile (fix:Alpha, of BusinessActor) with an open attribute, one sub-profile (fix:Beta) with a fixed attribute. Test data — never load into a working repository." ;
     owl:versionInfo "Test fixture" .

@@ -4,7 +4,7 @@
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix archimate: <https://purl.org/archimate#> .
-@prefix fixbad: <https://purl.org/archimate/validation/conformance/fixture-bad#> .
+@prefix fixbad: <https://example.org/conformance/fixture-bad#> .
 
 # Conformance fixture — malformed profile definitions
 # Test data — never load into a working repository.
@@ -17,7 +17,7 @@
 # data graph, the meta-shapes into the shapes graph. The shape declarations
 # on these classes are inert triples under inspection, never active shapes.
 
-<https://purl.org/archimate/validation/conformance/pattern-bad> rdf:type owl:Ontology ;
+<https://example.org/conformance/pattern-bad> rdf:type owl:Ontology ;
     rdfs:label "Profile Pattern Fixture — Malformed Definitions" ;
     rdfs:comment "Deliberately malformed profile TBox probes for the profile-pattern meta-shapes. Test data — never load into a working repository." ;
     owl:versionInfo "Test fixture" .

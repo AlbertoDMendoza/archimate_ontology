@@ -1,6 +1,6 @@
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix avpat: <https://purl.org/archimate/validation/profile-pattern#> .
-@prefix fixbad: <https://purl.org/archimate/validation/conformance/fixture-bad#> .
+@prefix fixbad: <https://example.org/conformance/fixture-bad#> .
 
 # Conformance oracle — expected meta-shape results
 # Test data — never load into a working repository.

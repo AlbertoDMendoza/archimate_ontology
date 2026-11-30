@@ -1,4 +1,4 @@
-@prefix fix: <https://purl.org/archimate/validation/conformance/fixture#> .
+@prefix fix: <https://example.org/conformance/fixture#> .
 
 # Conformance oracle — expected rule output
 # Test data — never load into a working repository.

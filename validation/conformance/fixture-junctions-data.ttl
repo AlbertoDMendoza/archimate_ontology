@@ -21,7 +21,7 @@
 #   T11 realization through two contiguous junctions        -> nothing
 #   T12 business actor composes a junction                  -> JunctionRelationshipTypes, and Level 3
 @prefix archimate: <https://purl.org/archimate#> .
-@prefix fixj: <https://purl.org/archimate/validation/conformance/fixture-junctions#> .
+@prefix fixj: <https://example.org/conformance/fixture-junctions#> .
 fixj:f1 a archimate:BusinessFunction ; archimate:identifier "fixj-f1" ; archimate:name "f1" .
 fixj:f2 a archimate:BusinessFunction ; archimate:identifier "fixj-f2" ; archimate:name "f2" .
 fixj:svc a archimate:BusinessService ; archimate:identifier "fixj-svc" ; archimate:name "svc" .

@@ -1,6 +1,6 @@
 @prefix archimate: <https://purl.org/archimate#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix fixk: <https://purl.org/archimate/validation/conformance/fixture-kinds#> .
+@prefix fixk: <https://example.org/conformance/fixture-kinds#> .
 
 # Conformance fixture — kinds of concept under RDFS entailment
 # Test data — never load into a working repository.
