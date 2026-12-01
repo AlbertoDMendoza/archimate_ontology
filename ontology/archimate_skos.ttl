@@ -323,10 +323,13 @@ archimate-skos:ExternalActiveStructureElement rdf:type skos:Concept ;
     rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
     skos:prefLabel "External Active Structure Element"@en ;
     skos:prefLabel "Elemento de Estructura Activo Externo"@es ;
+    skos:altLabel "Interface"@en ;
+    skos:altLabel "Interfaz"@es ;
     skos:definition "Represents a point of access where one or more services are provided to the environment. Also called an interface."@en ;
     skos:definition "Representa un punto de acceso donde uno o más servicios se proveen al entorno. También llamado una interfaz."@es ;
     skos:scopeNote "ArchiMate 3.2 §4.1.1"@en ;
     skos:broader archimate-skos:ActiveStructureElement ;
+    skos:exactMatch <https://purl.org/archimate#ExternalActiveStructure>, <https://purl.org/archimate#Interface> ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:BehaviorElement rdf:type skos:Concept ;
@@ -353,10 +356,13 @@ archimate-skos:ExternalBehaviorElement rdf:type skos:Concept ;
     rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
     skos:prefLabel "External Behavior Element"@en ;
     skos:prefLabel "Elemento de Comportamiento Externo"@es ;
+    skos:altLabel "Service"@en ;
+    skos:altLabel "Servicio"@es ;
     skos:definition "Represents an explicitly defined exposed behavior. Also called a service."@en ;
     skos:definition "Representa un comportamiento expuesto definido explícitamente. También llamado un servicio."@es ;
     skos:scopeNote "ArchiMate 3.2 §4.1.2"@en ;
     skos:broader archimate-skos:BehaviorElement ;
+    skos:exactMatch <https://purl.org/archimate#ExternalBehavior>, <https://purl.org/archimate#Service> ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:PassiveStructureElement rdf:type skos:Concept ;
@@ -422,12 +428,14 @@ archimate-skos:Interaction_ rdf:type skos:Concept ;
     rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
     skos:prefLabel "Interaction"@en ;
     skos:prefLabel "Interacción"@es ;
+    skos:altLabel "Collective Behavior"@en ;
+    skos:altLabel "Comportamiento Colectivo"@es ;
     skos:definition "Represents a unit of collective behavior that must be performed by two or more internal active structure elements."@en ;
     skos:definition "Representa una unidad de comportamiento colectivo que debe ser ejecutada por dos o más elementos estructurales activos internos."@es ;
     skos:scopeNote "ArchiMate 3.2 §4.2"@en ;
     skos:broader archimate-skos:InternalBehaviorElement ;
     skos:scopeNote "A concrete element in ArchiMate 4, which drops the layer variants. Interactions are an exception: ArchiMate 4 has no interaction element."@en ;
-    skos:exactMatch <https://purl.org/archimate#Interaction> ;
+    skos:exactMatch <https://purl.org/archimate#Interaction>, <https://purl.org/archimate#CollectiveBehavior> ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:Event_ rdf:type skos:Concept ;
