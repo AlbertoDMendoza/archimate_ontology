@@ -29,7 +29,7 @@ This repository models the language itself, not a specific tool implementation.
   https://purl.org/archimate#
   
 ### Last Updated Date
-  2026-11-29
+  2026-12-01
   
 ### Author
   Alberto D. Mendoza  
@@ -41,6 +41,11 @@ This repository models the language itself, not a specific tool implementation.
 | **v3** (current) | **RDF 1.2** — relationships are reifiers | Appendix B case-significant: direct vs. derived, checked cell by cell against the B.5 tables | tag `v3`, `main` |
 | **v2** | RDF-star — relationship metadata on quoted triples | case-significant, direct vs. derived | tag `v2-beta` |
 | **v1** | RDF-star | flat: every permitted relationship treated alike | tag `v1-beta`, branch `v1-beta-maintenance` |
+
+Each module carries an `owl:versionIRI` named after the release tag, e.g.
+`https://purl.org/archimate/owl/v3`, and v3 modules that existed in v2 declare
+`owl:priorVersion` and `owl:incompatibleWith` the v2-beta IRI: data written as RDF-star for v2 does
+not validate against v3. Term IRIs (`https://purl.org/archimate#…`) do not change between releases.
 
 Use v2 on a store that supports RDF-star but not RDF 1.2.
 

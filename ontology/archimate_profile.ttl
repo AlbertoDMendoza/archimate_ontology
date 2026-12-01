@@ -12,9 +12,12 @@
     rdfs:comment "Defines the profileSpecialization annotation property used by the ArchiMate profile pattern. This property marks an OWL class as a domain-specific profile (specialization) of a standard ArchiMate element type or relationship type. It is a class-level declaration, distinct from archimate:specialization which is an instance-level ArchiMate relationship per spec Section 5.4." ;
     dct:creator "Alberto D. Mendoza" ;
     dct:created "2026-07-05"^^xsd:date ;
-    dct:modified "2026-11-29"^^xsd:date ;
+    dct:modified "2026-12-01"^^xsd:date ;
     dct:license <http://www.apache.org/licenses/LICENSE-2.0> ;
-    owl:versionInfo "v3" .
+    owl:versionInfo "v3" ;
+    owl:versionIRI <https://purl.org/archimate/profile/v3> ;
+    owl:priorVersion <https://purl.org/archimate/profile/v2-beta> ;
+    owl:incompatibleWith <https://purl.org/archimate/profile/v2-beta> .
 
 # =============================================================================
 # DESIGN NOTES — Instance Specialization vs Profile Specialization

@@ -14,9 +14,10 @@
     rdfs:comment "Meta-shapes that validate profile DEFINITIONS as data: every class carrying archimate:profileSpecialization is checked for the three-declaration pattern (owl:Class + rdfs:subClassOf + marker naming the same parent), for naming its ArchiMate primitive directly, and for well-formed fixed attributes (sh:hasValue capped by sh:maxCount 1, value consistent with the declared datatype, no fixed value contradicting an ancestor profile's); every class carrying archimate:profileOrder is checked for a single integer value, and every pointer declared under archimate:profileAspect is checked to land on a profile class. These are authoring-time checks on profile TBoxes, complementary to the instance-level shapes in archimate_validation_profile_examples.ttl. See ontology/archimate_profile.ttl for the pattern these shapes enforce." ;
     dct:creator "Alberto D. Mendoza" ;
     dct:created "2026-09-10"^^xsd:date ;
-    dct:modified "2026-11-29"^^xsd:date ;
+    dct:modified "2026-12-01"^^xsd:date ;
     dct:license <http://www.apache.org/licenses/LICENSE-2.0> ;
     owl:versionInfo "v3" ;
+    owl:versionIRI <https://purl.org/archimate/validation/profile-pattern/v3> ;
     sh:declare [
         sh:prefix "archimate" ;
         sh:namespace "https://purl.org/archimate#"^^xsd:anyURI ;

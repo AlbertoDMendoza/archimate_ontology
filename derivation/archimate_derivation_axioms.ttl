@@ -23,9 +23,10 @@
     rdfs:comment "The Appendix B relationship tables as data: which relationships are permitted between each pair of concepts, which of those are permitted directly, and the relationship letters, categories and strengths the derivation rules use. Generated from derivation/relationships.xml." ;
     dct:creator "Alberto D. Mendoza" ;
     dct:created "2026-07-22"^^xsd:date ;
-    dct:modified "2026-11-29"^^xsd:date ;
+    dct:modified "2026-12-01"^^xsd:date ;
     dct:license <http://www.apache.org/licenses/LICENSE-2.0> ;
-    owl:versionInfo "v3" .
+    owl:versionInfo "v3" ;
+    owl:versionIRI <https://purl.org/archimate/derivation/axioms/v3> .
 
 ### Relationship letters (spec legend)
 archimate:access archimate:relAbbreviation "a" .

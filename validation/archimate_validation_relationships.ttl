@@ -43,9 +43,12 @@
     rdfs:comment "Composition, aggregation, access, and realization constraints for all ArchiMate 3.2 elements per Appendix B. Covers Strategy, Motivation, Business, Application, Technology, Physical, and Implementation & Migration layers." ;
     dct:creator "Alberto D. Mendoza" ;
     dct:created "2026-02-21"^^xsd:date ;
-    dct:modified "2026-11-29"^^xsd:date ;
+    dct:modified "2026-12-01"^^xsd:date ;
     dct:license <http://www.apache.org/licenses/LICENSE-2.0> ;
     owl:versionInfo "v3" ;
+    owl:versionIRI <https://purl.org/archimate/validation/relationships/v3> ;
+    owl:priorVersion <https://purl.org/archimate/validation/relationships/v2-beta> ;
+    owl:incompatibleWith <https://purl.org/archimate/validation/relationships/v2-beta> ;
     sh:declare [
         sh:prefix "archimate" ;
         sh:namespace "https://purl.org/archimate#"^^xsd:anyURI

@@ -31,9 +31,10 @@
     rdfs:comment "Terms recorded on a derived relationship's RDF 1.2 reifier: how certain the derivation is (valid or potential, per Appendix B.2 and B.3), the rule that produced it, the relationships it was derived from, and a note on what produced it and when." ;
     dct:creator "Alberto D. Mendoza" ;
     dct:created "2026-07-29"^^xsd:date ;
-    dct:modified "2026-11-29"^^xsd:date ;
+    dct:modified "2026-12-01"^^xsd:date ;
     dct:license <http://www.apache.org/licenses/LICENSE-2.0> ;
-    owl:versionInfo "v3" .
+    owl:versionInfo "v3" ;
+    owl:versionIRI <https://purl.org/archimate/derivation/provenance/v3> .
 
 archimate:DerivationCertainty rdf:type owl:Class ;
     rdfs:label "Derivation certainty" ;
