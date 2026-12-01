@@ -18,6 +18,8 @@
     dct:license <http://www.apache.org/licenses/LICENSE-2.0> ;
     owl:versionInfo "v3" ;
     owl:versionIRI <https://purl.org/archimate/validation/profile-pattern/v3> ;
+    owl:priorVersion <https://purl.org/archimate/validation/profile-pattern/v2-beta> ;
+    owl:incompatibleWith <https://purl.org/archimate/validation/profile-pattern/v2-beta> ;
     sh:declare [
         sh:prefix "archimate" ;
         sh:namespace "https://purl.org/archimate#"^^xsd:anyURI ;
