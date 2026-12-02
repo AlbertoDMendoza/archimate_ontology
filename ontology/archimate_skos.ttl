@@ -5,7 +5,10 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix archimate: <https://purl.org/archimate#> .
 @base <https://purl.org/archimate/skos> .
+
+<https://purl.org/archimate/skos> skos:changeNote "2026-12-02: entries that describe an OWL class or property of the ontology now use that term's own IRI (https://purl.org/archimate#...) instead of a separate https://purl.org/archimate/skos# IRI, so the labels, definitions and notes attach to the class itself. The remaining skos# IRIs are concepts with no OWL counterpart: viewpoints, groupings and framework concepts."@en .
 
 ### Vocabulary Declaration
 <#> rdf:type skos:ConceptScheme ;
@@ -25,7 +28,7 @@
     owl:versionInfo "Beta" ;
     dct:subject "Enterprise Architecture, ArchiMate, Modeling Language" ;
     dct:conformsTo <https://pubs.opengroup.org/architecture/archimate3-doc/> ;
-    skos:hasTopConcept <#ArchiMate> .
+    skos:hasTopConcept archimate:ArchiMate .
 
 ### Editorial Notes for Ontology Maintenance
 <#> skos:editorialNote "This SKOS vocabulary provides terminological and classification support for ArchiMate 3.2 concepts. It is designed for use in content management systems, taxonomies, and semantic indexing. While SKOS concept URIs use the /skos# namespace, they represent the same conceptual entities as the OWL ontology classes at https://purl.org/archimate#."@en ;
@@ -39,7 +42,7 @@
 
 ### Top-Level Concepts
 
-<#ArchiMate> rdf:type skos:Concept ;
+archimate:ArchiMate rdf:type skos:Concept ;
     skos:prefLabel "ArchiMate"@en ;
     skos:altLabel "ArchiMate Modeling Language"@en ;
     skos:definition "A visual language for enterprise architecture with a set of default iconography for describing, analyzing, and communicating many concerns of Enterprise Architectures as they change over time."@en ;
@@ -53,7 +56,7 @@
 <#Framework> rdf:type skos:Concept ;
     skos:prefLabel "ArchiMate Framework"@en ;
     skos:definition "The overall structure of the ArchiMate language, consisting of layers and aspects."@en ;
-    skos:broader <#ArchiMate> ;
+    skos:broader archimate:ArchiMate ;
     skos:inScheme <#> .
 
 <#CoreFramework> rdf:type skos:Concept ;
@@ -68,13 +71,13 @@
     skos:broader <#Framework> ;
     skos:inScheme <#> .
 
-<#Layer> rdf:type skos:Concept ;
+archimate:Layer rdf:type skos:Concept ;
     skos:prefLabel "Layer"@en ;
     skos:definition "A major division in the architecture that categorizes elements according to their scope and purpose."@en ;
     skos:broader <#Framework> ;
     skos:inScheme <#> .
 
-<#Aspect> rdf:type skos:Concept ;
+archimate:Aspect rdf:type skos:Concept ;
     skos:prefLabel "Aspect"@en ;
     skos:definition "Classification of elements based on layer-independent characteristics related to the concerns of different stakeholders."@en ;
     skos:broader <#Framework> ;
@@ -82,133 +85,133 @@
 
 ### Layer Concepts
 
-<#StrategyLayer> rdf:type skos:Concept ;
+archimate:StrategyLayer rdf:type skos:Concept ;
     skos:prefLabel "Strategy Layer"@en ;
     skos:definition "Represents elements that define an organization's strategic direction and choices."@en ;
-    skos:broader <#Layer> ;
+    skos:broader archimate:Layer ;
     skos:inScheme <#> .
 
-<#BusinessLayer> rdf:type skos:Concept ;
+archimate:BusinessLayer rdf:type skos:Concept ;
     skos:prefLabel "Business Layer"@en ;
     skos:definition "Represents elements and relationships that describe the organization's business functions and processes."@en ;
-    skos:broader <#Layer> ;
+    skos:broader archimate:Layer ;
     skos:inScheme <#> .
 
-<#ApplicationLayer> rdf:type skos:Concept ;
+archimate:ApplicationLayer rdf:type skos:Concept ;
     skos:prefLabel "Application Layer"@en ;
     skos:definition "Represents the software applications and their components that support business processes and provide services to users and other applications."@en ;
-    skos:broader <#Layer> ;
+    skos:broader archimate:Layer ;
     skos:inScheme <#> .
 
-<#TechnologyLayer> rdf:type skos:Concept ;
+archimate:TechnologyLayer rdf:type skos:Concept ;
     skos:prefLabel "Technology Layer"@en ;
     skos:definition "Represents the physical and software infrastructure that supports the Application Layer and, ultimately, the Business Layer."@en ;
-    skos:broader <#Layer> ;
+    skos:broader archimate:Layer ;
     skos:inScheme <#> .
 
-<#PhysicalLayer> rdf:type skos:Concept ;
+archimate:PhysicalLayer rdf:type skos:Concept ;
     skos:prefLabel "Physical Layer"@en ;
     skos:definition "Represents physical equipment, materials, and distribution networks used to carry out business activities."@en ;
-    skos:broader <#Layer> ;
+    skos:broader archimate:Layer ;
     skos:inScheme <#> .
 
-<#ImplementationAndMigrationLayer> rdf:type skos:Concept ;
+archimate:ImplementationAndMigrationLayer rdf:type skos:Concept ;
     skos:prefLabel "Implementation and Migration Layer"@en ;
     skos:altLabel "Implementation Layer"@en, "Migration Layer"@en ;
     skos:definition "Represents elements related to projects, programs, and transition architectures."@en ;
-    skos:broader <#Layer> ;
+    skos:broader archimate:Layer ;
     skos:inScheme <#> .
 
 ### Aspect Concepts
 
-<#ActiveStructure> rdf:type skos:Concept ;
+archimate:ActiveStructure rdf:type skos:Concept ;
     skos:prefLabel "Active Structure"@en ;
     skos:altLabel "Active Structure Aspect"@en ;
     skos:definition "A category of elements that perform behavior and collaborate to provide services."@en ;
-    skos:broader <#Aspect> ;
+    skos:broader archimate:Aspect ;
     skos:inScheme <#> .
 
-<#BehaviorAspect> rdf:type skos:Concept ;
+archimate:BehaviorAspect rdf:type skos:Concept ;
     skos:prefLabel "Behavior"@en ;
     skos:altLabel "Behavior Aspect"@en ;
     skos:definition "Represents elements that define the behavior performed by active structure elements."@en ;
-    skos:broader <#Aspect> ;
+    skos:broader archimate:Aspect ;
     skos:inScheme <#> .
 
-<#PassiveStructure> rdf:type skos:Concept ;
+archimate:PassiveStructure rdf:type skos:Concept ;
     skos:prefLabel "Passive Structure"@en ;
     skos:altLabel "Passive Structure Aspect"@en ;
     skos:definition "Represents structural elements that are used or produced by behavior elements."@en ;
-    skos:broader <#Aspect> ;
+    skos:broader archimate:Aspect ;
     skos:inScheme <#> .
 
-<#MotivationAspect> rdf:type skos:Concept ;
+archimate:MotivationAspect rdf:type skos:Concept ;
     skos:prefLabel "Motivation"@en ;
     skos:altLabel "Motivation Aspect"@en ;
     skos:definition "A cross-cutting aspect that represents drivers, goals, requirements, and principles in an enterprise architecture."@en ;
-    skos:broader <#Aspect> ;
+    skos:broader archimate:Aspect ;
     skos:inScheme <#> .
 
 ### Motivation Elements
 
-<#Stakeholder> rdf:type skos:Concept ;
+archimate:Stakeholder rdf:type skos:Concept ;
     skos:prefLabel "Stakeholder"@en ;
     skos:definition "An individual or group with an interest in the architecture."@en ;
-    skos:broader <#MotivationAspect> ;
+    skos:broader archimate:MotivationAspect ;
     skos:inScheme <#> .
 
-<#Driver> rdf:type skos:Concept ;
+archimate:Driver rdf:type skos:Concept ;
     skos:prefLabel "Driver"@en ;
     skos:definition "An external or internal factor that influences architecture decisions."@en ;
-    skos:broader <#MotivationAspect> ;
+    skos:broader archimate:MotivationAspect ;
     skos:inScheme <#> .
 
-<#Assessment> rdf:type skos:Concept ;
+archimate:Assessment rdf:type skos:Concept ;
     skos:prefLabel "Assessment"@en ;
     skos:definition "An evaluation of an architecture driver, such as a SWOT analysis."@en ;
-    skos:broader <#MotivationAspect> ;
+    skos:broader archimate:MotivationAspect ;
     skos:inScheme <#> .
 
-<#Goal> rdf:type skos:Concept ;
+archimate:Goal rdf:type skos:Concept ;
     skos:prefLabel "Goal"@en ;
     skos:definition "A high-level outcome that an enterprise aims to achieve."@en ;
-    skos:broader <#MotivationAspect> ;
+    skos:broader archimate:MotivationAspect ;
     skos:inScheme <#> .
 
-<#Outcome> rdf:type skos:Concept ;
+archimate:Outcome rdf:type skos:Concept ;
     skos:prefLabel "Outcome"@en ;
     skos:definition "A measurable result that contributes to achieving a goal."@en ;
-    skos:broader <#MotivationAspect> ;
+    skos:broader archimate:MotivationAspect ;
     skos:inScheme <#> .
 
-<#Principle> rdf:type skos:Concept ;
+archimate:Principle rdf:type skos:Concept ;
     skos:prefLabel "Principle"@en ;
     skos:definition "A fundamental guideline for architecture decision-making."@en ;
-    skos:broader <#MotivationAspect> ;
+    skos:broader archimate:MotivationAspect ;
     skos:inScheme <#> .
 
-<#Requirement> rdf:type skos:Concept ;
+archimate:Requirement rdf:type skos:Concept ;
     skos:prefLabel "Requirement"@en ;
     skos:definition "A specific need that must be met by the architecture."@en ;
-    skos:broader <#MotivationAspect> ;
+    skos:broader archimate:MotivationAspect ;
     skos:inScheme <#> .
 
-<#Constraint> rdf:type skos:Concept ;
+archimate:Constraint rdf:type skos:Concept ;
     skos:prefLabel "Constraint"@en ;
     skos:definition "A limitation or restriction affecting architecture decisions."@en ;
-    skos:broader <#MotivationAspect> ;
+    skos:broader archimate:MotivationAspect ;
     skos:inScheme <#> .
 
-<#Value> rdf:type skos:Concept ;
+archimate:Value rdf:type skos:Concept ;
     skos:prefLabel "Value"@en ;
     skos:definition "The importance or worth of a concept in the enterprise."@en ;
-    skos:broader <#MotivationAspect> ;
+    skos:broader archimate:MotivationAspect ;
     skos:inScheme <#> .
 
-<#Meaning> rdf:type skos:Concept ;
+archimate:Meaning rdf:type skos:Concept ;
     skos:prefLabel "Meaning"@en ;
     skos:definition "The definition or interpretation of a concept in a specific context."@en ;
-    skos:broader <#MotivationAspect> ;
+    skos:broader archimate:MotivationAspect ;
     skos:inScheme <#> .
 
 ### Strategy Layer Elements
@@ -216,28 +219,28 @@
 <#StrategyElements> rdf:type skos:Concept ;
     skos:prefLabel "Strategy Elements"@en ;
     skos:definition "Elements that define strategic direction and choices."@en ;
-    skos:broader <#StrategyLayer> ;
+    skos:broader archimate:StrategyLayer ;
     skos:inScheme <#> .
 
-<#Resource> rdf:type skos:Concept ;
+archimate:Resource rdf:type skos:Concept ;
     skos:prefLabel "Resource"@en ;
     skos:definition "An asset owned or controlled by an individual or organization."@en ;
     skos:broader <#StrategyElements> ;
     skos:inScheme <#> .
 
-<#Capability> rdf:type skos:Concept ;
+archimate:Capability rdf:type skos:Concept ;
     skos:prefLabel "Capability"@en ;
     skos:definition "An ability that an active structure element possesses."@en ;
     skos:broader <#StrategyElements> ;
     skos:inScheme <#> .
 
-<#CourseOfAction> rdf:type skos:Concept ;
+archimate:CourseOfAction rdf:type skos:Concept ;
     skos:prefLabel "Course of Action"@en ;
     skos:definition "An approach or plan for configuring some capabilities and resources of the enterprise."@en ;
     skos:broader <#StrategyElements> ;
     skos:inScheme <#> .
 
-<#ValueStream> rdf:type skos:Concept ;
+archimate:ValueStream rdf:type skos:Concept ;
     skos:prefLabel "Value Stream"@en ;
     skos:definition "A sequence of activities that create an overall result for a customer, stakeholder, or end user."@en ;
     skos:broader <#StrategyElements> ;
@@ -248,7 +251,7 @@
 <#BusinessElements> rdf:type skos:Concept ;
     skos:prefLabel "Business Elements"@en ;
     skos:definition "Elements that describe business functions and processes."@en ;
-    skos:broader <#BusinessLayer> ;
+    skos:broader archimate:BusinessLayer ;
     skos:inScheme <#> .
 
 ## Business Active Structure
@@ -256,28 +259,28 @@
     skos:prefLabel "Business Active Structure"@en ;
     skos:definition "Business elements that perform behavior."@en ;
     skos:broader <#BusinessElements> ;
-    skos:related <#ActiveStructure> ;
+    skos:related archimate:ActiveStructure ;
     skos:inScheme <#> .
 
-<#BusinessActor> rdf:type skos:Concept ;
+archimate:BusinessActor rdf:type skos:Concept ;
     skos:prefLabel "Business Actor"@en ;
     skos:definition "An organizational entity that is capable of performing behavior."@en ;
     skos:broader <#BusinessActiveStructure> ;
     skos:inScheme <#> .
 
-<#BusinessRole> rdf:type skos:Concept ;
+archimate:BusinessRole rdf:type skos:Concept ;
     skos:prefLabel "Business Role"@en ;
     skos:definition "The responsibility for performing specific behavior, to which an actor can be assigned."@en ;
     skos:broader <#BusinessActiveStructure> ;
     skos:inScheme <#> .
 
-<#BusinessCollaboration> rdf:type skos:Concept ;
+archimate:BusinessCollaboration rdf:type skos:Concept ;
     skos:prefLabel "Business Collaboration"@en ;
     skos:definition "An aggregate of two or more business roles that work together to perform collective behavior."@en ;
     skos:broader <#BusinessActiveStructure> ;
     skos:inScheme <#> .
 
-<#BusinessInterface> rdf:type skos:Concept ;
+archimate:BusinessInterface rdf:type skos:Concept ;
     skos:prefLabel "Business Interface"@en ;
     skos:definition "A point of access where a business service is made available to the environment."@en ;
     skos:broader <#BusinessActiveStructure> ;
@@ -288,10 +291,10 @@
     skos:prefLabel "Business Behavior"@en ;
     skos:definition "Business elements that represent behavior."@en ;
     skos:broader <#BusinessElements> ;
-    skos:related <#BehaviorAspect> ;
+    skos:related archimate:BehaviorAspect ;
     skos:inScheme <#> .
 
-<#BusinessProcess> rdf:type skos:Concept ;
+archimate:BusinessProcess rdf:type skos:Concept ;
     skos:prefLabel "Business Process"@en ;
     skos:altLabel "Business Workflow"@en, "Process"@en ;
     skos:definition "A sequence of business behaviors that achieve a specific outcome."@en ;
@@ -299,26 +302,26 @@
     skos:broader <#BusinessBehavior> ;
     skos:inScheme <#> .
 
-<#BusinessFunction> rdf:type skos:Concept ;
+archimate:BusinessFunction rdf:type skos:Concept ;
     skos:prefLabel "Business Function"@en ;
     skos:definition "A collection of business behavior based on a chosen set of criteria, closely aligned to an organization."@en ;
     skos:broader <#BusinessBehavior> ;
     skos:inScheme <#> .
 
-<#BusinessService> rdf:type skos:Concept ;
+archimate:BusinessService rdf:type skos:Concept ;
     skos:prefLabel "Business Service"@en ;
     skos:altLabel "Service"@en ;
     skos:definition "An explicitly defined exposed business behavior."@en ;
     skos:broader <#BusinessBehavior> ;
     skos:inScheme <#> .
 
-<#BusinessInteraction> rdf:type skos:Concept ;
+archimate:BusinessInteraction rdf:type skos:Concept ;
     skos:prefLabel "Business Interaction"@en ;
     skos:definition "A unit of collective business behavior performed by two or more business actors, roles, or collaborations."@en ;
     skos:broader <#BusinessBehavior> ;
     skos:inScheme <#> .
 
-<#BusinessEvent> rdf:type skos:Concept ;
+archimate:BusinessEvent rdf:type skos:Concept ;
     skos:prefLabel "Business Event"@en ;
     skos:definition "Represents a business-related state change."@en ;
     skos:broader <#BusinessBehavior> ;
@@ -329,29 +332,29 @@
     skos:prefLabel "Business Passive Structure"@en ;
     skos:definition "Business elements that represent information or physical objects."@en ;
     skos:broader <#BusinessElements> ;
-    skos:related <#PassiveStructure> ;
+    skos:related archimate:PassiveStructure ;
     skos:inScheme <#> .
 
-<#BusinessObject> rdf:type skos:Concept ;
+archimate:BusinessObject rdf:type skos:Concept ;
     skos:prefLabel "Business Object"@en ;
     skos:definition "Represents a concept used within a particular business domain."@en ;
     skos:broader <#BusinessPassiveStructure> ;
     skos:inScheme <#> .
 
-<#Contract> rdf:type skos:Concept ;
+archimate:Contract rdf:type skos:Concept ;
     skos:prefLabel "Contract"@en ;
     skos:altLabel "Business Contract"@en ;
     skos:definition "A formal or informal specification of an agreement between a provider and a consumer."@en ;
     skos:broader <#BusinessPassiveStructure> ;
     skos:inScheme <#> .
 
-<#Representation> rdf:type skos:Concept ;
+archimate:Representation rdf:type skos:Concept ;
     skos:prefLabel "Representation"@en ;
     skos:definition "A perceptible form of the information carried by a business object."@en ;
     skos:broader <#BusinessPassiveStructure> ;
     skos:inScheme <#> .
 
-<#Product> rdf:type skos:Concept ;
+archimate:Product rdf:type skos:Concept ;
     skos:prefLabel "Product"@en ;
     skos:definition "A coherent collection of services and/or passive structure elements, offered as a whole to customers."@en ;
     skos:broader <#BusinessPassiveStructure> ;
@@ -362,7 +365,7 @@
 <#ApplicationElements> rdf:type skos:Concept ;
     skos:prefLabel "Application Elements"@en ;
     skos:definition "Elements that represent software applications and components."@en ;
-    skos:broader <#ApplicationLayer> ;
+    skos:broader archimate:ApplicationLayer ;
     skos:inScheme <#> .
 
 ## Application Active Structure
@@ -370,10 +373,10 @@
     skos:prefLabel "Application Active Structure"@en ;
     skos:definition "Application elements that can execute behavior."@en ;
     skos:broader <#ApplicationElements> ;
-    skos:related <#ActiveStructure> ;
+    skos:related archimate:ActiveStructure ;
     skos:inScheme <#> .
 
-<#ApplicationComponent> rdf:type skos:Concept ;
+archimate:ApplicationComponent rdf:type skos:Concept ;
     skos:prefLabel "Application Component"@en ;
     skos:altLabel "Software Component"@en, "Application"@en ;
     skos:definition "An encapsulation of application functionality aligned to implementation structure, which is modular and replaceable."@en ;
@@ -381,13 +384,13 @@
     skos:broader <#ApplicationActiveStructure> ;
     skos:inScheme <#> .
 
-<#ApplicationCollaboration> rdf:type skos:Concept ;
+archimate:ApplicationCollaboration rdf:type skos:Concept ;
     skos:prefLabel "Application Collaboration"@en ;
     skos:definition "An aggregate of two or more application internal active structure elements that work together to perform collective application behavior."@en ;
     skos:broader <#ApplicationActiveStructure> ;
     skos:inScheme <#> .
 
-<#ApplicationInterface> rdf:type skos:Concept ;
+archimate:ApplicationInterface rdf:type skos:Concept ;
     skos:prefLabel "Application Interface"@en ;
     skos:definition "A point of access where application services are made available to a user, another application component, or a node."@en ;
     skos:broader <#ApplicationActiveStructure> ;
@@ -398,35 +401,35 @@
     skos:prefLabel "Application Behavior"@en ;
     skos:definition "Application elements that represent automated behavior."@en ;
     skos:broader <#ApplicationElements> ;
-    skos:related <#BehaviorAspect> ;
+    skos:related archimate:BehaviorAspect ;
     skos:inScheme <#> .
 
-<#ApplicationFunction> rdf:type skos:Concept ;
+archimate:ApplicationFunction rdf:type skos:Concept ;
     skos:prefLabel "Application Function"@en ;
     skos:definition "Automated behavior that can be performed by an application component."@en ;
     skos:broader <#ApplicationBehavior> ;
     skos:inScheme <#> .
 
-<#ApplicationInteraction> rdf:type skos:Concept ;
+archimate:ApplicationInteraction rdf:type skos:Concept ;
     skos:prefLabel "Application Interaction"@en ;
     skos:definition "A unit of collective application behavior performed by two or more application components."@en ;
     skos:broader <#ApplicationBehavior> ;
     skos:inScheme <#> .
 
-<#ApplicationProcess> rdf:type skos:Concept ;
+archimate:ApplicationProcess rdf:type skos:Concept ;
     skos:prefLabel "Application Process"@en ;
     skos:definition "A sequence of application behaviors that achieves a specific result."@en ;
     skos:broader <#ApplicationBehavior> ;
     skos:inScheme <#> .
 
-<#ApplicationService> rdf:type skos:Concept ;
+archimate:ApplicationService rdf:type skos:Concept ;
     skos:prefLabel "Application Service"@en ;
     skos:altLabel "Software Service"@en, "API"@en ;
     skos:definition "An explicitly defined exposed application behavior."@en ;
     skos:broader <#ApplicationBehavior> ;
     skos:inScheme <#> .
 
-<#ApplicationEvent> rdf:type skos:Concept ;
+archimate:ApplicationEvent rdf:type skos:Concept ;
     skos:prefLabel "Application Event"@en ;
     skos:definition "An application state change."@en ;
     skos:broader <#ApplicationBehavior> ;
@@ -437,10 +440,10 @@
     skos:prefLabel "Application Passive Structure"@en ;
     skos:definition "Application elements that represent data and information."@en ;
     skos:broader <#ApplicationElements> ;
-    skos:related <#PassiveStructure> ;
+    skos:related archimate:PassiveStructure ;
     skos:inScheme <#> .
 
-<#DataObject> rdf:type skos:Concept ;
+archimate:DataObject rdf:type skos:Concept ;
     skos:prefLabel "Data Object"@en ;
     skos:altLabel "Data"@en, "Information Object"@en ;
     skos:definition "Data structured for automated processing."@en ;
@@ -452,7 +455,7 @@
 <#TechnologyElements> rdf:type skos:Concept ;
     skos:prefLabel "Technology Elements"@en ;
     skos:definition "Elements that represent technology infrastructure."@en ;
-    skos:broader <#TechnologyLayer> ;
+    skos:broader archimate:TechnologyLayer ;
     skos:inScheme <#> .
 
 ## Technology Active Structure
@@ -460,46 +463,46 @@
     skos:prefLabel "Technology Active Structure"@en ;
     skos:definition "Technology elements that can execute or host other elements."@en ;
     skos:broader <#TechnologyElements> ;
-    skos:related <#ActiveStructure> ;
+    skos:related archimate:ActiveStructure ;
     skos:inScheme <#> .
 
-<#Node> rdf:type skos:Concept ;
+archimate:Node rdf:type skos:Concept ;
     skos:prefLabel "Node"@en ;
     skos:definition "A computational or physical resource that hosts, manipulates, or interacts with other computational or physical resources."@en ;
     skos:broader <#TechnologyActiveStructure> ;
     skos:inScheme <#> .
 
-<#Device> rdf:type skos:Concept ;
+archimate:Device rdf:type skos:Concept ;
     skos:prefLabel "Device"@en ;
     skos:definition "A physical IT resource upon which system software and artifacts may be stored or deployed for execution."@en ;
     skos:broader <#TechnologyActiveStructure> ;
     skos:inScheme <#> .
 
-<#SystemSoftware> rdf:type skos:Concept ;
+archimate:SystemSoftware rdf:type skos:Concept ;
     skos:prefLabel "System Software"@en ;
     skos:definition "Software that provides or contributes to an environment for storing, executing, and using software or data deployed within it."@en ;
     skos:broader <#TechnologyActiveStructure> ;
     skos:inScheme <#> .
 
-<#TechnologyCollaboration> rdf:type skos:Concept ;
+archimate:TechnologyCollaboration rdf:type skos:Concept ;
     skos:prefLabel "Technology Collaboration"@en ;
     skos:definition "An aggregate of two or more technology internal active structure elements that work together to perform collective technology behavior."@en ;
     skos:broader <#TechnologyActiveStructure> ;
     skos:inScheme <#> .
 
-<#TechnologyInterface> rdf:type skos:Concept ;
+archimate:TechnologyInterface rdf:type skos:Concept ;
     skos:prefLabel "Technology Interface"@en ;
     skos:definition "A point of access where technology services offered by a node can be accessed."@en ;
     skos:broader <#TechnologyActiveStructure> ;
     skos:inScheme <#> .
 
-<#Path> rdf:type skos:Concept ;
+archimate:Path rdf:type skos:Concept ;
     skos:prefLabel "Path"@en ;
     skos:definition "A link between two or more technology internal active structure elements, through which these elements can exchange data, energy, or material."@en ;
     skos:broader <#TechnologyActiveStructure> ;
     skos:inScheme <#> .
 
-<#CommunicationNetwork> rdf:type skos:Concept ;
+archimate:CommunicationNetwork rdf:type skos:Concept ;
     skos:prefLabel "Communication Network"@en ;
     skos:definition "A set of structures that connects devices or system software for transmission, routing, and reception of data."@en ;
     skos:broader <#TechnologyActiveStructure> ;
@@ -510,34 +513,34 @@
     skos:prefLabel "Technology Behavior"@en ;
     skos:definition "Technology elements that represent infrastructure behavior."@en ;
     skos:broader <#TechnologyElements> ;
-    skos:related <#BehaviorAspect> ;
+    skos:related archimate:BehaviorAspect ;
     skos:inScheme <#> .
 
-<#TechnologyFunction> rdf:type skos:Concept ;
+archimate:TechnologyFunction rdf:type skos:Concept ;
     skos:prefLabel "Technology Function"@en ;
     skos:definition "A collection of technology behavior that can be performed by a technology internal active structure element."@en ;
     skos:broader <#TechnologyBehavior> ;
     skos:inScheme <#> .
 
-<#TechnologyProcess> rdf:type skos:Concept ;
+archimate:TechnologyProcess rdf:type skos:Concept ;
     skos:prefLabel "Technology Process"@en ;
     skos:definition "A sequence of technology behaviors that achieves a specific result."@en ;
     skos:broader <#TechnologyBehavior> ;
     skos:inScheme <#> .
 
-<#TechnologyInteraction> rdf:type skos:Concept ;
+archimate:TechnologyInteraction rdf:type skos:Concept ;
     skos:prefLabel "Technology Interaction"@en ;
     skos:definition "A unit of collective technology behavior performed by (a collaboration of) two or more technology internal active structure elements."@en ;
     skos:broader <#TechnologyBehavior> ;
     skos:inScheme <#> .
 
-<#TechnologyEvent> rdf:type skos:Concept ;
+archimate:TechnologyEvent rdf:type skos:Concept ;
     skos:prefLabel "Technology Event"@en ;
     skos:definition "A technology state change."@en ;
     skos:broader <#TechnologyBehavior> ;
     skos:inScheme <#> .
 
-<#TechnologyService> rdf:type skos:Concept ;
+archimate:TechnologyService rdf:type skos:Concept ;
     skos:prefLabel "Technology Service"@en ;
     skos:altLabel "Infrastructure Service"@en, "Technical Service"@en ;
     skos:definition "An explicitly defined exposed technology behavior."@en ;
@@ -550,10 +553,10 @@
     skos:prefLabel "Technology Passive Structure"@en ;
     skos:definition "Technology elements that represent data and artifacts."@en ;
     skos:broader <#TechnologyElements> ;
-    skos:related <#PassiveStructure> ;
+    skos:related archimate:PassiveStructure ;
     skos:inScheme <#> .
 
-<#Artifact> rdf:type skos:Concept ;
+archimate:Artifact rdf:type skos:Concept ;
     skos:prefLabel "Artifact"@en ;
     skos:altLabel "Software Artifact"@en, "Deployment Unit"@en ;
     skos:definition "A piece of data that is used or produced in a software development process, or by deployment and operation of an IT system."@en ;
@@ -565,28 +568,28 @@
 <#PhysicalElements> rdf:type skos:Concept ;
     skos:prefLabel "Physical Elements"@en ;
     skos:definition "Elements that represent physical infrastructure and materials."@en ;
-    skos:broader <#PhysicalLayer> ;
+    skos:broader archimate:PhysicalLayer ;
     skos:inScheme <#> .
 
-<#Equipment> rdf:type skos:Concept ;
+archimate:Equipment rdf:type skos:Concept ;
     skos:prefLabel "Equipment"@en ;
     skos:definition "One or more physical machines, tools, or instruments that can create, use, store, move, or transform materials."@en ;
     skos:broader <#PhysicalElements> ;
     skos:inScheme <#> .
 
-<#Facility> rdf:type skos:Concept ;
+archimate:Facility rdf:type skos:Concept ;
     skos:prefLabel "Facility"@en ;
     skos:definition "A physical structure or environment."@en ;
     skos:broader <#PhysicalElements> ;
     skos:inScheme <#> .
 
-<#DistributionNetwork> rdf:type skos:Concept ;
+archimate:DistributionNetwork rdf:type skos:Concept ;
     skos:prefLabel "Distribution Network"@en ;
     skos:definition "A physical network used to transport materials or energy."@en ;
     skos:broader <#PhysicalElements> ;
     skos:inScheme <#> .
 
-<#Material> rdf:type skos:Concept ;
+archimate:Material rdf:type skos:Concept ;
     skos:prefLabel "Material"@en ;
     skos:definition "Tangible physical matter or physical elements."@en ;
     skos:broader <#PhysicalElements> ;
@@ -597,34 +600,34 @@
 <#ImplementationAndMigrationElements> rdf:type skos:Concept ;
     skos:prefLabel "Implementation and Migration Elements"@en ;
     skos:definition "Elements related to implementing and migrating architectures."@en ;
-    skos:broader <#ImplementationAndMigrationLayer> ;
+    skos:broader archimate:ImplementationAndMigrationLayer ;
     skos:inScheme <#> .
 
-<#WorkPackage> rdf:type skos:Concept ;
+archimate:WorkPackage rdf:type skos:Concept ;
     skos:prefLabel "Work Package"@en ;
     skos:definition "A series of actions identified and designed to achieve specific results."@en ;
     skos:broader <#ImplementationAndMigrationElements> ;
     skos:inScheme <#> .
 
-<#ImplementationEvent> rdf:type skos:Concept ;
+archimate:ImplementationEvent rdf:type skos:Concept ;
     skos:prefLabel "Implementation Event"@en ;
     skos:definition "A state change related to implementation or migration."@en ;
     skos:broader <#ImplementationAndMigrationElements> ;
     skos:inScheme <#> .
 
-<#Deliverable> rdf:type skos:Concept ;
+archimate:Deliverable rdf:type skos:Concept ;
     skos:prefLabel "Deliverable"@en ;
     skos:definition "A precisely-defined outcome of a work package."@en ;
     skos:broader <#ImplementationAndMigrationElements> ;
     skos:inScheme <#> .
 
-<#Gap> rdf:type skos:Concept ;
+archimate:Gap rdf:type skos:Concept ;
     skos:prefLabel "Gap"@en ;
     skos:definition "A statement of difference between two states."@en ;
     skos:broader <#ImplementationAndMigrationElements> ;
     skos:inScheme <#> .
 
-<#Plateau> rdf:type skos:Concept ;
+archimate:Plateau rdf:type skos:Concept ;
     skos:prefLabel "Plateau"@en ;
     skos:definition "A relatively stable state of the architecture that exists during a limited period of time."@en ;
     skos:broader <#ImplementationAndMigrationElements> ;
@@ -635,30 +638,30 @@
 <#ConceptProperties> rdf:type skos:Concept ;
     skos:prefLabel "Concept Properties"@en ;
     skos:definition "Properties that can be attached to any ArchiMate concept (element or relationship), as defined in spec Section 2.2: identifier, name, documentation, and the open-ended property extension mechanism."@en ;
-    skos:broader <#ArchiMate> ;
+    skos:broader archimate:ArchiMate ;
     skos:inScheme <#> .
 
-<#identifier> rdf:type skos:Concept ;
+archimate:identifier rdf:type skos:Concept ;
     skos:prefLabel "Identifier"@en ;
     skos:definition "A unique identifier for any ArchiMate concept (element or relationship)."@en ;
     skos:scopeNote "Mandatory per spec Section 2.2. Modeled as a functional owl:DatatypeProperty (xsd:string) with domain archimate:Concept."@en ;
     skos:broader <#ConceptProperties> ;
     skos:inScheme <#> .
 
-<#name> rdf:type skos:Concept ;
+archimate:name rdf:type skos:Concept ;
     skos:prefLabel "Name"@en ;
     skos:definition "A human-readable name for any ArchiMate concept (element or relationship)."@en ;
     skos:broader <#ConceptProperties> ;
     skos:inScheme <#> .
 
-<#documentation> rdf:type skos:Concept ;
+archimate:documentation rdf:type skos:Concept ;
     skos:prefLabel "Documentation"@en ;
     skos:altLabel "Description"@en ;
     skos:definition "A textual description of any ArchiMate concept (element or relationship)."@en ;
     skos:broader <#ConceptProperties> ;
     skos:inScheme <#> .
 
-<#Property> rdf:type skos:Concept ;
+archimate:Property rdf:type skos:Concept ;
     skos:prefLabel "Property"@en ;
     skos:altLabel "Concept Property"@en ;
     skos:definition "A user-defined key-value pair that can be attached to any ArchiMate concept (element or relationship), per spec Section 2.2. Provides an open-ended extension mechanism for unschematized metadata."@en ;
@@ -666,128 +669,128 @@
     skos:broader <#ConceptProperties> ;
     skos:inScheme <#> .
 
-<#abstract> rdf:type skos:Concept ;
+archimate:abstract rdf:type skos:Concept ;
     skos:prefLabel "Abstract"@en ;
     skos:definition "A metamodel flag asserted on a class or property to mark it as an abstract organizing construct, not intended for direct instantiation or assertion in instance data."@en ;
-    skos:scopeNote "Validation shapes targeting concrete model content exclude entities marked `<#abstract> true`. Used in the OWL ontology and in SHACL `FILTER NOT EXISTS { ?x <#abstract> true }` clauses; not a model-level term."@en ;
+    skos:scopeNote "Validation shapes targeting concrete model content exclude entities marked `archimate:abstract true`. Used in the OWL ontology and in SHACL `FILTER NOT EXISTS { ?x archimate:abstract true }` clauses; not a model-level term."@en ;
     skos:broader <#ConceptProperties> ;
     skos:inScheme <#> .
 
 ### Composite Elements
 
-<#CompositeElement> rdf:type skos:Concept ;
+archimate:CompositeElement rdf:type skos:Concept ;
     skos:prefLabel "Composite Elements"@en ;
     skos:definition "Elements that do not fit in a single aspect of the framework but may combine two or more aspects."@en ;
-    skos:broader <#ArchiMate> ;
+    skos:broader archimate:ArchiMate ;
     skos:inScheme <#> .
 
-<#Grouping> rdf:type skos:Concept ;
+archimate:Grouping rdf:type skos:Concept ;
     skos:prefLabel "Grouping"@en ;
     skos:definition "An element that aggregates or composes concepts that belong together based on some common characteristic."@en ;
-    skos:broader <#CompositeElement> ;
+    skos:broader archimate:CompositeElement ;
     skos:inScheme <#> .
 
-<#Location> rdf:type skos:Concept ;
+archimate:Location rdf:type skos:Concept ;
     skos:prefLabel "Location"@en ;
     skos:definition "A conceptual or physical place or position where concepts are located or performed."@en ;
-    skos:broader <#CompositeElement> ;
+    skos:broader archimate:CompositeElement ;
     skos:inScheme <#> .
 
 ### Relationship Concepts
 
-<#Relationship> rdf:type skos:Concept ;
+archimate:Relationship rdf:type skos:Concept ;
     skos:prefLabel "Relationships"@en ;
     skos:definition "Connections between ArchiMate elements."@en ;
-    skos:broader <#ArchiMate> ;
+    skos:broader archimate:ArchiMate ;
     skos:inScheme <#> .
 
-<#structuralRelationship> rdf:type skos:Concept ;
+archimate:structuralRelationship rdf:type skos:Concept ;
     skos:prefLabel "Structural Relationships"@en ;
     skos:definition "Relationships that define static construction or composition."@en ;
-    skos:broader <#Relationship> ;
+    skos:broader archimate:Relationship ;
     skos:inScheme <#> .
 
-<#assignment> rdf:type skos:Concept ;
+archimate:assignment rdf:type skos:Concept ;
     skos:prefLabel "Assignment"@en ;
     skos:definition "Links active structure elements with behavior that they perform or roles they fulfill."@en ;
-    skos:broader <#structuralRelationship> ;
+    skos:broader archimate:structuralRelationship ;
     skos:inScheme <#> .
 
-<#aggregation> rdf:type skos:Concept ;
+archimate:aggregation rdf:type skos:Concept ;
     skos:prefLabel "Aggregation"@en ;
     skos:definition "Models a whole-part relationship where parts can exist independently."@en ;
-    skos:broader <#structuralRelationship> ;
+    skos:broader archimate:structuralRelationship ;
     skos:inScheme <#> .
 
-<#composition> rdf:type skos:Concept ;
+archimate:composition rdf:type skos:Concept ;
     skos:prefLabel "Composition"@en ;
     skos:definition "Models a whole-part relationship where parts cannot exist without the whole."@en ;
-    skos:broader <#structuralRelationship> ;
+    skos:broader archimate:structuralRelationship ;
     skos:inScheme <#> .
 
-<#realization> rdf:type skos:Concept ;
+archimate:realization rdf:type skos:Concept ;
     skos:prefLabel "Realization"@en ;
     skos:definition "Indicates that an entity realizes or implements another entity."@en ;
     skos:scopeNote "Use when a more concrete element implements or fulfills the purpose of a more abstract element. Common in layer transitions (e.g., application process realizing business process)."@en ;
-    skos:broader <#structuralRelationship> ;
+    skos:broader archimate:structuralRelationship ;
     skos:inScheme <#> .
 
-<#dependencyRelationship> rdf:type skos:Concept ;
+archimate:dependencyRelationship rdf:type skos:Concept ;
     skos:prefLabel "Dependency Relationships"@en ;
     skos:definition "Relationships that model dependencies between elements."@en ;
-    skos:broader <#Relationship> ;
+    skos:broader archimate:Relationship ;
     skos:inScheme <#> .
 
-<#serving> rdf:type skos:Concept ;
+archimate:serving rdf:type skos:Concept ;
     skos:prefLabel "Serving"@en ;
     skos:definition "Models that an element provides functionality to another element."@en ;
     skos:scopeNote "Use when one element provides functionality, data, or capabilities to another element. Can cross architectural layers (e.g., application serving business)."@en ;
-    skos:broader <#dependencyRelationship> ;
+    skos:broader archimate:dependencyRelationship ;
     skos:inScheme <#> .
 
-<#access> rdf:type skos:Concept ;
+archimate:access rdf:type skos:Concept ;
     skos:prefLabel "Access"@en ;
     skos:definition "Models access of behavior elements to passive structure elements."@en ;
-    skos:broader <#dependencyRelationship> ;
+    skos:broader archimate:dependencyRelationship ;
     skos:inScheme <#> .
 
-<#influence> rdf:type skos:Concept ;
+archimate:influence rdf:type skos:Concept ;
     skos:prefLabel "Influence"@en ;
     skos:definition "Models how one element influences another element."@en ;
-    skos:broader <#dependencyRelationship> ;
+    skos:broader archimate:dependencyRelationship ;
     skos:inScheme <#> .
 
-<#association> rdf:type skos:Concept ;
+archimate:association rdf:type skos:Concept ;
     skos:prefLabel "Association"@en ;
     skos:definition "Models a relationship not covered by other specific relationship types."@en ;
-    skos:broader <#dependencyRelationship> ;
+    skos:broader archimate:dependencyRelationship ;
     skos:inScheme <#> .
 
-<#dynamicRelationship> rdf:type skos:Concept ;
+archimate:dynamicRelationship rdf:type skos:Concept ;
     skos:prefLabel "Dynamic Relationships"@en ;
     skos:definition "Relationships that model behavioral dependencies between elements."@en ;
-    skos:broader <#Relationship> ;
+    skos:broader archimate:Relationship ;
     skos:inScheme <#> .
 
-<#triggering> rdf:type skos:Concept ;
+archimate:triggering rdf:type skos:Concept ;
     skos:prefLabel "Triggering"@en ;
     skos:definition "Models temporal or causal relationships where one behavior triggers another."@en ;
-    skos:broader <#dynamicRelationship> ;
+    skos:broader archimate:dynamicRelationship ;
     skos:inScheme <#> .
 
-<#flow> rdf:type skos:Concept ;
+archimate:flow rdf:type skos:Concept ;
     skos:prefLabel "Flow"@en ;
     skos:definition "Models transfer of information, materials, or energy between behavior elements."@en ;
-    skos:broader <#dynamicRelationship> ;
+    skos:broader archimate:dynamicRelationship ;
     skos:inScheme <#> .
 
 <#OtherRelationships> rdf:type skos:Concept ;
     skos:prefLabel "Other Relationships"@en ;
     skos:definition "Other types of relationships not covered by structural, dependency, or dynamic relationships."@en ;
-    skos:broader <#Relationship> ;
+    skos:broader archimate:Relationship ;
     skos:inScheme <#> .
 
-<#specialization> rdf:type skos:Concept ;
+archimate:specialization rdf:type skos:Concept ;
     skos:prefLabel "Specialization"@en ;
     skos:altLabel "Generalization"@en ;
     skos:definition "Indicates that an element is a more specific form of another element."@en ;
@@ -799,8 +802,8 @@
     skos:altLabel "Specialization Profile"@en ;
     skos:definition "A customization mechanism for defining user-specific subtypes of standard ArchiMate elements (spec Section 2.5). A profile is a class that specializes an ArchiMate element via rdfs:subClassOf and carries typed attributes via SHACL sh:NodeShape constraints."@en ;
     skos:scopeNote "Profiles are user/organization-defined and live in the deploying organization's own namespace, not in archimate:. The standard publishes the mechanism, not the profiles. See archimate_profile_examples.ttl for illustrative examples in a myModel: namespace."@en ;
-    skos:broader <#ArchiMate> ;
-    skos:related <#specialization> ;
+    skos:broader archimate:ArchiMate ;
+    skos:related archimate:specialization ;
     skos:inScheme <#> .
 
 ### Relationship Connectors
@@ -808,10 +811,10 @@
 <#RelationshipConnectors> rdf:type skos:Concept ;
     skos:prefLabel "Relationship Connectors"@en ;
     skos:definition "Elements that connect relationships of the same type."@en ;
-    skos:broader <#Relationship> ;
+    skos:broader archimate:Relationship ;
     skos:inScheme <#> .
 
-<#Junction> rdf:type skos:Concept ;
+archimate:Junction rdf:type skos:Concept ;
     skos:prefLabel "Junction"@en ;
     skos:definition "Used to connect relationships of the same type. Junctions model logical AND or OR operations when combining or splitting relationships."@en ;
     skos:broader <#RelationshipConnectors> ;
@@ -820,13 +823,13 @@
 <#AndJunction> rdf:type skos:Concept ;
     skos:prefLabel "And Junction"@en ;
     skos:definition "A junction where all connected relationships must be satisfied (logical AND)."@en ;
-    skos:broader <#Junction> ;
+    skos:broader archimate:Junction ;
     skos:inScheme <#> .
 
 <#OrJunction> rdf:type skos:Concept ;
     skos:prefLabel "Or Junction"@en ;
     skos:definition "A junction where at least one connected relationship must be satisfied (logical OR)."@en ;
-    skos:broader <#Junction> ;
+    skos:broader archimate:Junction ;
     skos:inScheme <#> .
 
 ### Relationship Properties
@@ -835,45 +838,45 @@
     skos:prefLabel "Relationship Properties"@en ;
     skos:definition "Spec-defined properties that qualify specific ArchiMate relationship types, used as RDF-Star annotations on relationship instances."@en ;
     skos:scopeNote "These are constrained-vocabulary properties defined by the ArchiMate spec for specific relationship types. They are distinct from the open-ended Concept Properties (identifier, name, documentation, Property) which apply to all concepts."@en ;
-    skos:broader <#Relationship> ;
+    skos:broader archimate:Relationship ;
     skos:inScheme <#> .
 
-<#accessType> rdf:type skos:Concept ;
+archimate:accessType rdf:type skos:Concept ;
     skos:prefLabel "Access Type"@en ;
     skos:definition "Specifies the type of access in an Access relationship: read, write, readwrite, or unspecified."@en ;
     skos:broader <#RelationshipProperties> ;
-    skos:related <#access> ;
+    skos:related archimate:access ;
     skos:inScheme <#> .
 
-<#influenceSign> rdf:type skos:Concept ;
+archimate:influenceSign rdf:type skos:Concept ;
     skos:prefLabel "Influence Sign"@en ;
     skos:definition "The direction of an Influence relationship: positive (+), negative (-), or unspecified."@en ;
     skos:broader <#RelationshipProperties> ;
-    skos:related <#influence> ;
+    skos:related archimate:influence ;
     skos:inScheme <#> .
 
-<#influenceStrength> rdf:type skos:Concept ;
+archimate:influenceStrength rdf:type skos:Concept ;
     skos:prefLabel "Influence Strength"@en ;
     skos:definition "The strength of an Influence relationship: weak, moderate, strong, or unspecified."@en ;
     skos:broader <#RelationshipProperties> ;
-    skos:related <#influence> ;
+    skos:related archimate:influence ;
     skos:inScheme <#> .
 
-<#flowType> rdf:type skos:Concept ;
+archimate:flowType rdf:type skos:Concept ;
     skos:prefLabel "Flow Type"@en ;
     skos:definition "The type of transfer in a Flow relationship: information, material, energy, or unspecified."@en ;
     skos:broader <#RelationshipProperties> ;
-    skos:related <#flow> ;
+    skos:related archimate:flow ;
     skos:inScheme <#> .
 
-<#junctionType> rdf:type skos:Concept ;
+archimate:junctionType rdf:type skos:Concept ;
     skos:prefLabel "Junction Type"@en ;
     skos:definition "The logical operation of a Junction: 'and' (all relationships must be satisfied) or 'or' (at least one must be satisfied)."@en ;
     skos:broader <#RelationshipProperties> ;
-    skos:related <#Junction> ;
+    skos:related archimate:Junction ;
     skos:inScheme <#> .
 
-<#confidence> rdf:type skos:Concept ;
+archimate:confidence rdf:type skos:Concept ;
     skos:prefLabel "Confidence"@en ;
     skos:definition "The confidence level of a relationship, used for derived relationships: valid, potential, or unspecified."@en ;
     skos:scopeNote "Applied to relationships produced by derivation inference rules rather than explicitly modeled. Indicates certainty of the derived relationship."@en ;
@@ -882,44 +885,44 @@
 
 ### Multilingual Labels (Spanish)
 
-<#ArchiMate> skos:prefLabel "ArchiMate"@es .
-<#BusinessProcess> skos:prefLabel "Proceso de Negocio"@es .
-<#ApplicationComponent> skos:prefLabel "Componente de Aplicación"@es .
-<#TechnologyService> skos:prefLabel "Servicio de Tecnología"@es .
-<#BusinessActor> skos:prefLabel "Actor de Negocio"@es .
-<#DataObject> skos:prefLabel "Objeto de Datos"@es .
+archimate:ArchiMate skos:prefLabel "ArchiMate"@es .
+archimate:BusinessProcess skos:prefLabel "Proceso de Negocio"@es .
+archimate:ApplicationComponent skos:prefLabel "Componente de Aplicación"@es .
+archimate:TechnologyService skos:prefLabel "Servicio de Tecnología"@es .
+archimate:BusinessActor skos:prefLabel "Actor de Negocio"@es .
+archimate:DataObject skos:prefLabel "Objeto de Datos"@es .
 
 ### Related Concepts from Other Vocabularies
 
-<#BusinessProcess> skos:related <http://www.w3.org/ns/org#Role> ;
+archimate:BusinessProcess skos:related <http://www.w3.org/ns/org#Role> ;
     skos:closeMatch <http://purl.org/goodrelations/v1#BusinessFunction> .
 
-<#ApplicationComponent> skos:related <http://www.w3.org/ns/dcat#DataService> .
+archimate:ApplicationComponent skos:related <http://www.w3.org/ns/dcat#DataService> .
 
-<#TechnologyService> skos:related <http://www.w3.org/ns/dcat#DataService> .
+archimate:TechnologyService skos:related <http://www.w3.org/ns/dcat#DataService> .
 
 ### Collections for Easier Navigation
 
 <#CoreElements> rdf:type skos:Collection ;
     skos:prefLabel "Core ArchiMate Elements"@en ;
     skos:definition "The most commonly used ArchiMate elements across all layers."@en ;
-    skos:member <#BusinessActor>, <#BusinessProcess>, <#BusinessService>, <#BusinessObject>,
-                <#ApplicationComponent>, <#ApplicationService>, <#DataObject>,
-                <#Node>, <#TechnologyService>, <#Artifact> .
+    skos:member archimate:BusinessActor, archimate:BusinessProcess, archimate:BusinessService, archimate:BusinessObject,
+                archimate:ApplicationComponent, archimate:ApplicationService, archimate:DataObject,
+                archimate:Node, archimate:TechnologyService, archimate:Artifact .
 
 <#StructuralElements> rdf:type skos:Collection ;
     skos:prefLabel "Structural Elements"@en ;
     skos:definition "ArchiMate elements that represent structure across all layers."@en ;
-    skos:member <#BusinessActor>, <#BusinessRole>, <#ApplicationComponent>, <#Node>, <#Equipment> .
+    skos:member archimate:BusinessActor, archimate:BusinessRole, archimate:ApplicationComponent, archimate:Node, archimate:Equipment .
 
 <#BehaviorElements> rdf:type skos:Collection ;
     skos:prefLabel "Behavior Elements"@en ;
     skos:definition "ArchiMate elements that represent behavior across all layers."@en ;
-    skos:member <#BusinessProcess>, <#BusinessFunction>, <#BusinessService>,
-                <#ApplicationFunction>, <#ApplicationProcess>, <#ApplicationService>,
-                <#TechnologyFunction>, <#TechnologyProcess>, <#TechnologyService> .
+    skos:member archimate:BusinessProcess, archimate:BusinessFunction, archimate:BusinessService,
+                archimate:ApplicationFunction, archimate:ApplicationProcess, archimate:ApplicationService,
+                archimate:TechnologyFunction, archimate:TechnologyProcess, archimate:TechnologyService .
 
 <#InformationElements> rdf:type skos:Collection ;
     skos:prefLabel "Information Elements"@en ;
     skos:definition "ArchiMate elements that represent information and data."@en ;
-    skos:member <#BusinessObject>, <#Representation>, <#DataObject>, <#Artifact> .
+    skos:member archimate:BusinessObject, archimate:Representation, archimate:DataObject, archimate:Artifact .
