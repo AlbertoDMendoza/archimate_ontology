@@ -1464,5 +1464,31 @@ archimate:isDirected rdf:type owl:DatatypeProperty ;
     rdfs:domain archimate:Relationship ;
     rdfs:range xsd:boolean .
 
+# Relationship End Multiplicity
+archimate:sourceMultiplicity rdf:type owl:DatatypeProperty ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Source Multiplicity" ;
+    rdfs:comment "How many instances are allowed at the source end of a relationship, held as written: a positive integer n (exactly n), '*' (any number), or 'n..m' (from n to m, where m may be '*'). Not stated on an end connected to a junction. It constrains the instances the source element stands for, not the relationships in the model." ;
+    rdfs:domain archimate:Relationship ;
+    rdfs:range xsd:string .
+
+archimate:targetMultiplicity rdf:type owl:DatatypeProperty ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Target Multiplicity" ;
+    rdfs:comment "How many instances are allowed at the target end of a relationship, held as written: a positive integer n (exactly n), '*' (any number), or 'n..m' (from n to m, where m may be '*'). Not stated on an end connected to a junction. It constrains the instances the target element stands for, not the relationships in the model." ;
+    rdfs:domain archimate:Relationship ;
+    rdfs:range xsd:string .
+
+# Relationship Role Names
+archimate:roleName rdf:type owl:AnnotationProperty ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Role Name" ;
+    rdfs:comment "How a relationship type reads from its source to its target, stated on the relationship's object property." .
+
+archimate:inverseRoleName rdf:type owl:AnnotationProperty ;
+    rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
+    rdfs:label "Inverse Role Name" ;
+    rdfs:comment "How a relationship type reads from its target back to its source, stated on the relationship's object property. A reading only: no property and no triple exist in this direction." .
+
 
 
