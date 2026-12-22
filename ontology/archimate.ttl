@@ -4,7 +4,6 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dct: <http://purl.org/dc/terms/> .
-@prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix archimate: <https://purl.org/archimate#> .
 
 ### Ontology Declaration
@@ -24,13 +23,9 @@
     dct:description "An RDF 1.2 based ontology for the ArchiMate modeling language, using triple terms and reifiers for relationship identity and attributes." ;
     dct:creator "Alberto D. Mendoza" ;
     dct:publisher <https://purl.org/archimate> ;
-    dct:contributor [
-        rdf:type foaf:Person ;
-        foaf:name "Alberto D. Mendoza" ;
-        foaf:weblog <https://albertodmendoza.net>
-    ] ;
+    rdfs:seeAlso <https://albertodmendoza.net> ;
     dct:created "2024-06-14"^^xsd:date ;
-    dct:modified "2026-12-01"^^xsd:date ;
+    dct:modified "2026-12-22"^^xsd:date ;
     dct:license <http://www.apache.org/licenses/LICENSE-2.0> ;
     dct:source <https://pubs.opengroup.org/architecture/archimate3-doc/> ;
     dct:rights "Class and property definitions are derived from the ArchiMate(R) 3.2 Specification, Copyright (C) 2012-2023 The Open Group. ArchiMate is a registered trademark of The Open Group. This ontology is an independent formalization, is a derivative work, and is not the official ArchiMate documentation. The Apache 2.0 license applies to the formalization itself -- the class and property structure, IRIs, RDF 1.2 reifier design, and the axioms and shapes distributed alongside it -- and not to the underlying specification text."@en .

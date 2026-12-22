@@ -4,7 +4,6 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dct: <http://purl.org/dc/terms/> .
-@prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix archimate-skos: <https://purl.org/archimate/skos#> .
 @prefix archimate: <https://purl.org/archimate#> .
 
@@ -20,11 +19,7 @@
     dct:title "Vocabulario Controlado ArchiMate 3.2"@es ;
     dct:description "A SKOS vocabulary of ArchiMate concepts for content management, classification, and terminology management in enterprise architecture."@en ;
     dct:creator "Alberto D. Mendoza" ;
-    dct:contributor [
-        rdf:type foaf:Person ;
-        foaf:name "Alberto D. Mendoza" ;
-        foaf:weblog <https://albertodmendoza.net>
-    ] ;
+    rdfs:seeAlso <https://albertodmendoza.net> ;
     dct:created "2024-06-14"^^xsd:date ;
     dct:modified "2026-12-22"^^xsd:date ;
     dct:license <http://www.apache.org/licenses/LICENSE-2.0> ;
