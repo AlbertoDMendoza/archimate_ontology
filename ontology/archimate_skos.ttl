@@ -379,7 +379,7 @@ archimate:Interface rdf:type skos:Concept ;
     skos:definition "Un elemento estructural activo externo que representa un punto de acceso en donde uno o más servicios son proveidos al entorno."@es ;
     skos:scopeNote "ArchiMate 3.2 §4.1.1"@en ;
     skos:broader archimate-skos:ExternalActiveStructureElement ;
-    skos:scopeNote "A concrete element in ArchiMate 4, which drops the layer variants; in 3.2 it is specialized by the layer elements."@en ;
+    skos:scopeNote "Abstract in ArchiMate 4 as well as in 3.2; the concrete elements in both are the business, application and technology interfaces. ArchiMate 4 §3.4.1: 'An external active structure element, called an interface, represents a point of access where an internal active structure element makes one or more services available to its environment.'"@en ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate:Process rdf:type skos:Concept ;
@@ -1502,7 +1502,7 @@ archimate-skos:ArchiMate4Elements rdf:type skos:Collection ;
     skos:prefLabel "ArchiMate 4 Elements"@en ;
     skos:prefLabel "Elementos de ArchiMate 4"@es ;
     skos:definition "The generic concepts of the ArchiMate 3.2 metamodel that ArchiMate 4 makes its concrete elements, dropping their layer variants. The OWL ontology declares each as an abstract class above the 3.2 layer elements, under the same name, so that queries written for ArchiMate 4 run on 3.2 models."@en ;
-    skos:scopeNote "ArchiMate 4 has no interaction element; Interaction is included because it is the 3.2 generic concept the layer interactions specialize."@en ;
+    skos:scopeNote "ArchiMate 4 has no interaction element; Interaction is included because it is the 3.2 generic concept the layer interactions specialize. Interface is included as a generic concept too, but it stays abstract in ArchiMate 4, which keeps the business, application and technology interfaces."@en ;
     skos:member archimate:Process, archimate:Function, archimate:Interaction, archimate:Event,
                 archimate:Collaboration, archimate:Role, archimate:Service, archimate:Interface .
 

@@ -685,6 +685,9 @@ archimate:ImplementationAndMigrationLayer rdf:type owl:Class ;
 # archimate:ExternalBehavior for service, archimate:ExternalActiveStructure for interface), the
 # specification's name is declared equivalent by subclassing in both directions.
 #
+# Interface is an exception: ArchiMate 4 keeps it abstract (section 3.4, Figure 3-4) and keeps the
+# business, application and technology interfaces as its concrete elements.
+#
 # The 3.2 elements ArchiMate 4 drops or reclassifies (the interactions, Contract, Representation,
 # Constraint, Gap) keep their 3.2 definitions and are not remapped here.
 
@@ -748,7 +751,7 @@ archimate:ExternalBehavior rdfs:subClassOf archimate:Service .
 archimate:Interface rdf:type owl:Class ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
     rdfs:label "Interface" ;
-    rdfs:comment "Generic interface of the ArchiMate 3.2 metamodel (Figure 4): a point of access where one or more services are made available to the environment. The specification's name for archimate:ExternalActiveStructure; a concrete element in ArchiMate 4." ;
+    rdfs:comment "Generic interface of the ArchiMate 3.2 metamodel (Figure 4): a point of access where one or more services are made available to the environment. The specification's name for archimate:ExternalActiveStructure. Abstract in ArchiMate 4 as well, which defines it in section 3.4.1: 'An external active structure element, called an interface, represents a point of access where an internal active structure element makes one or more services available to its environment.' The concrete elements in both versions are the business, application and technology interfaces." ;
     archimate:abstract true ;
     rdfs:subClassOf archimate:ExternalActiveStructure .
 archimate:ExternalActiveStructure rdfs:subClassOf archimate:Interface .

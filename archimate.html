@@ -93,7 +93,7 @@
 	<p>The reifier is what a model, a grouping or another relationship refers to, and two relationships of the same type between the same two elements are two reifiers of one triple. Reading and writing the ontology requires an RDF 1.2 / SPARQL 1.2 engine.</p>
 
 	<h2>ArchiMate 4 Compatibility</h2>
-	<p>ArchiMate 4 turns the generic concepts of the ArchiMate 3.2 metamodel into its concrete elements and drops their layer variants. They are declared here as abstract classes above the 3.2 layer elements, under the names ArchiMate 4 uses (<a href="#Process">Process</a>, <a href="#Function">Function</a>, <a href="#Interaction">Interaction</a>, <a href="#Event">Event</a>, <a href="#Collaboration">Collaboration</a>, <a href="#Service">Service</a>, <a href="#Interface">Interface</a>, <a href="#Role">Role</a>), so a query written against ArchiMate 4 &mdash; <code>?x rdf:type/rdfs:subClassOf* archimate:Process</code> &mdash; returns every process in a 3.2 model. They change no validation result.</p>
+	<p>ArchiMate 4 turns the generic concepts of the ArchiMate 3.2 metamodel into its concrete elements and drops their layer variants. They are declared here as abstract classes above the 3.2 layer elements, under the names ArchiMate 4 uses (<a href="#Process">Process</a>, <a href="#Function">Function</a>, <a href="#Interaction">Interaction</a>, <a href="#Event">Event</a>, <a href="#Collaboration">Collaboration</a>, <a href="#Service">Service</a>, <a href="#Interface">Interface</a>, <a href="#Role">Role</a>), so a query written against ArchiMate 4 &mdash; <code>?x rdf:type/rdfs:subClassOf* archimate:Process</code> &mdash; returns every process in a 3.2 model. They change no validation result. Interface stays abstract in ArchiMate 4, where the business, application and technology interfaces remain the concrete elements.</p>
 
 	<h2>Meta-Ontology Annotations</h2>
 	<h3><a name="abstract"></a>abstract</h3>
@@ -267,7 +267,7 @@
 	<p>Generic service of the ArchiMate 3.2 metamodel (Figure 4): an explicitly defined exposed behaviour. The specification's name for archimate:ExternalBehavior; a concrete element in ArchiMate 4.</p>
 
 	<h3><a name="Interface"></a>Interface</h3>
-	<p>Generic interface of the ArchiMate 3.2 metamodel (Figure 4): a point of access where one or more services are made available to the environment. The specification's name for archimate:ExternalActiveStructure; a concrete element in ArchiMate 4.</p>
+	<p>Generic interface of the ArchiMate 3.2 metamodel (Figure 4): a point of access where one or more services are made available to the environment. The specification's name for archimate:ExternalActiveStructure. Abstract in ArchiMate 4 as well, which defines it in section 3.4.1: 'An external active structure element, called an interface, represents a point of access where an internal active structure element makes one or more services available to its environment.' The concrete elements in both versions are the business, application and technology interfaces.</p>
 
 	<h3><a name="Role"></a>Role</h3>
 	<p>The responsibility for performing specific behaviour, to which an actor can be assigned. Generic across the layers in ArchiMate 4; in 3.2 only archimate:BusinessRole specializes it.</p>

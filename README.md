@@ -98,6 +98,10 @@ SELECT ?p WHERE { ?p rdf:type/rdfs:subClassOf* archimate:Process }
 returns every process in a 3.2 model, profile instances included. The classes have no Appendix B row
 and change no validation result. The SKOS vocabulary groups them as *ArchiMate 4 Elements*.
 
+Two of them are not concrete elements in ArchiMate 4. `Interface` stays abstract there, and the business,
+application and technology interfaces remain the concrete elements. `Interaction` has no ArchiMate 4
+counterpart.
+
 ## Repo Structure
 <pre>
 ontology/
