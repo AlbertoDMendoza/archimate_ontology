@@ -107,7 +107,6 @@ counterpart.
 ontology/
 ├── archimate.ttl                        # Main ontology file (purl.org/archimate/owl)
 ├── archimate_skos.ttl                   # Vocabulary (purl.org/archimate/skos)
-├── archimate_skos.html                  # Human-readable vocabulary docs (English / Spanish)
 ├── archimate_profile.ttl                # archimate:profileSpecialization (class-level profile marker)
 └── archimate_profile_examples.ttl       # Profile examples, elements and relationships
 
@@ -130,7 +129,7 @@ tools/
 ├── relationships2axioms.py           # generates the axioms and fixtures from relationships.xml
 └── profile_conformance.py            # runs the profile conformance oracles
 
-archimate.html                        # Human-readable vocabulary (purl.org/archimate#)
+archimate.html                        # Human-readable vocabulary, English / Spanish (purl.org/archimate#), generated from archimate_skos.ttl
 </pre>
 
 ## Specification 

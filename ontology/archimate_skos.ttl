@@ -8,6 +8,7 @@
 @prefix archimate-skos: <https://purl.org/archimate/skos#> .
 @prefix archimate: <https://purl.org/archimate#> .
 
+<https://purl.org/archimate/skos> skos:changeNote "2026-12-22: every OWL class and property of the ontology has an entry. Added 21: the domains, the core and extended layers, the structure aspect, the generic and layer composites, collective behavior, and the property, multiplicity and role name properties. Eight entries now use the ontology term's own IRI: skos#ArchitectureView is archimate#ArchiMateView, skos#ArchitectureViewpoint is archimate#ArchiMateViewpoint, skos#ExternalActiveStructureElement is archimate#ExternalActiveStructure, skos#InternalActiveStructureElement is archimate#InternalActiveStructure, skos#ExternalBehaviorElement is archimate#ExternalBehavior, skos#InternalBehaviorElement is archimate#InternalBehavior, skos#OtherRelationships is archimate#otherRelationship, skos#RelationshipConnectors is archimate#RelationshipConnector."@en .
 <https://purl.org/archimate/skos> skos:changeNote "2026-12-02: entries that describe an OWL class or property of the ontology now use that term's own IRI (https://purl.org/archimate#...) instead of a separate https://purl.org/archimate/skos# IRI, so the labels, definitions and notes attach to the class itself. The remaining skos# IRIs are concepts with no OWL counterpart: viewpoints, groupings and framework concepts."@en .
 
 ### Vocabulary Declaration
@@ -25,9 +26,9 @@
         foaf:weblog <https://albertodmendoza.net>
     ] ;
     dct:created "2024-06-14"^^xsd:date ;
-    dct:modified "2026-11-29"^^xsd:date ;
+    dct:modified "2026-12-22"^^xsd:date ;
     dct:license <http://www.apache.org/licenses/LICENSE-2.0> ;
-    dct:rights "Concept definitions are derived from the ArchiMate(R) 3.2 Specification, Copyright (C) 2012-2023 The Open Group. ArchiMate is a registered trademark of The Open Group. This vocabulary is a derivative work and is not the official ArchiMate documentation. Latin American Spanish translations sourced from the ArchiMate 3.2 Translation Glossary (C23A), Copyright (C) 2023 The Open Group."@en ;
+    dct:rights "Concept definitions are derived from the ArchiMate(R) 3.2 Specification, Copyright (C) 2012-2023 The Open Group. ArchiMate is a registered trademark of The Open Group. This vocabulary is a derivative work and is not the official ArchiMate documentation. Latin American Spanish translations sourced from the ArchiMate 3.2 Translation Glossary (C23A), Copyright (C) 2023 The Open Group; entries the glossary does not cover carry an editorial note saying the Spanish is this vocabulary's own."@en ;
     owl:versionInfo "v3" ;
     dct:subject "Enterprise Architecture, ArchiMate, Modeling Language" ;
     dct:conformsTo <https://pubs.opengroup.org/architecture/archimate3-doc/> ;
@@ -241,6 +242,74 @@ archimate:ImplementationAndMigrationLayer rdf:type skos:Concept ;
     skos:broader archimate:Layer ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
+archimate:CoreLayer rdf:type skos:Concept ;
+    skos:prefLabel "Core Layer"@en ;
+    skos:prefLabel "Capa Central"@es ;
+    skos:definition "The three layers of the ArchiMate Core Framework: Business, Application, and Technology."@en ;
+    skos:definition "Las tres capas del Marco de Referencia Central de ArchiMate: Negocio, Aplicación y Tecnología."@es ;
+    skos:scopeNote "ArchiMate 3.2 §3.4. These layers follow the generic metamodel template (Figure 5)."@en ;
+    skos:editorialNote "The Spanish text is this vocabulary's own translation; the ArchiMate 3.2 Translation Glossary (C23A) has no entry for this term."@en ;
+    skos:broader archimate:Layer, archimate:CoreDomain ;
+    skos:inScheme <https://purl.org/archimate/skos> .
+
+archimate:ExtendedLayer rdf:type skos:Concept ;
+    skos:prefLabel "Extended Layer"@en ;
+    skos:prefLabel "Capa Extendida"@es ;
+    skos:definition "Layers added by the ArchiMate Full Framework beyond the core: Strategy, Physical, and Implementation and Migration."@en ;
+    skos:definition "Capas que el Marco de Referencia Completo de ArchiMate añade a las centrales: Estrategia, Física, e Implementación y Migración."@es ;
+    skos:scopeNote "ArchiMate 3.2 §3.5. Each has its own metamodel patterns."@en ;
+    skos:editorialNote "The Spanish text is this vocabulary's own translation; the ArchiMate 3.2 Translation Glossary (C23A) has no entry for this term."@en ;
+    skos:broader archimate:Layer ;
+    skos:inScheme <https://purl.org/archimate/skos> .
+
+### Domain Concepts
+
+archimate:Domain rdf:type skos:Concept ;
+    skos:prefLabel "Domain"@en ;
+    skos:prefLabel "Dominio"@es ;
+    skos:definition "Classification of concepts used by the restrictions that govern the derivation of relationships. Domains cut across layers."@en ;
+    skos:definition "Clasificación de conceptos usada por las restricciones que rigen la derivación de relaciones. Los dominios atraviesan las capas."@es ;
+    skos:scopeNote "A derivation is refused when the intermediate element a chain passes through sits in a domain matching neither endpoint. Domains cannot be inferred from layers: the Core domain also covers the physical extension, the location element and the grouping element."@en ;
+    skos:editorialNote "The Spanish text is this vocabulary's own translation; the ArchiMate 3.2 Translation Glossary (C23A) has no entry for this term."@en ;
+    skos:broader archimate-skos:Framework ;
+    skos:inScheme <https://purl.org/archimate/skos> .
+
+archimate:CoreDomain rdf:type skos:Concept ;
+    skos:prefLabel "Core Domain"@en ;
+    skos:prefLabel "Dominio Central"@es ;
+    skos:definition "The Business, Application and Technology layers, together with the physical extension, the location element and the grouping element."@en ;
+    skos:definition "Las capas de Negocio, Aplicación y Tecnología, junto con la extensión física, el elemento de localización y el elemento de agrupación."@es ;
+    skos:editorialNote "The Spanish text is this vocabulary's own translation; the ArchiMate 3.2 Translation Glossary (C23A) has no entry for this term."@en ;
+    skos:broader archimate:Domain ;
+    skos:inScheme <https://purl.org/archimate/skos> .
+
+archimate:StrategyDomain rdf:type skos:Concept ;
+    skos:prefLabel "Strategy Domain"@en ;
+    skos:prefLabel "Dominio de Estrategia"@es ;
+    skos:definition "The strategy concepts."@en ;
+    skos:definition "Los conceptos de estrategia."@es ;
+    skos:editorialNote "The Spanish text is this vocabulary's own translation; the ArchiMate 3.2 Translation Glossary (C23A) has no entry for this term."@en ;
+    skos:broader archimate:Domain ;
+    skos:inScheme <https://purl.org/archimate/skos> .
+
+archimate:MotivationDomain rdf:type skos:Concept ;
+    skos:prefLabel "Motivation Domain"@en ;
+    skos:prefLabel "Dominio de Motivación"@es ;
+    skos:definition "The motivation concepts."@en ;
+    skos:definition "Los conceptos de motivación."@es ;
+    skos:editorialNote "The Spanish text is this vocabulary's own translation; the ArchiMate 3.2 Translation Glossary (C23A) has no entry for this term."@en ;
+    skos:broader archimate:Domain ;
+    skos:inScheme <https://purl.org/archimate/skos> .
+
+archimate:ImplementationAndMigrationDomain rdf:type skos:Concept ;
+    skos:prefLabel "Implementation and Migration Domain"@en ;
+    skos:prefLabel "Dominio de Implementación y Migración"@es ;
+    skos:definition "The implementation and migration concepts."@en ;
+    skos:definition "Los conceptos de implementación y migración."@es ;
+    skos:editorialNote "The Spanish text is this vocabulary's own translation; the ArchiMate 3.2 Translation Glossary (C23A) has no entry for this term."@en ;
+    skos:broader archimate:Domain ;
+    skos:inScheme <https://purl.org/archimate/skos> .
+
 ### Aspect Concepts
 
 archimate:ActiveStructure rdf:type skos:Concept ;
@@ -283,6 +352,15 @@ archimate:MotivationAspect rdf:type skos:Concept ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 
+archimate:StructureAspect rdf:type skos:Concept ;
+    skos:prefLabel "Structure Aspect"@en ;
+    skos:prefLabel "Aspecto de Estructura"@es ;
+    skos:definition "Represents the structural elements of the enterprise architecture, including active and passive structure elements."@en ;
+    skos:definition "Representa los elementos estructurales de la arquitectura empresarial, incluidos los elementos de estructura activos y pasivos."@es ;
+    skos:editorialNote "The Spanish text is this vocabulary's own translation; the ArchiMate 3.2 Translation Glossary (C23A) has no entry for this term."@en ;
+    skos:broader archimate:Aspect ;
+    skos:inScheme <https://purl.org/archimate/skos> .
+
 ### Generic Element Types (Chapter 4 abstractions)
 
 archimate-skos:ActiveStructureElement rdf:type skos:Concept ;
@@ -295,8 +373,7 @@ archimate-skos:ActiveStructureElement rdf:type skos:Concept ;
     skos:broader archimate:ActiveStructure ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
-archimate-skos:InternalActiveStructureElement rdf:type skos:Concept ;
-    rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
+archimate:InternalActiveStructure rdf:type skos:Concept ;
     skos:prefLabel "Internal Active Structure Element"@en ;
     skos:prefLabel "Elemento Estructural Activo Interno"@es ;
     skos:definition "Represents an entity that is capable of performing behavior."@en ;
@@ -305,8 +382,7 @@ archimate-skos:InternalActiveStructureElement rdf:type skos:Concept ;
     skos:broader archimate-skos:ActiveStructureElement ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
-archimate-skos:ExternalActiveStructureElement rdf:type skos:Concept ;
-    rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
+archimate:ExternalActiveStructure rdf:type skos:Concept ;
     skos:prefLabel "External Active Structure Element"@en ;
     skos:prefLabel "Elemento de Estructura Activo Externo"@es ;
     skos:altLabel "Interface"@en ;
@@ -315,7 +391,7 @@ archimate-skos:ExternalActiveStructureElement rdf:type skos:Concept ;
     skos:definition "Representa un punto de acceso donde uno o más servicios se proveen al entorno. También llamado una interfaz."@es ;
     skos:scopeNote "ArchiMate 3.2 §4.1.1"@en ;
     skos:broader archimate-skos:ActiveStructureElement ;
-    skos:exactMatch <https://purl.org/archimate#ExternalActiveStructure>, <https://purl.org/archimate#Interface> ;
+    skos:exactMatch archimate:Interface ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:BehaviorElement rdf:type skos:Concept ;
@@ -328,8 +404,7 @@ archimate-skos:BehaviorElement rdf:type skos:Concept ;
     skos:broader archimate:BehaviorAspect ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
-archimate-skos:InternalBehaviorElement rdf:type skos:Concept ;
-    rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
+archimate:InternalBehavior rdf:type skos:Concept ;
     skos:prefLabel "Internal Behavior Element"@en ;
     skos:prefLabel "Elemento de Comportamiento Interno"@es ;
     skos:definition "Represents a unit of activity that can be performed by one or more active structure elements."@en ;
@@ -338,8 +413,7 @@ archimate-skos:InternalBehaviorElement rdf:type skos:Concept ;
     skos:broader archimate-skos:BehaviorElement ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
-archimate-skos:ExternalBehaviorElement rdf:type skos:Concept ;
-    rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
+archimate:ExternalBehavior rdf:type skos:Concept ;
     skos:prefLabel "External Behavior Element"@en ;
     skos:prefLabel "Elemento de Comportamiento Externo"@es ;
     skos:altLabel "Service"@en ;
@@ -348,7 +422,7 @@ archimate-skos:ExternalBehaviorElement rdf:type skos:Concept ;
     skos:definition "Representa un comportamiento expuesto definido explícitamente. También llamado un servicio."@es ;
     skos:scopeNote "ArchiMate 3.2 §4.1.2"@en ;
     skos:broader archimate-skos:BehaviorElement ;
-    skos:exactMatch <https://purl.org/archimate#ExternalBehavior>, <https://purl.org/archimate#Service> ;
+    skos:exactMatch archimate:Service ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:PassiveStructureElement rdf:type skos:Concept ;
@@ -359,6 +433,16 @@ archimate-skos:PassiveStructureElement rdf:type skos:Concept ;
     skos:definition "Representa un elemento sobre el cual es ejecutado un comportamiento."@es ;
     skos:scopeNote "ArchiMate 3.2 §4.1.3"@en ;
     skos:broader archimate:PassiveStructure ;
+    skos:inScheme <https://purl.org/archimate/skos> .
+
+archimate:CollectiveBehavior rdf:type skos:Concept ;
+    skos:prefLabel "Collective Behavior"@en ;
+    skos:prefLabel "Comportamiento Colectivo"@es ;
+    skos:definition "Represents collective behavior (interaction) that is performed by a collaboration of multiple structural elements."@en ;
+    skos:definition "Representa un comportamiento colectivo (interacción) ejecutado por una colaboración de varios elementos estructurales."@es ;
+    skos:exactMatch archimate:Interaction ;
+    skos:editorialNote "The Spanish text is this vocabulary's own translation; the ArchiMate 3.2 Translation Glossary (C23A) has no entry for this term."@en ;
+    skos:broader archimate:BehaviorAspect ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 ## Generic Specializations (§4.2)
@@ -378,7 +462,7 @@ archimate:Interface rdf:type skos:Concept ;
     skos:definition "An external active structure element that represents a point of access where one or more services are provided to the environment."@en ;
     skos:definition "Un elemento estructural activo externo que representa un punto de acceso en donde uno o más servicios son proveidos al entorno."@es ;
     skos:scopeNote "ArchiMate 3.2 §4.1.1"@en ;
-    skos:broader archimate-skos:ExternalActiveStructureElement ;
+    skos:broader archimate:ExternalActiveStructure ;
     skos:scopeNote "Abstract in ArchiMate 4 as well as in 3.2; the concrete elements in both are the business, application and technology interfaces. ArchiMate 4 §3.4.1: 'An external active structure element, called an interface, represents a point of access where an internal active structure element makes one or more services available to its environment.'"@en ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
@@ -388,7 +472,7 @@ archimate:Process rdf:type skos:Concept ;
     skos:definition "Represents a sequence of behaviors that achieves a specific result."@en ;
     skos:definition "Representa una secuencia de comportamientos que logran un resultado específico."@es ;
     skos:scopeNote "ArchiMate 3.2 §4.2"@en ;
-    skos:broader archimate-skos:InternalBehaviorElement ;
+    skos:broader archimate:InternalBehavior ;
     skos:scopeNote "A concrete element in ArchiMate 4, which drops the layer variants; in 3.2 it is specialized by the layer elements."@en ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
@@ -398,7 +482,7 @@ archimate:Function rdf:type skos:Concept ;
     skos:definition "Represents a collection of behavior based on specific criteria, such as required resources, competencies, or location, and is managed, performed, or implemented as a whole."@en ;
     skos:definition "Representa un conjunto de comportamientos basados en criterios específicos, tales como recursos requeridos, capacidades, o localizaciones."@es ;
     skos:scopeNote "ArchiMate 3.2 §4.2"@en ;
-    skos:broader archimate-skos:InternalBehaviorElement ;
+    skos:broader archimate:InternalBehavior ;
     skos:scopeNote "A concrete element in ArchiMate 4, which drops the layer variants; in 3.2 it is specialized by the layer elements."@en ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
@@ -410,7 +494,7 @@ archimate:Interaction rdf:type skos:Concept ;
     skos:definition "Represents a unit of collective behavior that must be performed by two or more internal active structure elements."@en ;
     skos:definition "Representa una unidad de comportamiento colectivo que debe ser ejecutada por dos o más elementos estructurales activos internos."@es ;
     skos:scopeNote "ArchiMate 3.2 §4.2"@en ;
-    skos:broader archimate-skos:InternalBehaviorElement ;
+    skos:broader archimate:InternalBehavior ;
     skos:scopeNote "A concrete element in ArchiMate 4, which drops the layer variants. Interactions are an exception: ArchiMate 4 has no interaction element."@en ;
     skos:exactMatch <https://purl.org/archimate#CollectiveBehavior> ;
     skos:inScheme <https://purl.org/archimate/skos> .
@@ -431,7 +515,7 @@ archimate:Role rdf:type skos:Concept ;
     skos:definition "The responsibility for performing specific behavior, to which an actor can be assigned."@en ;
     skos:definition "La responsabilidad de ejecutar un comportamiento específico, que se le puede asignar a un actor."@es ;
     skos:scopeNote "Generic across the layers in ArchiMate 4; in ArchiMate 3.2 only the business role specializes it."@en ;
-    skos:broader archimate-skos:InternalActiveStructureElement ;
+    skos:broader archimate:InternalActiveStructure ;
     skos:narrower archimate:BusinessRole ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
@@ -441,7 +525,7 @@ archimate:Service rdf:type skos:Concept ;
     skos:definition "An external behavior element that represents an explicitly defined exposed behavior."@en ;
     skos:definition "Un elemento de comportamiento externo que representa a un comportamiento definido explícitamente y expuesto a su entorno."@es ;
     skos:scopeNote "ArchiMate 3.2 §4.1.2"@en ;
-    skos:broader archimate-skos:ExternalBehaviorElement ;
+    skos:broader archimate:ExternalBehavior ;
     skos:scopeNote "A concrete element in ArchiMate 4, which drops the layer variants; in 3.2 it is specialized by the layer elements."@en ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
@@ -1172,6 +1256,70 @@ archimate:PropertyDefinition rdf:type skos:Concept ;
     skos:related archimate:Property ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
+archimate:hasConcept rdf:type skos:Concept ;
+    skos:prefLabel "Has Concept"@en ;
+    skos:prefLabel "Tiene Concepto"@es ;
+    skos:definition "Links a model to an element or relationship it contains."@en ;
+    skos:definition "Vincula un modelo con un elemento o una relación que contiene."@es ;
+    skos:scopeNote "A relationship is named by the IRI of its RDF 1.2 reifier."@en ;
+    skos:editorialNote "The Spanish text is this vocabulary's own translation; the ArchiMate 3.2 Translation Glossary (C23A) has no entry for this term."@en ;
+    skos:broader archimate:Model ;
+    skos:inScheme <https://purl.org/archimate/skos> .
+
+archimate:hasProperty rdf:type skos:Concept ;
+    skos:prefLabel "Has Property"@en ;
+    skos:prefLabel "Tiene Propiedad"@es ;
+    skos:definition "Attaches one or more user-defined key-value properties to a concept (an element directly, a relationship on its reifier), the model, a view or a viewpoint."@en ;
+    skos:definition "Asocia una o más propiedades clave-valor definidas por el usuario a un concepto (un elemento directamente, una relación en su reificador), al modelo, a una vista o a un punto de vista."@es ;
+    skos:related archimate:Property ;
+    skos:scopeNote "Not to a property definition, which the ArchiMate Model Exchange File Format gives no properties."@en ;
+    skos:editorialNote "The Spanish text is this vocabulary's own translation; the ArchiMate 3.2 Translation Glossary (C23A) has no entry for this term."@en ;
+    skos:broader archimate-skos:ConceptProperties ;
+    skos:inScheme <https://purl.org/archimate/skos> .
+
+archimate:hasPropertyDefinition rdf:type skos:Concept ;
+    skos:prefLabel "Has Property Definition"@en ;
+    skos:prefLabel "Tiene Definición de Propiedad"@es ;
+    skos:definition "The definition a user-defined concept property follows."@en ;
+    skos:definition "La definición que sigue una propiedad de concepto definida por el usuario."@es ;
+    skos:related archimate:PropertyDefinition ;
+    skos:scopeNote "Optional: a Property without one is an untyped string named by its propertyKey."@en ;
+    skos:editorialNote "The Spanish text is this vocabulary's own translation; the ArchiMate 3.2 Translation Glossary (C23A) has no entry for this term."@en ;
+    skos:broader archimate-skos:ConceptProperties ;
+    skos:inScheme <https://purl.org/archimate/skos> .
+
+archimate:propertyKey rdf:type skos:Concept ;
+    skos:prefLabel "Property Key"@en ;
+    skos:prefLabel "Clave de Propiedad"@es ;
+    skos:definition "The name of a user-defined concept property, such as 'CostCenter' or 'Owner'."@en ;
+    skos:definition "El nombre de una propiedad de concepto definida por el usuario, como 'CostCenter' u 'Owner'."@es ;
+    skos:related archimate:Property ;
+    skos:editorialNote "The Spanish text is this vocabulary's own translation; the ArchiMate 3.2 Translation Glossary (C23A) has no entry for this term."@en ;
+    skos:broader archimate-skos:ConceptProperties ;
+    skos:inScheme <https://purl.org/archimate/skos> .
+
+archimate:propertyValue rdf:type skos:Concept ;
+    skos:prefLabel "Property Value"@en ;
+    skos:prefLabel "Valor de Propiedad"@es ;
+    skos:definition "A value of a user-defined concept property, in its lexical form."@en ;
+    skos:definition "Un valor de una propiedad de concepto definida por el usuario, en su forma léxica."@es ;
+    skos:related archimate:Property ;
+    skos:scopeNote "A Property may hold several, one per language, as the ArchiMate Model Exchange File Format repeats a value per xml:lang."@en ;
+    skos:editorialNote "The Spanish text is this vocabulary's own translation; the ArchiMate 3.2 Translation Glossary (C23A) has no entry for this term."@en ;
+    skos:broader archimate-skos:ConceptProperties ;
+    skos:inScheme <https://purl.org/archimate/skos> .
+
+archimate:propertyDataType rdf:type skos:Concept ;
+    skos:prefLabel "Property Data Type"@en ;
+    skos:prefLabel "Tipo de Datos de Propiedad"@es ;
+    skos:definition "The data type of a property definition's values: string, boolean, currency, date, time or number."@en ;
+    skos:definition "El tipo de datos de los valores de una definición de propiedad: cadena de texto, booleano, moneda, fecha, hora o número."@es ;
+    skos:related archimate:PropertyDefinition ;
+    skos:scopeNote "These are the six types of the ArchiMate Model Exchange File Format."@en ;
+    skos:editorialNote "The Spanish text is this vocabulary's own translation; the ArchiMate 3.2 Translation Glossary (C23A) has no entry for this term."@en ;
+    skos:broader archimate-skos:ConceptProperties ;
+    skos:inScheme <https://purl.org/archimate/skos> .
+
 ### Composite Elements
 
 archimate:CompositeElement rdf:type skos:Concept ;
@@ -1200,6 +1348,26 @@ archimate:Location rdf:type skos:Concept ;
     skos:broader archimate:CompositeElement ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
+
+archimate:GenericComposite rdf:type skos:Concept ;
+    skos:prefLabel "Generic Composite"@en ;
+    skos:prefLabel "Compuesto Genérico"@es ;
+    skos:definition "A composite element that is layer-independent and imposes no semantic constraint on what it contains."@en ;
+    skos:definition "Un elemento compuesto que es independiente de la capa y no impone ninguna restricción semántica sobre lo que contiene."@es ;
+    skos:scopeNote "Grouping organizes arbitrary concepts by a common characteristic; Location anchors elements to a physical or conceptual place."@en ;
+    skos:editorialNote "The Spanish text is this vocabulary's own translation; the ArchiMate 3.2 Translation Glossary (C23A) has no entry for this term."@en ;
+    skos:broader archimate:CompositeElement ;
+    skos:inScheme <https://purl.org/archimate/skos> .
+
+archimate:LayerComposite rdf:type skos:Concept ;
+    skos:prefLabel "Layer Composite"@en ;
+    skos:prefLabel "Compuesto de Capa"@es ;
+    skos:definition "A composite element that belongs to a specific layer and has well-defined, layer-specific composition and aggregation targets."@en ;
+    skos:definition "Un elemento compuesto que pertenece a una capa específica y tiene destinos de composición y agregación bien definidos y propios de esa capa."@es ;
+    skos:scopeNote "Product (Business), Node (Technology) and Plateau (Implementation and Migration). Each has its own allowed targets per Appendix B."@en ;
+    skos:editorialNote "The Spanish text is this vocabulary's own translation; the ArchiMate 3.2 Translation Glossary (C23A) has no entry for this term."@en ;
+    skos:broader archimate:CompositeElement ;
+    skos:inScheme <https://purl.org/archimate/skos> .
 
 ### Relationship Concepts
 
@@ -1330,11 +1498,11 @@ archimate:flow rdf:type skos:Concept ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 
-archimate-skos:OtherRelationships rdf:type skos:Concept ;
-    rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
+archimate:otherRelationship rdf:type skos:Concept ;
     skos:prefLabel "Other Relationships"@en ;
     skos:prefLabel "Otras Relaciones"@es ;
     skos:definition "Other types of relationships not covered by structural, dependency, or dynamic relationships."@en ;
+    skos:definition "Una relación que no cae en ninguna de las categorías de relaciones estructurales, de dependencia y dinámicas."@es ;
     skos:broader archimate:Relationship ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
@@ -1344,7 +1512,7 @@ archimate:specialization rdf:type skos:Concept ;
     skos:altLabel "Generalization"@en ;
     skos:definition "Indicates that an element is a more specific form of another element."@en ;
     skos:definition "Representa que un elemento es un tipo particular de otro elemento."@es ;
-    skos:broader archimate-skos:OtherRelationships ;
+    skos:broader archimate:otherRelationship ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:DerivationRules rdf:type skos:Concept ;
@@ -1414,8 +1582,7 @@ archimate-skos:SpecializedRelationship rdf:type skos:Concept ;
 
 ### Relationship Connectors
 
-archimate-skos:RelationshipConnectors rdf:type skos:Concept ;
-    rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
+archimate:RelationshipConnector rdf:type skos:Concept ;
     skos:prefLabel "Relationship Connectors"@en ;
     skos:prefLabel "Conector de Relaciones"@es ;
     skos:definition "Elements that connect relationships of the same type."@en ;
@@ -1430,7 +1597,7 @@ archimate:Junction rdf:type skos:Concept ;
     skos:definition "Used to connect relationships of the same type. Junctions model logical AND or OR operations when combining or splitting relationships."@en ;
     skos:definition "Usada para conectar relaciones del mismo tipo."@es ;
     skos:scopeNote "A path through junctions is allowed between two concepts only if a direct relationship of that type between them is permitted. A junction connects access, flow, assignment, influence, association, realization, triggering and serving relationships, with at least one incoming and one outgoing; a plateau, grouping or location may also contain it (ArchiMate 3.2 Section 5.5.1; Appendix B.6, Table 21)."@en ;
-    skos:broader archimate-skos:RelationshipConnectors ;
+    skos:broader archimate:RelationshipConnector ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 
@@ -1495,6 +1662,46 @@ archimate-skos:confidence rdf:type skos:Concept ;
     skos:broader archimate-skos:RelationshipProperties ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
+archimate:sourceMultiplicity rdf:type skos:Concept ;
+    skos:prefLabel "Source Multiplicity"@en ;
+    skos:prefLabel "Multiplicidad de Origen"@es ;
+    skos:definition "How many instances are allowed at the source end of a relationship."@en ;
+    skos:definition "Cuántas instancias se permiten en el extremo de origen de una relación."@es ;
+    skos:scopeNote "Held as written: a positive integer n (exactly n), '*' (any number), or 'n..m' (from n to m, where m may be '*'). Not stated on an end connected to a junction. It constrains the instances the source element stands for, not the relationships in the model."@en ;
+    skos:editorialNote "The Spanish text is this vocabulary's own translation; the ArchiMate 3.2 Translation Glossary (C23A) has no entry for this term."@en ;
+    skos:broader archimate-skos:RelationshipProperties ;
+    skos:inScheme <https://purl.org/archimate/skos> .
+
+archimate:targetMultiplicity rdf:type skos:Concept ;
+    skos:prefLabel "Target Multiplicity"@en ;
+    skos:prefLabel "Multiplicidad de Destino"@es ;
+    skos:definition "How many instances are allowed at the target end of a relationship."@en ;
+    skos:definition "Cuántas instancias se permiten en el extremo de destino de una relación."@es ;
+    skos:scopeNote "Held as written: a positive integer n (exactly n), '*' (any number), or 'n..m' (from n to m, where m may be '*'). Not stated on an end connected to a junction. It constrains the instances the target element stands for, not the relationships in the model."@en ;
+    skos:editorialNote "The Spanish text is this vocabulary's own translation; the ArchiMate 3.2 Translation Glossary (C23A) has no entry for this term."@en ;
+    skos:broader archimate-skos:RelationshipProperties ;
+    skos:inScheme <https://purl.org/archimate/skos> .
+
+archimate:roleName rdf:type skos:Concept ;
+    skos:prefLabel "Role Name"@en ;
+    skos:prefLabel "Nombre de Rol"@es ;
+    skos:definition "How a relationship type reads from its source to its target."@en ;
+    skos:definition "Cómo se lee un tipo de relación desde su origen hacia su destino."@es ;
+    skos:scopeNote "Stated on the relationship's object property in the OWL ontology."@en ;
+    skos:editorialNote "The Spanish text is this vocabulary's own translation; the ArchiMate 3.2 Translation Glossary (C23A) has no entry for this term."@en ;
+    skos:broader archimate:Relationship ;
+    skos:inScheme <https://purl.org/archimate/skos> .
+
+archimate:inverseRoleName rdf:type skos:Concept ;
+    skos:prefLabel "Inverse Role Name"@en ;
+    skos:prefLabel "Nombre de Rol Inverso"@es ;
+    skos:definition "How a relationship type reads from its target back to its source."@en ;
+    skos:definition "Cómo se lee un tipo de relación desde su destino hacia su origen."@es ;
+    skos:scopeNote "A reading only: no property and no triple exist in this direction."@en ;
+    skos:editorialNote "The Spanish text is this vocabulary's own translation; the ArchiMate 3.2 Translation Glossary (C23A) has no entry for this term."@en ;
+    skos:broader archimate:Relationship ;
+    skos:inScheme <https://purl.org/archimate/skos> .
+
 ### Collections for Easier Navigation
 
 archimate-skos:ArchiMate4Elements rdf:type skos:Collection ;
@@ -1540,8 +1747,7 @@ archimate-skos:InformationElements rdf:type skos:Collection ;
 
 ### Views and Viewpoints
 
-archimate-skos:ArchitectureView rdf:type skos:Concept ;
-    rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
+archimate:ArchiMateView rdf:type skos:Concept ;
     skos:prefLabel "Architecture View"@en ;
     skos:prefLabel "Vista de Arquitectura"@es ;
     skos:definition "A representation of a system from the perspective of a related set of concerns."@en ;
@@ -1550,8 +1756,7 @@ archimate-skos:ArchitectureView rdf:type skos:Concept ;
     skos:broader archimate-skos:Framework ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
-archimate-skos:ArchitectureViewpoint rdf:type skos:Concept ;
-    rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
+archimate:ArchiMateViewpoint rdf:type skos:Concept ;
     skos:prefLabel "Architecture Viewpoint"@en ;
     skos:prefLabel "Punto de Vista de Arquitectura"@es ;
     skos:definition "A specification of the conventions for a particular kind of architecture view."@en ;
@@ -1567,7 +1772,7 @@ archimate-skos:ViewpointMechanism rdf:type skos:Concept ;
     skos:definition "Framework for the definition and classification of viewpoints. The framework is based on two dimensions: purpose and content."@en ;
     skos:definition "Marco de referencia para la definición y clasificación de puntos de vista. El marco se basa en dos dimensiones: propósito y contenido."@es ;
     skos:scopeNote "ArchiMate 3.2 §13.4"@en ;
-    skos:broader archimate-skos:ArchitectureViewpoint ;
+    skos:broader archimate:ArchiMateViewpoint ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 ## Viewpoint Dimensions
@@ -1639,7 +1844,7 @@ archimate-skos:ViewpointCategoryComposition rdf:type skos:Concept ;
     skos:definition "Viewpoints that define internal compositions and aggregations of elements."@en ;
     skos:definition "Los puntos de vista que definen composiciones internas y agregados de elementos."@es ;
     skos:scopeNote "ArchiMate 3.2 Appendix C.1"@en ;
-    skos:broader archimate-skos:ArchitectureViewpoint ;
+    skos:broader archimate:ArchiMateViewpoint ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:ViewpointCategorySupport rdf:type skos:Concept ;
@@ -1649,7 +1854,7 @@ archimate-skos:ViewpointCategorySupport rdf:type skos:Concept ;
     skos:definition "Viewpoints where you are looking at elements that are supported by other elements, typically from one layer and upwards to an above layer."@en ;
     skos:definition "Puntos de vista en los que se observa a elementos apoyarse en otros elementos, típicamente desde una capa inferior hacia una superior."@es ;
     skos:scopeNote "ArchiMate 3.2 Appendix C.1"@en ;
-    skos:broader archimate-skos:ArchitectureViewpoint ;
+    skos:broader archimate:ArchiMateViewpoint ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:ViewpointCategoryCooperation rdf:type skos:Concept ;
@@ -1659,7 +1864,7 @@ archimate-skos:ViewpointCategoryCooperation rdf:type skos:Concept ;
     skos:definition "Towards peer elements which cooperate with each other, typically across aspects."@en ;
     skos:definition "Hacia elementos pares que cooperan entre sí, típicamente a través de aspectos."@es ;
     skos:scopeNote "ArchiMate 3.2 Appendix C.1"@en ;
-    skos:broader archimate-skos:ArchitectureViewpoint ;
+    skos:broader archimate:ArchiMateViewpoint ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:ViewpointCategoryRealization rdf:type skos:Concept ;
@@ -1669,7 +1874,7 @@ archimate-skos:ViewpointCategoryRealization rdf:type skos:Concept ;
     skos:definition "Viewpoints where you are looking at elements that realize other elements, typically from one layer and downwards to a below layer."@en ;
     skos:definition "Puntos de Vista en los que se observan elementos que realizan otros elementos, típicamente desde una capa superior hacia una inferior."@es ;
     skos:scopeNote "ArchiMate 3.2 Appendix C.1"@en ;
-    skos:broader archimate-skos:ArchitectureViewpoint ;
+    skos:broader archimate:ArchiMateViewpoint ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 ## Standard Viewpoints (Appendix C)
@@ -1802,7 +2007,7 @@ archimate-skos:MotivationViewpoint rdf:type skos:Concept ;
     skos:prefLabel "Punto de Vista de Motivación"@es ;
     skos:definition "Covers the entire motivational aspect and allows use of all motivational elements."@en ;
     skos:definition "Abarca todo el aspecto de motivación y permite el uso de todos los elementos motivacionales."@es ;
-    skos:broader archimate-skos:ArchitectureViewpoint ;
+    skos:broader archimate:ArchiMateViewpoint ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:StakeholderViewpoint rdf:type skos:Concept ;
@@ -1811,7 +2016,7 @@ archimate-skos:StakeholderViewpoint rdf:type skos:Concept ;
     skos:prefLabel "Punto de Vista de Interesado"@es ;
     skos:definition "Focuses on modeling the stakeholders, drivers, assessments, and initial goals."@en ;
     skos:definition "Se enfoca en modelar a los interesados, sus móviles, las valoraciones de dichos móviles, y las metas iniciales."@es ;
-    skos:broader archimate-skos:ArchitectureViewpoint ;
+    skos:broader archimate:ArchiMateViewpoint ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:GoalRealizationViewpoint rdf:type skos:Concept ;
@@ -1820,7 +2025,7 @@ archimate-skos:GoalRealizationViewpoint rdf:type skos:Concept ;
     skos:prefLabel "Punto de Vista de Realización de Metas"@es ;
     skos:definition "Focuses on refining the initial, high-level goals into more concrete (sub-)goals and finally into requirements and constraints."@en ;
     skos:definition "Se centra en refinar las metas iniciales de alto nivel en (sub)metas más concretas y finalmente en requerimientos y restricciones."@es ;
-    skos:broader archimate-skos:ArchitectureViewpoint ;
+    skos:broader archimate:ArchiMateViewpoint ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:GoalContributionViewpoint rdf:type skos:Concept ;
@@ -1829,7 +2034,7 @@ archimate-skos:GoalContributionViewpoint rdf:type skos:Concept ;
     skos:prefLabel "Punto de Vista de Contribución de Metas"@es ;
     skos:definition "Focuses on modeling and analyzing the influence relationships between goals (and requirements)."@en ;
     skos:definition "Se centra en modelar y analizar las relaciones de influencia entre metas (y requerimientos)."@es ;
-    skos:broader archimate-skos:ArchitectureViewpoint ;
+    skos:broader archimate:ArchiMateViewpoint ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:PrinciplesViewpoint rdf:type skos:Concept ;
@@ -1838,7 +2043,7 @@ archimate-skos:PrinciplesViewpoint rdf:type skos:Concept ;
     skos:prefLabel "Punto de Vista de Principios"@es ;
     skos:definition "Focuses on modeling the relevant principles and the goals that motivate these principles."@en ;
     skos:definition "Se enfoca en modelar los principios relevantes y las metas que motivan estos principios."@es ;
-    skos:broader archimate-skos:ArchitectureViewpoint ;
+    skos:broader archimate:ArchiMateViewpoint ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:RequirementsRealizationViewpoint rdf:type skos:Concept ;
@@ -1847,7 +2052,7 @@ archimate-skos:RequirementsRealizationViewpoint rdf:type skos:Concept ;
     skos:prefLabel "Punto de Vista de Realización de Requerimientos"@es ;
     skos:definition "Focuses on modeling the realization of requirements and constraints by means of core elements."@en ;
     skos:definition "Se enfoca en modelar la realización de requerimientos y restricciones usando elementos centrales como actores, servicios, procesos, componentes de aplicación, etc."@es ;
-    skos:broader archimate-skos:ArchitectureViewpoint ;
+    skos:broader archimate:ArchiMateViewpoint ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 # Strategy viewpoints
@@ -1857,7 +2062,7 @@ archimate-skos:StrategyViewpoint rdf:type skos:Concept ;
     skos:prefLabel "Punto de Vista de Estrategia"@es ;
     skos:definition "Provides a high-level strategic overview of the strategies of the enterprise, its capabilities, value streams, resources, and envisaged outcomes."@en ;
     skos:definition "Proporciona una visión de conjunto estratégica de alto nivel de las estrategias de la empresa, sus capacidades, flujos de valor y recursos, y de los resultados previstos."@es ;
-    skos:broader archimate-skos:ArchitectureViewpoint ;
+    skos:broader archimate:ArchiMateViewpoint ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:CapabilityMapViewpoint rdf:type skos:Concept ;
@@ -1866,7 +2071,7 @@ archimate-skos:CapabilityMapViewpoint rdf:type skos:Concept ;
     skos:prefLabel "Punto de Vista Mapa de Capacidades"@es ;
     skos:definition "Provides an overview of the capabilities of the enterprise."@en ;
     skos:definition "Proporciona una visión general de las capacidades de la empresa."@es ;
-    skos:broader archimate-skos:ArchitectureViewpoint ;
+    skos:broader archimate:ArchiMateViewpoint ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:OutcomeRealizationViewpoint rdf:type skos:Concept ;
@@ -1875,7 +2080,7 @@ archimate-skos:OutcomeRealizationViewpoint rdf:type skos:Concept ;
     skos:prefLabel "Punto de Vista de Realización de Resultados"@es ;
     skos:definition "Describes how high-level, business-oriented results are produced by the capabilities and resources of the enterprise."@en ;
     skos:definition "Describe cómo las capacidades y los recursos de la empresa producen resultados de alto nivel orientados a negocio."@es ;
-    skos:broader archimate-skos:ArchitectureViewpoint ;
+    skos:broader archimate:ArchiMateViewpoint ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:ResourceMapViewpoint rdf:type skos:Concept ;
@@ -1884,7 +2089,7 @@ archimate-skos:ResourceMapViewpoint rdf:type skos:Concept ;
     skos:prefLabel "Punto de Vista Mapa de Recursos"@es ;
     skos:definition "Provides a structured overview of the resources of the enterprise."@en ;
     skos:definition "Proporciona una visión de conjunto estructurada de los recursos de la empresa."@es ;
-    skos:broader archimate-skos:ArchitectureViewpoint ;
+    skos:broader archimate:ArchiMateViewpoint ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:ValueStreamViewpoint rdf:type skos:Concept ;
@@ -1893,7 +2098,7 @@ archimate-skos:ValueStreamViewpoint rdf:type skos:Concept ;
     skos:prefLabel "Punto de Vista de Flujo de Valor"@es ;
     skos:definition "Shows an overview of value-creating steps in the enterprise and the capabilities that support these."@en ;
     skos:definition "Muestra una visión de conjunto de los pasos de creación de valor en la empresa y las capacidades que los respaldan."@es ;
-    skos:broader archimate-skos:ArchitectureViewpoint ;
+    skos:broader archimate:ArchiMateViewpoint ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 # Implementation and Migration viewpoints
@@ -1903,7 +2108,7 @@ archimate-skos:ProjectViewpoint rdf:type skos:Concept ;
     skos:prefLabel "Punto de Vista de Proyecto"@es ;
     skos:definition "Primarily used to model the management of architecture change."@en ;
     skos:definition "Usado principalmente para modelar la gestión del cambio de la arquitectura."@es ;
-    skos:broader archimate-skos:ArchitectureViewpoint ;
+    skos:broader archimate:ArchiMateViewpoint ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:MigrationViewpoint rdf:type skos:Concept ;
@@ -1912,7 +2117,7 @@ archimate-skos:MigrationViewpoint rdf:type skos:Concept ;
     skos:prefLabel "Punto de Vista de Migración"@es ;
     skos:definition "Used to model the transition from an existing architecture to a target architecture."@en ;
     skos:definition "Usado para modelar la transición de la arquitectura existente a la arquitectura objetivo."@es ;
-    skos:broader archimate-skos:ArchitectureViewpoint ;
+    skos:broader archimate:ArchiMateViewpoint ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 archimate-skos:ImplementationAndMigrationViewpoint rdf:type skos:Concept ;
@@ -1921,6 +2126,6 @@ archimate-skos:ImplementationAndMigrationViewpoint rdf:type skos:Concept ;
     skos:prefLabel "Punto de Vista de Implementación y Migración"@es ;
     skos:definition "Used to model the relationships between the programs and projects and the parts of the architecture that they implement."@en ;
     skos:definition "Usado para modelar relaciones entre programas y proyectos, y las partes de la arquitectura que implementan."@es ;
-    skos:broader archimate-skos:ArchitectureViewpoint ;
+    skos:broader archimate:ArchiMateViewpoint ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
