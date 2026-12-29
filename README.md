@@ -29,7 +29,7 @@ This repository models the language itself, not a specific tool implementation.
   https://purl.org/archimate#
   
 ### Last Updated Date
-  2026-12-01
+  2026-12-29
   
 ### Author
   Alberto D. Mendoza  
@@ -39,7 +39,7 @@ This repository models the language itself, not a specific tool implementation.
 | Release | RDF | Relationship table | Where |
 |---|---|---|---|
 | **v3** (current) | **RDF 1.2** — relationships are reifiers | Appendix B case-significant: direct vs. derived, checked cell by cell against the B.5 tables | tag `v3`, `main` |
-| **v2** | RDF-star — relationship metadata on quoted triples | case-significant, direct vs. derived | tag `v2-beta` |
+| **v2** | RDF-star — relationship metadata on quoted triples | case-significant, direct vs. derived | tag `v2-beta`, branch `v2-beta-maintenance` |
 | **v1** | RDF-star | flat: every permitted relationship treated alike | tag `v1-beta`, branch `v1-beta-maintenance` |
 
 Each module carries an `owl:versionIRI` named after the release tag, e.g.
@@ -52,7 +52,7 @@ Use v2 on a store that supports RDF-star but not RDF 1.2.
 ## RDF 1.2
 ArchiMate relationships have identity: an identifier, a name, attributes such as an access type, and they
 can themselves be the end of another relationship (a grouping aggregating a relationship, an association
-to a relationship). In this release a relationship's **type** is an OWL object property, and each
+to a relationship). A relationship's **type** is an OWL object property, and each
 relationship in a model is a **named RDF 1.2 reifier** of the triple it connects:
 
 ```turtle
@@ -67,9 +67,8 @@ model, a grouping or another relationship refers to, and two relationships of th
 same two elements are two reifiers of one triple. The design note in `ontology/archimate.ttl` has the
 full rules.
 
-What changed from v2:
-* **Relationships** — reifiers typed `archimate:Relationship` replace RDF-star quoted triples; attributes
-  (`accessType`, `influenceModifier`, `isDirected`) sit on the reifier.
+* **Relationships** — each is a reifier typed `archimate:Relationship`; its attributes (`accessType`,
+  `influenceModifier`, `isDirected`) sit on the reifier.
 * **Validation** — every relationship is an identified reifier of exactly one asserted relationship
   triple; Level 2 (the metamodel figures) judges drawn relationships; Level 3 holds a drawn relationship
   to the *direct* half of Appendix B; junctions and relationships-as-endpoints follow Chapter 5 and
@@ -101,6 +100,22 @@ and change no validation result. The SKOS vocabulary groups them as *ArchiMate 4
 Two of them are not concrete elements in ArchiMate 4. `Interface` stays abstract there, and the business,
 application and technology interfaces remain the concrete elements. `Interaction` has no ArchiMate 4
 counterpart.
+
+## SKOS Vocabulary
+`ontology/archimate_skos.ttl` names every concept in English and Spanish. A concept that is also an
+OWL term, such as every element, uses that term's own IRI (`archimate:BusinessActor`). SKOS has no
+order among siblings, so each concept carries `archimate-skos:order`, an integer giving its place among
+the concepts that share its `skos:broader` parent, in the order the specification presents them:
+
+```sparql
+SELECT ?c WHERE { ?c skos:broader archimate:Layer ; archimate-skos:order ?n } ORDER BY ?n
+```
+
+The collections are ordered (`skos:OrderedCollection`). Each follows a stated rule, and the
+collections for an aspect hold exactly the elements the OWL ontology classes under it:
+*Active Structure Elements*, *Behavior Elements* and *Passive Structure Elements*. Grouping,
+Location, Product and Plateau are composite elements, belong to no aspect, and are in none of the
+three.
 
 ## Repo Structure
 <pre>

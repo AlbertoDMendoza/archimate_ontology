@@ -7,6 +7,7 @@
 @prefix archimate-skos: <https://purl.org/archimate/skos#> .
 @prefix archimate: <https://purl.org/archimate#> .
 
+<https://purl.org/archimate/skos> skos:changeNote "2026-12-29: Product and Plateau are composite elements and not passive structure, as the ontology classes them, so Product sits under Business Elements rather than Business Passive Structure; Gap is defined as a statement of difference between two plateaus. Every concept carries archimate-skos:order, its position among its siblings in the order the specification presents them, so a tree reads Strategy, Business, Application, Technology rather than alphabetically. The collections are ordered (skos:OrderedCollection) and each follows a stated rule: Structural Elements is now Active Structure Elements and holds all seventeen, Behavior Elements all twenty, a new Passive Structure Elements all eight, Information Elements adds Contract, and Core ArchiMate Elements is an active structure element, process, service and passive structure element for each core layer."@en .
 <https://purl.org/archimate/skos> skos:changeNote "2026-12-22: every OWL class and property of the ontology has an entry. Added 21: the domains, the core and extended layers, the structure aspect, the generic and layer composites, collective behavior, and the property, multiplicity and role name properties. Eight entries now use the ontology term's own IRI: skos#ArchitectureView is archimate#ArchiMateView, skos#ArchitectureViewpoint is archimate#ArchiMateViewpoint, skos#ExternalActiveStructureElement is archimate#ExternalActiveStructure, skos#InternalActiveStructureElement is archimate#InternalActiveStructure, skos#ExternalBehaviorElement is archimate#ExternalBehavior, skos#InternalBehaviorElement is archimate#InternalBehavior, skos#OtherRelationships is archimate#otherRelationship, skos#RelationshipConnectors is archimate#RelationshipConnector."@en .
 <https://purl.org/archimate/skos> skos:changeNote "2026-12-02: entries that describe an OWL class or property of the ontology now use that term's own IRI (https://purl.org/archimate#...) instead of a separate https://purl.org/archimate/skos# IRI, so the labels, definitions and notes attach to the class itself. The remaining skos# IRIs are concepts with no OWL counterpart: viewpoints, groupings and framework concepts."@en .
 
@@ -21,7 +22,7 @@
     dct:creator "Alberto D. Mendoza" ;
     rdfs:seeAlso <https://albertodmendoza.net> ;
     dct:created "2024-06-14"^^xsd:date ;
-    dct:modified "2026-12-22"^^xsd:date ;
+    dct:modified "2026-12-29"^^xsd:date ;
     dct:license <http://www.apache.org/licenses/LICENSE-2.0> ;
     dct:rights "Concept definitions are derived from the ArchiMate(R) 3.2 Specification, Copyright (C) 2012-2023 The Open Group. ArchiMate is a registered trademark of The Open Group. This vocabulary is a derivative work and is not the official ArchiMate documentation. Latin American Spanish translations sourced from the ArchiMate 3.2 Translation Glossary (C23A), Copyright (C) 2023 The Open Group; entries the glossary does not cover carry an editorial note saying the Spanish is this vocabulary's own."@en ;
     owl:versionInfo "v3" ;
@@ -813,7 +814,8 @@ archimate:Product rdf:type skos:Concept ;
     skos:prefLabel "Producto"@es ;
     skos:definition "A coherent collection of services and/or passive structure elements, offered as a whole to customers."@en ;
     skos:definition "Representa una colección coherente de servicios y/o elementos estructurales pasivos, acompañados por un contrato, y que se ofrece como un todo a clientes."@es ;
-    skos:broader archimate-skos:BusinessPassiveStructure ;
+    skos:scopeNote "A composite element: it packages services and passive structure with a contract, so it sits beside the business layer's active structure, behavior and passive structure rather than in one of them."@en ;
+    skos:broader archimate-skos:BusinessElements ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
 
@@ -1176,7 +1178,7 @@ archimate:Deliverable rdf:type skos:Concept ;
 archimate:Gap rdf:type skos:Concept ;
     skos:prefLabel "Gap"@en ;
     skos:prefLabel "Brecha"@es ;
-    skos:definition "A statement of difference between two states."@en ;
+    skos:definition "A statement of difference between two plateaus."@en ;
     skos:definition "Representa una declaración de diferencia entre dos etapas."@es ;
     skos:broader archimate-skos:ImplementationAndMigrationElements ;
     skos:inScheme <https://purl.org/archimate/skos> .
@@ -1699,46 +1701,64 @@ archimate:inverseRoleName rdf:type skos:Concept ;
 
 ### Collections for Easier Navigation
 
-archimate-skos:ArchiMate4Elements rdf:type skos:Collection ;
+# Each collection is a skos:OrderedCollection (typed skos:Collection as well, which
+# it is, for tools that read only that): skos:memberList gives its members in
+# the order the concept tree reads (layer by layer, and within a layer by aspect),
+# and skos:member states the same members for a consumer that reads only those.
+# Membership follows a stated rule, so a collection can be checked against the
+# ontology rather than taken on trust.
+
+archimate-skos:ArchiMate4Elements rdf:type skos:Collection, skos:OrderedCollection ;
     rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
     skos:prefLabel "ArchiMate 4 Elements"@en ;
     skos:prefLabel "Elementos de ArchiMate 4"@es ;
     skos:definition "The generic concepts of the ArchiMate 3.2 metamodel that ArchiMate 4 makes its concrete elements, dropping their layer variants. The OWL ontology declares each as an abstract class above the 3.2 layer elements, under the same name, so that queries written for ArchiMate 4 run on 3.2 models."@en ;
     skos:scopeNote "ArchiMate 4 has no interaction element; Interaction is included because it is the 3.2 generic concept the layer interactions specialize. Interface is included as a generic concept too, but it stays abstract in ArchiMate 4, which keeps the business, application and technology interfaces."@en ;
-    skos:member archimate:Process, archimate:Function, archimate:Interaction, archimate:Event,
-                archimate:Collaboration, archimate:Role, archimate:Service, archimate:Interface .
+    skos:memberList ( archimate:Role archimate:Collaboration archimate:Interface archimate:Process archimate:Function archimate:Interaction archimate:Event archimate:Service ) ;
+    skos:member archimate:Role, archimate:Collaboration, archimate:Interface, archimate:Process, archimate:Function, archimate:Interaction, archimate:Event, archimate:Service .
 
-archimate-skos:CoreElements rdf:type skos:Collection ;
+archimate-skos:CoreElements rdf:type skos:Collection, skos:OrderedCollection ;
     rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
     skos:prefLabel "Core ArchiMate Elements"@en ;
     skos:prefLabel "Elementos Centrales de ArchiMate"@es ;
-    skos:definition "The most commonly used ArchiMate elements across all layers."@en ;
-    skos:member archimate:BusinessActor, archimate:BusinessProcess, archimate:BusinessService, archimate:BusinessObject,
-                archimate:ApplicationComponent, archimate:ApplicationService, archimate:DataObject,
-                archimate:Node, archimate:TechnologyService, archimate:Artifact .
+    skos:definition "A starting set for the three core layers: in each of Business, Application and Technology, its principal active structure element, its process, its service and its passive structure element."@en ;
+    skos:memberList ( archimate:BusinessActor archimate:BusinessProcess archimate:BusinessService archimate:BusinessObject archimate:ApplicationComponent archimate:ApplicationProcess archimate:ApplicationService archimate:DataObject archimate:Node archimate:TechnologyProcess archimate:TechnologyService archimate:Artifact ) ;
+    skos:member archimate:BusinessActor, archimate:BusinessProcess, archimate:BusinessService, archimate:BusinessObject, archimate:ApplicationComponent, archimate:ApplicationProcess, archimate:ApplicationService, archimate:DataObject, archimate:Node, archimate:TechnologyProcess, archimate:TechnologyService, archimate:Artifact .
 
-archimate-skos:StructuralElements rdf:type skos:Collection ;
+archimate-skos:StructuralElements rdf:type skos:Collection, skos:OrderedCollection ;
     rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
-    skos:prefLabel "Structural Elements"@en ;
-    skos:prefLabel "Elementos Estructurales"@es ;
-    skos:definition "ArchiMate elements that represent structure across all layers."@en ;
-    skos:member archimate:BusinessActor, archimate:BusinessRole, archimate:ApplicationComponent, archimate:Node, archimate:Equipment .
+    skos:prefLabel "Active Structure Elements"@en ;
+    skos:prefLabel "Elementos de Estructura Activa"@es ;
+    skos:altLabel "Structural Elements"@en ;
+    skos:altLabel "Elementos Estructurales"@es ;
+    skos:definition "Every concrete active structure element, in every layer: the elements the OWL ontology places under archimate:ActiveStructure."@en ;
+    skos:memberList ( archimate:BusinessActor archimate:BusinessRole archimate:BusinessCollaboration archimate:BusinessInterface archimate:ApplicationComponent archimate:ApplicationCollaboration archimate:ApplicationInterface archimate:Node archimate:Device archimate:SystemSoftware archimate:TechnologyCollaboration archimate:TechnologyInterface archimate:Path archimate:CommunicationNetwork archimate:Equipment archimate:Facility archimate:DistributionNetwork ) ;
+    skos:member archimate:BusinessActor, archimate:BusinessRole, archimate:BusinessCollaboration, archimate:BusinessInterface, archimate:ApplicationComponent, archimate:ApplicationCollaboration, archimate:ApplicationInterface, archimate:Node, archimate:Device, archimate:SystemSoftware, archimate:TechnologyCollaboration, archimate:TechnologyInterface, archimate:Path, archimate:CommunicationNetwork, archimate:Equipment, archimate:Facility, archimate:DistributionNetwork .
 
-archimate-skos:BehaviorElements rdf:type skos:Collection ;
+archimate-skos:BehaviorElements rdf:type skos:Collection, skos:OrderedCollection ;
     rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
     skos:prefLabel "Behavior Elements"@en ;
     skos:prefLabel "Elementos de Comportamiento"@es ;
-    skos:definition "ArchiMate elements that represent behavior across all layers."@en ;
-    skos:member archimate:BusinessProcess, archimate:BusinessFunction, archimate:BusinessService,
-                archimate:ApplicationFunction, archimate:ApplicationProcess, archimate:ApplicationService,
-                archimate:TechnologyFunction, archimate:TechnologyProcess, archimate:TechnologyService .
+    skos:definition "Every concrete behavior element, in every layer: the elements the OWL ontology places under archimate:BehaviorAspect."@en ;
+    skos:memberList ( archimate:Capability archimate:ValueStream archimate:CourseOfAction archimate:BusinessProcess archimate:BusinessFunction archimate:BusinessInteraction archimate:BusinessEvent archimate:BusinessService archimate:ApplicationProcess archimate:ApplicationFunction archimate:ApplicationInteraction archimate:ApplicationEvent archimate:ApplicationService archimate:TechnologyProcess archimate:TechnologyFunction archimate:TechnologyInteraction archimate:TechnologyEvent archimate:TechnologyService archimate:WorkPackage archimate:ImplementationEvent ) ;
+    skos:member archimate:Capability, archimate:ValueStream, archimate:CourseOfAction, archimate:BusinessProcess, archimate:BusinessFunction, archimate:BusinessInteraction, archimate:BusinessEvent, archimate:BusinessService, archimate:ApplicationProcess, archimate:ApplicationFunction, archimate:ApplicationInteraction, archimate:ApplicationEvent, archimate:ApplicationService, archimate:TechnologyProcess, archimate:TechnologyFunction, archimate:TechnologyInteraction, archimate:TechnologyEvent, archimate:TechnologyService, archimate:WorkPackage, archimate:ImplementationEvent .
 
-archimate-skos:InformationElements rdf:type skos:Collection ;
+archimate-skos:PassiveStructureElements rdf:type skos:Collection, skos:OrderedCollection ;
+    rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
+    skos:prefLabel "Passive Structure Elements"@en ;
+    skos:prefLabel "Elementos de Estructura Pasiva"@es ;
+    skos:definition "Every concrete passive structure element, in every layer: the elements the OWL ontology places under archimate:PassiveStructure."@en ;
+    skos:memberList ( archimate:BusinessObject archimate:Contract archimate:Representation archimate:DataObject archimate:Artifact archimate:Material archimate:Deliverable archimate:Gap ) ;
+    skos:member archimate:BusinessObject, archimate:Contract, archimate:Representation, archimate:DataObject, archimate:Artifact, archimate:Material, archimate:Deliverable, archimate:Gap .
+
+archimate-skos:InformationElements rdf:type skos:Collection, skos:OrderedCollection ;
     rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
     skos:prefLabel "Information Elements"@en ;
     skos:prefLabel "Elementos de Información"@es ;
-    skos:definition "ArchiMate elements that represent information and data."@en ;
-    skos:member archimate:BusinessObject, archimate:Representation, archimate:DataObject, archimate:Artifact .
+    skos:definition "The passive structure elements that hold information: business objects, contracts and representations, data objects and artifacts."@en ;
+    skos:scopeNote "Material, Deliverable and Gap are passive structure but are not information, and are left out."@en ;
+    skos:memberList ( archimate:BusinessObject archimate:Contract archimate:Representation archimate:DataObject archimate:Artifact ) ;
+    skos:member archimate:BusinessObject, archimate:Contract, archimate:Representation, archimate:DataObject, archimate:Artifact .
 
 ### Views and Viewpoints
 
@@ -2124,3 +2144,311 @@ archimate-skos:ImplementationAndMigrationViewpoint rdf:type skos:Concept ;
     skos:broader archimate:ArchiMateViewpoint ;
     skos:inScheme <https://purl.org/archimate/skos> .
 
+
+### Sibling Order
+#
+# skos:narrower is a set, so a concept tree has no order of its own, and a browser
+# falls back to the labels: Application before Business, Aggregation before
+# Composition. The specification reads in a stated order, and that order is part of
+# what the vocabulary says.
+#
+# archimate-skos:order carries it: a concept's position among the concepts that share
+# its skos:broader parent, lowest first. It says nothing across parents. A consumer
+# walking the tree sorts each set of siblings by it, with SPARQL alone:
+#
+#   SELECT ?c WHERE { ?c skos:broader ?parent ; archimate-skos:order ?n } ORDER BY ?n
+#
+# The orders follow the specification: layers from Strategy to Implementation and
+# Migration; aspects as active structure, behavior, passive structure, then
+# motivation; elements within a layer in that same aspect order, and in each aspect
+# the generic order (process, function, interaction, event, service); relationships
+# as structural, dependency, dynamic, other, each strongest first; viewpoints as
+# Appendix C lists them. Values are sparse (10, 20, 30), so a concept can be added
+# between two others without renumbering; the gaps carry no meaning. Every set of
+# siblings is ordered in full.
+
+archimate-skos:order rdf:type owl:AnnotationProperty ;
+    rdfs:isDefinedBy <https://purl.org/archimate/skos> ;
+    rdfs:label "order"@en ;
+    rdfs:label "orden"@es ;
+    rdfs:comment "The position of a concept among the concepts that share its skos:broader parent, lowest first, in the order the specification presents them. Sparse integers (10, 20, 30) leave room to insert between; the gaps carry no meaning, and values are comparable only among siblings."@en ;
+    rdfs:range xsd:integer .
+
+# ArchiMate
+archimate-skos:Framework archimate-skos:order 10 .
+archimate:Model archimate-skos:order 20 .
+archimate:Concept archimate-skos:order 30 .
+archimate-skos:ConceptProperties archimate-skos:order 40 .
+archimate:Attribute archimate-skos:order 50 .
+archimate:CompositeElement archimate-skos:order 60 .
+archimate:Relationship archimate-skos:order 70 .
+archimate-skos:Nesting_ archimate-skos:order 80 .
+archimate-skos:Profile archimate-skos:order 90 .
+archimate-skos:Conformance_ archimate-skos:order 100 .
+
+# ArchiMate Framework
+archimate-skos:CoreLanguage archimate-skos:order 10 .
+archimate-skos:CoreFramework archimate-skos:order 20 .
+archimate-skos:FullFramework archimate-skos:order 30 .
+archimate:Aspect archimate-skos:order 40 .
+archimate:Layer archimate-skos:order 50 .
+archimate:ArchiMateView archimate-skos:order 60 .
+archimate:ArchiMateViewpoint archimate-skos:order 70 .
+archimate:Domain archimate-skos:order 80 .
+
+# Aspect
+archimate:ActiveStructure archimate-skos:order 10 .
+archimate:BehaviorAspect archimate-skos:order 20 .
+archimate:PassiveStructure archimate-skos:order 30 .
+archimate:MotivationAspect archimate-skos:order 40 .
+archimate:StructureAspect archimate-skos:order 50 .
+
+# Behavior
+archimate-skos:BehaviorElement archimate-skos:order 10 .
+archimate:CollectiveBehavior archimate-skos:order 20 .
+
+# Active Structure Element
+archimate:InternalActiveStructure archimate-skos:order 10 .
+archimate:Collaboration archimate-skos:order 20 .
+archimate:ExternalActiveStructure archimate-skos:order 30 .
+
+# Behavior Element
+archimate:InternalBehavior archimate-skos:order 10 .
+archimate:ExternalBehavior archimate-skos:order 30 .
+archimate:Event archimate-skos:order 20 .
+
+# Internal Behavior Element
+archimate:Process archimate-skos:order 10 .
+archimate:Function archimate-skos:order 20 .
+archimate:Interaction archimate-skos:order 30 .
+
+# Motivation
+archimate:Stakeholder archimate-skos:order 10 .
+archimate:Driver archimate-skos:order 20 .
+archimate:Assessment archimate-skos:order 30 .
+archimate:Goal archimate-skos:order 40 .
+archimate:Outcome archimate-skos:order 50 .
+archimate:Principle archimate-skos:order 60 .
+archimate:Requirement archimate-skos:order 70 .
+archimate:Constraint archimate-skos:order 80 .
+archimate:Meaning archimate-skos:order 90 .
+archimate:Value archimate-skos:order 100 .
+
+# Layer
+archimate:StrategyLayer archimate-skos:order 10 .
+archimate:BusinessLayer archimate-skos:order 20 .
+archimate:ApplicationLayer archimate-skos:order 30 .
+archimate:TechnologyLayer archimate-skos:order 40 .
+archimate:PhysicalLayer archimate-skos:order 50 .
+archimate:ImplementationAndMigrationLayer archimate-skos:order 60 .
+archimate:CoreLayer archimate-skos:order 70 .
+archimate:ExtendedLayer archimate-skos:order 80 .
+
+# Domain
+archimate:CoreDomain archimate-skos:order 10 .
+archimate:StrategyDomain archimate-skos:order 20 .
+archimate:MotivationDomain archimate-skos:order 30 .
+archimate:ImplementationAndMigrationDomain archimate-skos:order 40 .
+
+# Strategy Elements
+archimate:Resource archimate-skos:order 10 .
+archimate:Capability archimate-skos:order 20 .
+archimate:ValueStream archimate-skos:order 30 .
+archimate:CourseOfAction archimate-skos:order 40 .
+
+# Business Elements
+archimate-skos:BusinessActiveStructure archimate-skos:order 10 .
+archimate-skos:BusinessBehavior archimate-skos:order 20 .
+archimate-skos:BusinessPassiveStructure archimate-skos:order 30 .
+archimate:Product archimate-skos:order 40 .
+
+# Business Active Structure
+archimate:BusinessActor archimate-skos:order 10 .
+archimate:BusinessRole archimate-skos:order 20 .
+archimate:BusinessCollaboration archimate-skos:order 30 .
+archimate:BusinessInterface archimate-skos:order 40 .
+
+# Business Behavior
+archimate:BusinessProcess archimate-skos:order 10 .
+archimate:BusinessFunction archimate-skos:order 20 .
+archimate:BusinessInteraction archimate-skos:order 30 .
+archimate:BusinessEvent archimate-skos:order 40 .
+archimate:BusinessService archimate-skos:order 50 .
+
+# Business Passive Structure
+archimate:BusinessObject archimate-skos:order 10 .
+archimate:Contract archimate-skos:order 20 .
+archimate:Representation archimate-skos:order 30 .
+
+# Application Elements
+archimate-skos:ApplicationActiveStructure archimate-skos:order 10 .
+archimate-skos:ApplicationBehavior archimate-skos:order 20 .
+archimate-skos:ApplicationPassiveStructure archimate-skos:order 30 .
+
+# Application Active Structure
+archimate:ApplicationComponent archimate-skos:order 10 .
+archimate:ApplicationCollaboration archimate-skos:order 20 .
+archimate:ApplicationInterface archimate-skos:order 30 .
+
+# Application Behavior
+archimate:ApplicationProcess archimate-skos:order 10 .
+archimate:ApplicationFunction archimate-skos:order 20 .
+archimate:ApplicationInteraction archimate-skos:order 30 .
+archimate:ApplicationEvent archimate-skos:order 40 .
+archimate:ApplicationService archimate-skos:order 50 .
+
+# Technology Elements
+archimate-skos:TechnologyActiveStructure archimate-skos:order 10 .
+archimate-skos:TechnologyBehavior archimate-skos:order 20 .
+archimate-skos:TechnologyPassiveStructure archimate-skos:order 30 .
+
+# Technology Active Structure
+archimate:Node archimate-skos:order 10 .
+archimate:Device archimate-skos:order 20 .
+archimate:SystemSoftware archimate-skos:order 30 .
+archimate:TechnologyCollaboration archimate-skos:order 40 .
+archimate:TechnologyInterface archimate-skos:order 50 .
+archimate:Path archimate-skos:order 60 .
+archimate:CommunicationNetwork archimate-skos:order 70 .
+
+# Technology Behavior
+archimate:TechnologyProcess archimate-skos:order 10 .
+archimate:TechnologyFunction archimate-skos:order 20 .
+archimate:TechnologyInteraction archimate-skos:order 30 .
+archimate:TechnologyEvent archimate-skos:order 40 .
+archimate:TechnologyService archimate-skos:order 50 .
+
+# Physical Elements
+archimate:Equipment archimate-skos:order 10 .
+archimate:Facility archimate-skos:order 20 .
+archimate:DistributionNetwork archimate-skos:order 30 .
+archimate:Material archimate-skos:order 40 .
+
+# Implementation and Migration Elements
+archimate:WorkPackage archimate-skos:order 10 .
+archimate:Deliverable archimate-skos:order 20 .
+archimate:ImplementationEvent archimate-skos:order 30 .
+archimate:Plateau archimate-skos:order 40 .
+archimate:Gap archimate-skos:order 50 .
+
+# Concept
+archimate:Element archimate-skos:order 10 .
+archimate:RelationshipConnector archimate-skos:order 20 .
+
+# Relationship Connectors
+archimate:Junction archimate-skos:order 10 .
+
+# Junction
+archimate-skos:AndJunction archimate-skos:order 10 .
+archimate-skos:OrJunction archimate-skos:order 20 .
+
+# Composite Elements
+archimate:Grouping archimate-skos:order 10 .
+archimate:Location archimate-skos:order 20 .
+archimate:GenericComposite archimate-skos:order 30 .
+archimate:LayerComposite archimate-skos:order 40 .
+
+# Concept Properties
+archimate:Referenceable archimate-skos:order 10 .
+archimate:identifier archimate-skos:order 20 .
+archimate:name archimate-skos:order 30 .
+archimate:documentation archimate-skos:order 40 .
+archimate:Property archimate-skos:order 50 .
+archimate:PropertyDefinition archimate-skos:order 60 .
+archimate:abstract archimate-skos:order 70 .
+archimate:hasProperty archimate-skos:order 52 .
+archimate:propertyKey archimate-skos:order 54 .
+archimate:propertyValue archimate-skos:order 56 .
+archimate:hasPropertyDefinition archimate-skos:order 62 .
+archimate:propertyDataType archimate-skos:order 64 .
+
+# Profile
+archimate-skos:PreDefinedProfile archimate-skos:order 10 .
+archimate-skos:UserDefinedProfile archimate-skos:order 20 .
+archimate-skos:SpecializedElement archimate-skos:order 30 .
+archimate-skos:SpecializedRelationship archimate-skos:order 40 .
+
+# Relationships
+archimate:structuralRelationship archimate-skos:order 10 .
+archimate:dependencyRelationship archimate-skos:order 20 .
+archimate:dynamicRelationship archimate-skos:order 30 .
+archimate:otherRelationship archimate-skos:order 40 .
+archimate-skos:RelationshipProperties archimate-skos:order 50 .
+archimate-skos:DerivationRules archimate-skos:order 60 .
+archimate:roleName archimate-skos:order 70 .
+archimate:inverseRoleName archimate-skos:order 80 .
+
+# Structural Relationships
+archimate:composition archimate-skos:order 10 .
+archimate:aggregation archimate-skos:order 20 .
+archimate:assignment archimate-skos:order 30 .
+archimate:realization archimate-skos:order 40 .
+
+# Dependency Relationships
+archimate:serving archimate-skos:order 10 .
+archimate:access archimate-skos:order 20 .
+archimate:influence archimate-skos:order 30 .
+archimate:association archimate-skos:order 40 .
+
+# Dynamic Relationships
+archimate:triggering archimate-skos:order 10 .
+archimate:flow archimate-skos:order 20 .
+
+# Relationship Properties
+archimate:accessType archimate-skos:order 10 .
+archimate:influenceModifier archimate-skos:order 20 .
+archimate:isDirected archimate-skos:order 30 .
+archimate:junctionType archimate-skos:order 40 .
+archimate-skos:confidence archimate-skos:order 50 .
+archimate:sourceMultiplicity archimate-skos:order 60 .
+archimate:targetMultiplicity archimate-skos:order 70 .
+
+# Architecture Viewpoint
+archimate-skos:ViewpointMechanism archimate-skos:order 10 .
+archimate-skos:ViewpointCategoryComposition archimate-skos:order 20 .
+archimate-skos:ViewpointCategorySupport archimate-skos:order 30 .
+archimate-skos:ViewpointCategoryCooperation archimate-skos:order 40 .
+archimate-skos:ViewpointCategoryRealization archimate-skos:order 50 .
+archimate-skos:StakeholderViewpoint archimate-skos:order 60 .
+archimate-skos:GoalRealizationViewpoint archimate-skos:order 70 .
+archimate-skos:GoalContributionViewpoint archimate-skos:order 80 .
+archimate-skos:PrinciplesViewpoint archimate-skos:order 90 .
+archimate-skos:RequirementsRealizationViewpoint archimate-skos:order 100 .
+archimate-skos:MotivationViewpoint archimate-skos:order 110 .
+archimate-skos:StrategyViewpoint archimate-skos:order 120 .
+archimate-skos:CapabilityMapViewpoint archimate-skos:order 130 .
+archimate-skos:OutcomeRealizationViewpoint archimate-skos:order 140 .
+archimate-skos:ResourceMapViewpoint archimate-skos:order 150 .
+archimate-skos:ValueStreamViewpoint archimate-skos:order 160 .
+archimate-skos:ProjectViewpoint archimate-skos:order 170 .
+archimate-skos:MigrationViewpoint archimate-skos:order 180 .
+archimate-skos:ImplementationAndMigrationViewpoint archimate-skos:order 190 .
+
+# Viewpoint Mechanism
+archimate-skos:ViewpointPurposeDesigning archimate-skos:order 10 .
+archimate-skos:ViewpointPurposeDeciding archimate-skos:order 20 .
+archimate-skos:ViewpointPurposeInforming archimate-skos:order 30 .
+archimate-skos:ViewpointContentDetails archimate-skos:order 40 .
+archimate-skos:ViewpointContentCoherence archimate-skos:order 50 .
+archimate-skos:ViewpointContentOverview archimate-skos:order 60 .
+
+# Category: Composition
+archimate-skos:OrganizationViewpoint archimate-skos:order 10 .
+archimate-skos:ApplicationStructureViewpoint archimate-skos:order 20 .
+archimate-skos:InformationStructureViewpoint archimate-skos:order 30 .
+archimate-skos:TechnologyViewpoint archimate-skos:order 40 .
+archimate-skos:PhysicalViewpoint archimate-skos:order 50 .
+archimate-skos:LayeredViewpoint archimate-skos:order 60 .
+
+# Category: Support
+archimate-skos:ProductViewpoint archimate-skos:order 10 .
+archimate-skos:ApplicationUsageViewpoint archimate-skos:order 20 .
+archimate-skos:TechnologyUsageViewpoint archimate-skos:order 30 .
+
+# Category: Cooperation
+archimate-skos:BusinessProcessCooperationViewpoint archimate-skos:order 10 .
+archimate-skos:ApplicationCooperationViewpoint archimate-skos:order 20 .
+
+# Category: Realization
+archimate-skos:ServiceRealizationViewpoint archimate-skos:order 10 .
+archimate-skos:ImplementationAndDeploymentViewpoint archimate-skos:order 20 .

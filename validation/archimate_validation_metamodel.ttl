@@ -463,7 +463,7 @@ avmeta:StrategyBehaviorRealizesCoA rdf:type sh:NodeShape ;
 #
 # Physical Layer is excluded — it has no interfaces, services, or behavior elements.
 #
-# Composition/aggregation targets for LayerComposite elements (Product, Node) are
+# Composition/aggregation targets for LayerComposite elements (Product, Node, Plateau) are
 # NOT validated here — each has distinct allowed targets enforced by Level 3.
 #
 # These rules use same-layer matching via VALUES to avoid per-layer duplication.
@@ -511,9 +511,10 @@ avmeta:CoreInterfaceAssignmentTarget rdf:type sh:NodeShape ;
 ## 3.3 CompositeElement composition/aggregation targets
 # Removed: no universal rule applies across CompositeElement sub-kinds.
 # GenericComposite (Grouping, Location) is unrestricted by definition.
-# LayerComposite elements (Product, Node) each have distinct allowed targets:
+# LayerComposite elements (Product, Node, Plateau) each have distinct allowed targets:
 #   Product → ExternalBehavior + PassiveStructure (spec Figure 52)
 #   Node    → InternalActiveStructure (Device, SystemSoftware, TechnologyInterface) (spec Figure 82)
+#   Plateau → the concepts of its metamodel fragment (spec Figure 104)
 # Per-element constraints are fully handled by Level 3 (archimate_validation_relationships.ttl).
 
 ### 4. Cross-Layer Relationships (Chapter 11)

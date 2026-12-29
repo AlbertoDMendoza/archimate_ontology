@@ -25,7 +25,7 @@
     dct:publisher <https://purl.org/archimate> ;
     rdfs:seeAlso <https://albertodmendoza.net> ;
     dct:created "2024-06-14"^^xsd:date ;
-    dct:modified "2026-12-22"^^xsd:date ;
+    dct:modified "2026-12-29"^^xsd:date ;
     dct:license <http://www.apache.org/licenses/LICENSE-2.0> ;
     dct:source <https://pubs.opengroup.org/architecture/archimate3-doc/> ;
     dct:rights "Class and property definitions are derived from the ArchiMate(R) 3.2 Specification, Copyright (C) 2012-2023 The Open Group. ArchiMate is a registered trademark of The Open Group. This ontology is an independent formalization, is a derivative work, and is not the official ArchiMate documentation. The Apache 2.0 license applies to the formalization itself -- the class and property structure, IRIs, RDF 1.2 reifier design, and the axioms and shapes distributed alongside it -- and not to the underlying specification text."@en .
@@ -978,7 +978,6 @@ archimate:Product rdf:type owl:Class ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
     rdfs:label "Product" ;
     rdfs:comment "Represents a coherent collection of services and/or passive structure elements, accompanied by a contract, which is offered as a whole to (internal or external) customers." ;
-    rdfs:subClassOf archimate:PassiveStructure ;
     rdfs:subClassOf archimate:BusinessLayer ;
     rdfs:subClassOf archimate:LayerComposite .
 
@@ -1248,9 +1247,8 @@ archimate:Plateau rdf:type owl:Class ;
     rdfs:isDefinedBy <https://purl.org/archimate/owl> ;
     rdfs:label "Plateau" ;
     rdfs:comment "A relatively stable state of the architecture that exists during a limited period of time." ;
-    rdfs:subClassOf archimate:PassiveStructure ;
     rdfs:subClassOf archimate:ImplementationAndMigrationLayer ;
-    rdfs:subClassOf archimate:Element .
+    rdfs:subClassOf archimate:LayerComposite .
 
 
 #### 2.8 Composite Elements
