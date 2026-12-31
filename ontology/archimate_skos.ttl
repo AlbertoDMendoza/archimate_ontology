@@ -7,6 +7,7 @@
 @prefix archimate-skos: <https://purl.org/archimate/skos#> .
 @prefix archimate: <https://purl.org/archimate#> .
 
+<https://purl.org/archimate/skos> skos:changeNote "2026-12-30: the eleven relationships have short Spanish names, as in English (Composición, Servicio, Desencadenamiento, …); the longer form, Relación de …, is kept as an alternative label."@en .
 <https://purl.org/archimate/skos> skos:changeNote "2026-12-29: Product and Plateau are composite elements and not passive structure, as the ontology classes them, so Product sits under Business Elements rather than Business Passive Structure; Gap is defined as a statement of difference between two plateaus. Every concept carries archimate-skos:order, its position among its siblings in the order the specification presents them, so a tree reads Strategy, Business, Application, Technology rather than alphabetically. The collections are ordered (skos:OrderedCollection) and each follows a stated rule: Structural Elements is now Active Structure Elements and holds all seventeen, Behavior Elements all twenty, a new Passive Structure Elements all eight, Information Elements adds Contract, and Core ArchiMate Elements is an active structure element, process, service and passive structure element for each core layer."@en .
 <https://purl.org/archimate/skos> skos:changeNote "2026-12-22: every OWL class and property of the ontology has an entry. Added 21: the domains, the core and extended layers, the structure aspect, the generic and layer composites, collective behavior, and the property, multiplicity and role name properties. Eight entries now use the ontology term's own IRI: skos#ArchitectureView is archimate#ArchiMateView, skos#ArchitectureViewpoint is archimate#ArchiMateViewpoint, skos#ExternalActiveStructureElement is archimate#ExternalActiveStructure, skos#InternalActiveStructureElement is archimate#InternalActiveStructure, skos#ExternalBehaviorElement is archimate#ExternalBehavior, skos#InternalBehaviorElement is archimate#InternalBehavior, skos#OtherRelationships is archimate#otherRelationship, skos#RelationshipConnectors is archimate#RelationshipConnector."@en .
 <https://purl.org/archimate/skos> skos:changeNote "2026-12-02: entries that describe an OWL class or property of the ontology now use that term's own IRI (https://purl.org/archimate#...) instead of a separate https://purl.org/archimate/skos# IRI, so the labels, definitions and notes attach to the class itself. The remaining skos# IRIs are concepts with no OWL counterpart: viewpoints, groupings and framework concepts."@en .
@@ -22,7 +23,7 @@
     dct:creator "Alberto D. Mendoza" ;
     rdfs:seeAlso <https://albertodmendoza.net> ;
     dct:created "2024-06-14"^^xsd:date ;
-    dct:modified "2026-12-29"^^xsd:date ;
+    dct:modified "2026-12-30"^^xsd:date ;
     dct:license <http://www.apache.org/licenses/LICENSE-2.0> ;
     dct:rights "Concept definitions are derived from the ArchiMate(R) 3.2 Specification, Copyright (C) 2012-2023 The Open Group. ArchiMate is a registered trademark of The Open Group. This vocabulary is a derivative work and is not the official ArchiMate documentation. Latin American Spanish translations sourced from the ArchiMate 3.2 Translation Glossary (C23A), Copyright (C) 2023 The Open Group; entries the glossary does not cover carry an editorial note saying the Spanish is this vocabulary's own."@en ;
     owl:versionInfo "v3" ;
@@ -1389,7 +1390,8 @@ archimate:structuralRelationship rdf:type skos:Concept ;
 
 archimate:assignment rdf:type skos:Concept ;
     skos:prefLabel "Assignment"@en ;
-    skos:prefLabel "Relación de Asignación"@es ;
+    skos:prefLabel "Asignación"@es ;
+    skos:altLabel "Relación de Asignación"@es ;
     skos:definition "Links active structure elements with behavior that they perform or roles they fulfill."@en ;
     skos:definition "Representa la asignación de responsabilidad, desempeño de comportamiento, almacenamiento o ejecución."@es ;
     skos:broader archimate:structuralRelationship ;
@@ -1398,7 +1400,8 @@ archimate:assignment rdf:type skos:Concept ;
 
 archimate:aggregation rdf:type skos:Concept ;
     skos:prefLabel "Aggregation"@en ;
-    skos:prefLabel "Relación de Agregación"@es ;
+    skos:prefLabel "Agregación"@es ;
+    skos:altLabel "Relación de Agregación"@es ;
     skos:definition "Models a whole-part relationship where parts can exist independently."@en ;
     skos:definition "Representa que un elemento combina uno o más de otros conceptos."@es ;
     skos:broader archimate:structuralRelationship ;
@@ -1407,7 +1410,8 @@ archimate:aggregation rdf:type skos:Concept ;
 
 archimate:composition rdf:type skos:Concept ;
     skos:prefLabel "Composition"@en ;
-    skos:prefLabel "Relación de Composición"@es ;
+    skos:prefLabel "Composición"@es ;
+    skos:altLabel "Relación de Composición"@es ;
     skos:definition "Models a whole-part relationship where parts cannot exist without the whole."@en ;
     skos:definition "Representa que un elemento consiste de uno o más de otros conceptos."@es ;
     skos:broader archimate:structuralRelationship ;
@@ -1416,7 +1420,8 @@ archimate:composition rdf:type skos:Concept ;
 
 archimate:realization rdf:type skos:Concept ;
     skos:prefLabel "Realization"@en ;
-    skos:prefLabel "Relación de Realización"@es ;
+    skos:prefLabel "Realización"@es ;
+    skos:altLabel "Relación de Realización"@es ;
     skos:definition "Indicates that an entity realizes or implements another entity."@en ;
     skos:definition "Representa que un elemento juega un rol crítico en la creación, logro, sostenimiento u operación de un elemento más abstracto."@es ;
     skos:scopeNote "Use when a more concrete element implements or fulfills the purpose of a more abstract element. Common in layer transitions (e.g., application process realizing business process)."@en ;
@@ -1434,7 +1439,8 @@ archimate:dependencyRelationship rdf:type skos:Concept ;
 
 archimate:serving rdf:type skos:Concept ;
     skos:prefLabel "Serving"@en ;
-    skos:prefLabel "Relación de Servicio"@es ;
+    skos:prefLabel "Servicio"@es ;
+    skos:altLabel "Relación de Servicio"@es ;
     skos:definition "Models that an element provides functionality to another element."@en ;
     skos:definition "Representa que un elemento provee su funcionalidad a otro elemento."@es ;
     skos:scopeNote "Use when one element provides functionality, data, or capabilities to another element. Can cross architectural layers (e.g., application serving business)."@en ;
@@ -1443,7 +1449,8 @@ archimate:serving rdf:type skos:Concept ;
 
 archimate:access rdf:type skos:Concept ;
     skos:prefLabel "Access"@en ;
-    skos:prefLabel "Relación de Acceso"@es ;
+    skos:prefLabel "Acceso"@es ;
+    skos:altLabel "Relación de Acceso"@es ;
     skos:definition "Models access of behavior elements to passive structure elements."@en ;
     skos:definition "Representa la capacidad de los elementos estructurales activos y de comportamiento, para observar o actuar sobre elementos estructurales pasivos."@es ;
     skos:broader archimate:dependencyRelationship ;
@@ -1452,7 +1459,8 @@ archimate:access rdf:type skos:Concept ;
 
 archimate:influence rdf:type skos:Concept ;
     skos:prefLabel "Influence"@en ;
-    skos:prefLabel "Relación de Influencia"@es ;
+    skos:prefLabel "Influencia"@es ;
+    skos:altLabel "Relación de Influencia"@es ;
     skos:definition "Models how one element influences another element."@en ;
     skos:definition "Representa cómo un elemento afecta la implementación o logro de algún elemento de motivación."@es ;
     skos:broader archimate:dependencyRelationship ;
@@ -1461,7 +1469,8 @@ archimate:influence rdf:type skos:Concept ;
 
 archimate:association rdf:type skos:Concept ;
     skos:prefLabel "Association"@en ;
-    skos:prefLabel "Relación de Asociación"@es ;
+    skos:prefLabel "Asociación"@es ;
+    skos:altLabel "Relación de Asociación"@es ;
     skos:definition "Models a relationship not covered by other specific relationship types."@en ;
     skos:definition "Representa una relación no especificada, o una que no está representada por otra relación ArchiMate."@es ;
     skos:broader archimate:dependencyRelationship ;
@@ -1479,7 +1488,8 @@ archimate:dynamicRelationship rdf:type skos:Concept ;
 
 archimate:triggering rdf:type skos:Concept ;
     skos:prefLabel "Triggering"@en ;
-    skos:prefLabel "Relación Desencadenante"@es ;
+    skos:prefLabel "Desencadenamiento"@es ;
+    skos:altLabel "Relación Desencadenante"@es ;
     skos:definition "Models temporal or causal relationships where one behavior triggers another."@en ;
     skos:definition "Representa una relación temporal o causal entre elementos."@es ;
     skos:broader archimate:dynamicRelationship ;
@@ -1488,7 +1498,8 @@ archimate:triggering rdf:type skos:Concept ;
 
 archimate:flow rdf:type skos:Concept ;
     skos:prefLabel "Flow"@en ;
-    skos:prefLabel "Relación de Flujo"@es ;
+    skos:prefLabel "Flujo"@es ;
+    skos:altLabel "Relación de Flujo"@es ;
     skos:definition "Models transfer of information, materials, or energy between behavior elements."@en ;
     skos:definition "Representa transferencia de información, bienes o dinero de un elemento a otro."@es ;
     skos:broader archimate:dynamicRelationship ;
@@ -1505,7 +1516,8 @@ archimate:otherRelationship rdf:type skos:Concept ;
 
 archimate:specialization rdf:type skos:Concept ;
     skos:prefLabel "Specialization"@en ;
-    skos:prefLabel "Relación de Especialización"@es ;
+    skos:prefLabel "Especialización"@es ;
+    skos:altLabel "Relación de Especialización"@es ;
     skos:altLabel "Generalization"@en ;
     skos:definition "Indicates that an element is a more specific form of another element."@en ;
     skos:definition "Representa que un elemento es un tipo particular de otro elemento."@es ;
