@@ -7,6 +7,7 @@
 @prefix archimate-skos: <https://purl.org/archimate/skos#> .
 @prefix archimate: <https://purl.org/archimate#> .
 
+<https://purl.org/archimate/skos> skos:changeNote "2026-12-31: Triggering is Activar in Spanish; Desencadenamiento is kept as an alternative label."@en .
 <https://purl.org/archimate/skos> skos:changeNote "2026-12-30: the eleven relationships have short Spanish names, as in English (Composición, Servicio, Desencadenamiento, …); the longer form, Relación de …, is kept as an alternative label."@en .
 <https://purl.org/archimate/skos> skos:changeNote "2026-12-29: Product and Plateau are composite elements and not passive structure, as the ontology classes them, so Product sits under Business Elements rather than Business Passive Structure; Gap is defined as a statement of difference between two plateaus. Every concept carries archimate-skos:order, its position among its siblings in the order the specification presents them, so a tree reads Strategy, Business, Application, Technology rather than alphabetically. The collections are ordered (skos:OrderedCollection) and each follows a stated rule: Structural Elements is now Active Structure Elements and holds all seventeen, Behavior Elements all twenty, a new Passive Structure Elements all eight, Information Elements adds Contract, and Core ArchiMate Elements is an active structure element, process, service and passive structure element for each core layer."@en .
 <https://purl.org/archimate/skos> skos:changeNote "2026-12-22: every OWL class and property of the ontology has an entry. Added 21: the domains, the core and extended layers, the structure aspect, the generic and layer composites, collective behavior, and the property, multiplicity and role name properties. Eight entries now use the ontology term's own IRI: skos#ArchitectureView is archimate#ArchiMateView, skos#ArchitectureViewpoint is archimate#ArchiMateViewpoint, skos#ExternalActiveStructureElement is archimate#ExternalActiveStructure, skos#InternalActiveStructureElement is archimate#InternalActiveStructure, skos#ExternalBehaviorElement is archimate#ExternalBehavior, skos#InternalBehaviorElement is archimate#InternalBehavior, skos#OtherRelationships is archimate#otherRelationship, skos#RelationshipConnectors is archimate#RelationshipConnector."@en .
@@ -23,7 +24,7 @@
     dct:creator "Alberto D. Mendoza" ;
     rdfs:seeAlso <https://albertodmendoza.net> ;
     dct:created "2024-06-14"^^xsd:date ;
-    dct:modified "2026-12-30"^^xsd:date ;
+    dct:modified "2026-12-31"^^xsd:date ;
     dct:license <http://www.apache.org/licenses/LICENSE-2.0> ;
     dct:rights "Concept definitions are derived from the ArchiMate(R) 3.2 Specification, Copyright (C) 2012-2023 The Open Group. ArchiMate is a registered trademark of The Open Group. This vocabulary is a derivative work and is not the official ArchiMate documentation. Latin American Spanish translations sourced from the ArchiMate 3.2 Translation Glossary (C23A), Copyright (C) 2023 The Open Group; entries the glossary does not cover carry an editorial note saying the Spanish is this vocabulary's own."@en ;
     owl:versionInfo "v3" ;
@@ -1488,8 +1489,9 @@ archimate:dynamicRelationship rdf:type skos:Concept ;
 
 archimate:triggering rdf:type skos:Concept ;
     skos:prefLabel "Triggering"@en ;
-    skos:prefLabel "Desencadenamiento"@es ;
+    skos:prefLabel "Activar"@es ;
     skos:altLabel "Relación Desencadenante"@es ;
+    skos:altLabel "Desencadenamiento"@es ;
     skos:definition "Models temporal or causal relationships where one behavior triggers another."@en ;
     skos:definition "Representa una relación temporal o causal entre elementos."@es ;
     skos:broader archimate:dynamicRelationship ;
